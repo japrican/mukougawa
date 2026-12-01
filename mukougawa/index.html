@@ -356,6 +356,14 @@ details p,details li{font-size:15px}
           <div><b><span class="home-only">親子で体験する子ども版　約10分</span><span class="school-only">児童・生徒版　約10分</span></b><span class="home-only">お子さんが「される側」の3日間を体験します。終わったら、おうちの人と話すための問いが出ます。</span><span class="school-only">児童・生徒が「される側」の3日間を体験し、送る側の自分をふり返ります。ふり返り画面に授業での問いの例が出ます。</span></div></label>
       </div>
 
+      <div class="field" id="parPick">
+        <span class="lb"><span class="num">03</span>体験する立場</span>
+        <label class="mode"><input type="radio" name="pstory" value="v" checked>
+          <div><b>わが子が「言われる側」</b><span>わが子に届く言葉と、本人のいないグループの会話を見ます。そのあと、家での声かけを選びます。</span></div></label>
+        <label class="mode"><input type="radio" name="pstory" value="w">
+          <div><b>わが子が「見ている側」</b><span>グループで友だちの悪口が始まったとき。乗っかる・黙る・止める、その先を体験し、「自分も言ってしまった」と打ち明けられたときの声かけを選びます。</span></div></label>
+      </div>
+
       <div class="field" id="kidPick" hidden>
         <span class="lb"><span class="num">03</span>お話</span>
         <label class="mode" data-g="M"><input type="radio" name="mode" value="B" checked>
@@ -397,7 +405,7 @@ details p,details li{font-size:15px}
       </div>
 
       <div class="field">
-        <label for="nameIn" class="lb"><span class="num" id="nameNum">03</span><span id="nameLb">お子さんの名前（体験の中での仮の名前）</span></label>
+        <label for="nameIn" class="lb"><span class="num" id="nameNum">04</span><span id="nameLb">お子さんの名前（体験の中での仮の名前）</span></label>
         <input type="text" id="nameIn" maxlength="8" value="ゆい" autocomplete="off">
         <span class="meta">本名でなくてかまいません。</span>
         <span class="meta" id="ichLb" style="display:block;margin-top:14px">お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）</span>
@@ -804,7 +812,7 @@ const VAR={
  ]
 };
 const lastV={};
-function pickVar(mode,force){const key={P:'C',PE:'E',PH:'H'}[mode]||mode;const list=VAR[key];if(!list)return {};
+function pickVar(mode,force){const key={P:'C',PE:'E',PH:'H',PD:'D',PG:'G',PJ:'J'}[mode]||mode;const list=VAR[key];if(!list)return {};
   if(force!=null&&force!==''&&list[+force]){lastV[key]=+force;return list[+force];}
   let i=lastV[key]==null?Math.floor(Math.random()*list.length):(lastV[key]+1)%list.length;
   lastV[key]=i;return list[i];}
@@ -1191,6 +1199,7 @@ async function d3(id){
     await sys('なにも送っていなくても、{tgt}には「全員が見ていた」と見えていました',id);
   }
   await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
   const e=await choose('このあと、あなたはどうする？',[
     {t:'{tgt}に、自分の言葉で伝える',v:'peer'},{t:'先生やスクールカウンセラーに話す',v:'school'},
     {t:'家の人に話す',v:'home'},{t:'なにもしない',v:'none'}],id);
@@ -1846,7 +1855,7 @@ const WCFG={
   end:[{t:'{tgt}に、自分の言葉で伝える',v:'peer'},{t:'先生やスクールカウンセラーに話す',v:'school'},{t:'家の人に話す',v:'home'},{t:'なにもしない',v:'none'}]}
 };
 async function w1(id){
-  const C=WCFG[st.mode],v=st.v;GROUP();clock(20,10);
+  const C=WCFG[st.vkey||st.mode],v=st.v;GROUP();clock(20,10);
   await sys('10月14日（火）',id);
   await burst(id,[...C.pre,...C.start(v)]);
   const c=await choose(C.q1,C.o1,id);st.d1=c.v;st.w1t=c.t;
@@ -1856,7 +1865,7 @@ async function w1(id){
   await feel('1日目',id);
 }
 async function w2(id){
-  const C=WCFG[st.mode],v=st.v;room('ura',C.room[0],fill(C.room[1]),'ura');clock(19,30);
+  const C=WCFG[st.vkey||st.mode],v=st.v;room('ura',C.room[0],fill(C.room[1]),'ura');clock(19,30);
   await sys('10月15日（水）',id);await sys(C.inv,id);
   await burst(id,C.d2(v));
   const c=await choose(C.q2,C.o2,id);st.d2=c.v;
@@ -1872,7 +1881,7 @@ async function w2(id){
   await feel('2日目',id);
 }
 async function w3(id){
-  const C=WCFG[st.mode];GROUP();clock(19,50);
+  const C=WCFG[st.vkey||st.mode];GROUP();clock(19,50);
   await sys('10月16日（木）',id);
   await burst(id,C.d3);await wait(2600,id);await sys(C.noR,id);await burst(id,C.chat);
   const c=await choose(C.q3,C.o3,id);st.d3=c.v;
@@ -1889,6 +1898,7 @@ async function w3(id){
     await say('{tgt}',C.good.a,id);await say('{tgt}',(st.d1==='stop'||st.d2==='dis')?C.good.b1:C.good.b2,id);await say('{tgt}',C.good.c,id);
   }else{for(const t of C.neu)await say('{tgt}',t,id);await sys(C.neuS,id);}
   await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
   const e=await choose('このあと、あなたはどうする？',C.end,id);st.ending=e.v;
 }
 Object.assign(MIRROR_EH,{
@@ -1928,6 +1938,92 @@ Object.assign(D_EH,{
   tq:['「それなｗ」や「草」を送った人と、最初に言い出した人。{tgt}から見て、違いはあるでしょうか。','黙って見ていた人は、悪口に加わっていないと言えるでしょうか。','「いいねしといて」と名前を出して頼まれたとき、どう返すことができそうですか。','止めた人が「空気が読めない」と言われないグループにするには、何が必要でしょう。','グループの中で止められないとき、ほかにどんな方法がありますか。'],
   home:['どの場面で、いちばん迷った？','仲のいいグループで、だれかの投稿がネタにされているのを見たことはある？','「いいねしといて」と頼まれたら、どう返せそう？','その場で止められなかったとき、あとからできることは何だと思う？']}
 });
+
+/* ========== 保護者体験編（見ている側） ========== */
+async function pIntroW(id){
+  const g={PD:['中学生','中学2年生'],PG:['小学生','小学5年生'],PJ:['高校生','高校2年生']}[st.mode];
+  room('intro','保護者体験編（'+g[0]+'・見ている側）','');st.h=null;
+  await sys('ここから3日間、あなたは'+g[1]+'の{n}さんのスマホの画面を見ます',id);
+  await sys('{n}さんになったつもりで、返信を選んでください',id);
+  await note('保護者の方へ',[
+    '今回の{n}さんは、悪口を「言われる側」ではありません。グループで友だちの悪口が始まるのを「見ている側」です。多くの子どもが、いちばん長くいる立場です。',
+    '乗っかる・黙る・止める。どれを選んでも、その先に何が起きるかを体験してください。正解を選ぶ必要はありません。メッセージの下の黄色い欄は、言葉の意味の解説です。'],id);
+}
+async function pnW1(id){await note('解説：乗っかるのは、悪意より「こわさ」から',[
+  '「それな」「わかる」と送る子の多くは、相手をきらっているわけではありません。同意しないと次は自分が言われる、というこわさから合わせています。',
+  '何も送らないことも、グループの中では「賛成」に数えられがちです。子どもにとって、中立でいることはとてもむずかしいのです。'],id);}
+async function pnW2(id){await note('解説：本人のいないグループ',[
+  '本人ぬきのグループへの招待は、断ること自体が「敵」とみなされるきっかけになります。名指しで同意を求められると、大人でも逆らいにくい場面です。',
+  'ここで送ったひとことは、スクリーンショットで本人に届くことがあります。'],id);}
+async function pnW3(id){await note('解説：見ている側の子が抱えるもの',[
+  '見ている側の子は、「自分も加わってしまった」「止められなかった」という後ろめたさを抱えやすく、親には話しにくくなります。叱られると思うからです。',
+  'このあと、{n}さんが家でそのことを話しはじめます。'],id);}
+async function pHomeW(id){
+  const k=st.mode==='PG';
+  const br=(st.d2==='agree'||st.d1==='join'||st.d1==='laugh')?'j':(st.d1==='stop'||st.d2==='dis')?'s':'q';
+  room('home','その夜　リビングで','ここからは、あなた自身として選んでください','home');st.h=null;idleDock('');
+  await sys('10月16日（木）の夜',id);
+  await sys('{n}さんは、スマホを何度も見ては置き、落ち着かない様子です',id);
+  await say('{n}',k?'…ねえ、クラスのグループでね':'…ねえ、グループでさ',id);
+  await say('{n}',k?'{tgt}の悪口がはじまって':'{tgt}の悪口が始まって',id);
+  const tell={j:k?['{I}も、いっしょに送っちゃった','それが{tgt}に見られた…']:['{I}も乗っかって送ってしまった','それがスクショで{tgt}に回っとって…'],
+    s:k?['やめようって言ったら、へんな空気になった','あしたから、{I}が言われるかもしれん']:['やめとこって言ったら、空気悪くなって','明日から{I}が言われるかもしれん'],
+    q:k?['{I}、なにも言えんかった','見とっただけ。{tgt}、ひとりやった']:['{I}はなんも言えんかった','見とっただけ。{tgt}に「なんも言わんかったんやね」って言われた']}[br];
+  for(const t of tell)await say('{n}',t,id);
+  const echo={j:'「送ってしまったんやね…」（そのまま受け止める）',s:'「言われるかもって、こわいんやね」（そのまま受け止める）',q:'「なにも言えんかったんやね…」（そのまま受け止める）'}[br];
+  const blame={j:'「なんでそんなことしたの！」',s:'「余計なことを言うからよ」',q:'「なんで止めてあげなかったの」'}[br];
+  const a=await choose('あなたは、どう返しますか？',[
+    {t:'「話してくれてありがとう。言いにくかったね」',v:'1'},{t:echo,v:'5'},{t:blame,v:'2'},
+    {t:'「あなたは悪くないよ。みんなやってることでしょ」',v:'3'},{t:'「その子たちとは、もう付き合うのをやめなさい」',v:'4'}],id);
+  await me(a.t.replace(/（.*?）/,'').replace(/[「」]/g,''),0,id);
+  if(a.v==='1'||a.v==='5'){
+    await say('{n}','…うん',id);
+    await note('ふり返り',a.v==='5'?'子どもの言葉を、そのまま返しただけです。それでも「責められなかった」「聞いてもらえた」と伝わります。意見や対策は、気持ちを出しきってからで十分です。':'加わってしまったこと、止められなかったことを話すのは、とても勇気がいります。最初に受け止めてもらえると、子どもは続きを話せます。',id);
+    await say('{n}',k?'…どうしたらいいかな':'…どうしたらいいと思う？',id);
+    const c=await choose('あなたは？',[
+      {t:br==='s'?'「もう関わらないほうがいいよ」':'「すぐ{tgt}さんに謝りなさい」',v:'x'},
+      {t:'「あなたは、どうしたい？」',v:'y'},
+      {t:'「相手のおうちに、連絡しておくね」',v:'z'}],id);
+    await me(c.t.replace(/[「」]/g,''),0,id);
+    const want={j:k?'{tgt}に、ごめんって言いたい。でも、こわい':'{tgt}に、ごめんって言いたい。でもこわい',s:k?'{tgt}とは、これからもあそびたい。でも、ひとりになるのはいや':'{tgt}とはふつうに話したい。でも、ひとりになるのはこわい',q:k?'{tgt}に、声をかけたい。なんて言えばいいかわからんけど':'{tgt}に、声かけたい。なんて言えばいいかわからんけど'}[br];
+    for(const t of {x:['…うん','（{n}さんは、うつむいたままです）'],y:['…',want],z:[k?'やめて！言わんで':'やめて！大ごとにせんで']}[c.v])
+      t.startsWith('（')?await sys(t.slice(1,-1),id):await say('{n}',t,id);
+    await note('ふり返り',{
+      x:br==='s'?'守りたい気持ちからの言葉です。ただ、{n}さんは勇気を出して止めた直後です。「関わるな」と言われると、止めたこと自体がまちがいだったと受け取ることがあります。まず、止めた勇気を認めてあげてください。':'謝ることは大切です。ただ、指示されて謝ると形だけになりがちです。本人が「謝りたい」と思えるまで待ち、どう伝えるかを一緒に考えるほうが、相手にも届きます。',
+      y:'答えは、子ども自身が持っていました。「こわい」という気持ちも出てきました。ここからは、個別にメッセージを送る、直接話す、先生に間に入ってもらうなど、方法を一緒に考えられます。',
+      z:'保護者同士の直接の連絡は、子ども同士の関係をさらにこじらせることがあります。子どもは「言わなきゃよかった」と感じます。動く前に、本人がどうしたいかを聞いてください。必要なときは、学校に間に入ってもらうのが基本です。'}[c.v],id);
+  }else{
+    for(const r of {'2':[k?'…だって、こわかったもん':'…だって、こわかったんやもん','もういい'],'3':['…でも、{tgt}は'+(k?'かなしそうやった':'傷ついとった'),'…なんでもない'],'4':[k?'そんなん、むりやん':'…そんな簡単やないし','言わんきゃよかった']}[a.v])await say('{n}',r,id);
+    await sys('{n}さんは、それ以上話さなくなりました',id);
+    await note('ふり返り',{
+      '2':'理由を聞きたくなるのは自然です。ただ、子どもはすでに自分を責めています。最初に叱られると、「話すと怒られる」と学び、次からは話さなくなります。受け止めてからのほうが、本当の気持ちを話してくれます。',
+      '3':'かばいたい気持ちからの言葉です。ただ、{n}さんは「悪いことをしたかもしれない」と感じて話しはじめました。その気持ちを打ち消されると、相手の子への思いも行き場を失います。',
+      '4':'付き合う相手を親が決めると、子どもはグループの中で居場所を失うことをおそれて、かえって話さなくなります。まず何があったかを聞き、本人がどうしたいかを確かめてください。'}[a.v],id);
+  }
+  st.ending='p';
+}
+{const PW={
+  endings:{p:['「見ている側」の話こそ、叱らずに聞く','加わってしまった、止められなかった。そう打ち明けるのは、被害を話すのと同じくらい勇気がいります。最初に叱られると、次からは話さなくなります。まず受け止め、どうしたいかを本人に聞くことが、次の行動につながります。']},
+  check:{title:'わが子が「見ている側」「乗っかった側」だったとき',intro:'責める前に、次の順番を意識してみてください。',
+   items:['まず「話してくれてありがとう」と受け止める','子どもの言葉をそのまま返す（「送ってしまったんやね」）','「なんで」と理由を問いつめない','「あなたは、どうしたい？」と本人に聞く','謝る・声をかける・先生に話すなどの方法を、一緒に考える'],
+   note:'親は「裁く人」ではなく「聞き役」に。どうするかを決めるのは本人です。'},
+  steps:[
+   ['乗っかる理由は「こわさ」','「それな」「わかる」と送る子の多くは、悪意よりも「次は自分かもしれない」という不安から合わせています。'],
+   ['黙っていることも、賛成に見える','何も送らなくても、言われている子には「全員が見ていた」と映ります。子どもはそのことにあとから気づいて、苦しみます。'],
+   ['ひとことは、スクショで本人に届く','本人のいないグループで送った同意や「いいね」は、残り、回ります。送った本人が忘れていても、です。'],
+   ['止めた子・乗らなかった子も、こわい思いをしている','「味方？」と言われる経験は、子どもにとって大きな負担です。止めたことを話してくれたら、結果よりも、その勇気を認めてください。']],
+  byQ:'お子さんが「友だちの悪口に、自分も乗ってしまった」と話してきたら、どう返しますか。',
+  by:[
+   {t:'「なんでそんなことしたの」',f:'理由を聞きたくなるのは自然です。ただ「なんで」は、子どもには責める言葉に聞こえます。「そうやったんやね」と受け止めてからのほうが、本当の理由を話してくれます。'},
+   {t:'「みんなやってるなら仕方ないよ」',f:'かばいたい気持ちからの言葉です。ただ、子ども自身が感じている後ろめたさを、置き去りにしてしまうことがあります。'},
+   {t:'「話してくれてありがとう。あなたは、どうしたい？」',f:'受け止めたうえで本人に聞くと、子どもは自分で考えはじめます。謝る、声をかける、先生に相談する。方法は一緒に考えられます。'},
+   {t:'「すぐ相手の子に謝りなさい」',f:'謝ることは大切です。ただ、指示されて謝ると形だけになりがちです。本人が「謝りたい」と思えるまで、少し待つことも必要です。'}],
+  tqSum:'保護者会・家庭で話し合うときの問いの例',
+  tq:['お子さんは、グループで悪口が始まったとき、どの立場にいることが多いと思いますか。',
+   '「なんで止めなかったの」と言いたくなったとき、代わりにどんな言葉をかけられそうですか。',
+   'お子さんが「自分も言ってしまった」と話したとき、叱ることと受け止めることを、どう両立させますか。',
+   'お子さんが止めに入って、仲間はずれにされそうなとき、家庭でできる支えは何でしょう。']};
+ Object.assign(D_EH,{PD:PW,PG:PW,PJ:PW});}
 
 /* ========== 立場を入れかえる ========== */
 const MIRROR={
@@ -2154,7 +2250,7 @@ function debrief(){
   $('#helpD').innerHTML=st.mode.startsWith('P')?HELP_P:HELP;
   $('#tqSum').textContent=d.tqSum||'教員・保護者の方へ：ふり返りの問いの例';
   const tq=$('#tq');tq.innerHTML='';d.tq.forEach(q=>tq.append(el('li',null,fill(q))));
-  if(st.mode!=='P'){
+  if(!st.mode.startsWith('P')){
     tq.append(el('li',null,'今日の自分と同じ気持ちを、ふだんの会話でだれかにさせてしまったかもしれないメッセージはありますか。（発表はさせず、心の中で考える時間にしてください）'));
     tq.append(el('li',null,'送る前に「相手がこれを見たら？」と考えるために、クラスで決められるルールはありますか。'));
   }
@@ -2165,14 +2261,14 @@ async function start(fm){
   const n=$('#nameIn').value.trim()||'ひなた';
   const who=document.querySelector('input[name=who]:checked').value;
   const gr=document.querySelector('input[name=grade]:checked').value;
-  const mode=(typeof fm==='string')?fm:(who==='P'?{E:'PE',M:'P',H:'PH'}[gr]:document.querySelector('input[name=mode]:checked').value);
+  const mode=(typeof fm==='string')?fm:(who==='P'?(document.querySelector('input[name=pstory]:checked').value==='w'?{E:'PG',M:'PD',H:'PJ'}:{E:'PE',M:'P',H:'PH'})[gr]:document.querySelector('input[name=mode]:checked').value);
   const ichV=document.querySelector('input[name=ich]:checked').value;
-  st={name:n,I:(['H','I','J','PH'].includes(mode)?{わたし:'私',ぼく:'僕',おれ:'俺'}[ichV]||ichV:ichV),mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
+  st={name:n,I:(['H','I','J','PH','PJ'].includes(mode)?{わたし:'私',ぼく:'僕',おれ:'俺'}[ichV]||ichV:ichV),mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
   st.sync=SCHOOL&&!mode.startsWith('P')&&$('#syncIn').checked;
-  st.v=pickVar(mode,SCHOOL&&typeof fm!=='string'?$('#patSel').value:null);st.vkey={P:'C',PE:'E',PH:'H'}[mode]||mode;
+  st.v=pickVar(mode,SCHOOL&&typeof fm!=='string'?$('#patSel').value:null);st.vkey={P:'C',PE:'E',PH:'H',PD:'D',PG:'G',PJ:'J'}[mode]||mode;
   const id=++runId;
   clear();idleDock();show('pChat');setGl(mode.startsWith('P')||(SCHOOL&&$('#glIn').checked));
-  const scenes={D:[d1,d2,d3,mirror],G:[w1,w2,w3,mirror],J:[w1,w2,w3,mirror],A:[a1,a2,a3,mirror],B:[b1,b2,b3,mirror],C:[c1,c2,c3,mirror],PE:[pIntroE,e1,pnE1,e2,pnE2,e3,pnE3,pFeel,pHomeE],PH:[pIntroH,h1,pnH1,h2,pnH2,h3,pnH3,pFeel,pHomeH],E:[e1,e2,e3,mirror],F:[f1,f2,f3,mirror],H:[h1,h2,h3,mirror],I:[i1,i2,i3,mirror],P:[pIntro,c1,pn1,c2,pn2,c3,pn3,pFeel,pHome]}[mode];
+  const scenes={PD:[pIntroW,d1,pnW1,d2,pnW2,d3,pnW3,pFeel,pHomeW],PG:[pIntroW,w1,pnW1,w2,pnW2,w3,pnW3,pFeel,pHomeW],PJ:[pIntroW,w1,pnW1,w2,pnW2,w3,pnW3,pFeel,pHomeW],D:[d1,d2,d3,mirror],G:[w1,w2,w3,mirror],J:[w1,w2,w3,mirror],A:[a1,a2,a3,mirror],B:[b1,b2,b3,mirror],C:[c1,c2,c3,mirror],PE:[pIntroE,e1,pnE1,e2,pnE2,e3,pnE3,pFeel,pHomeE],PH:[pIntroH,h1,pnH1,h2,pnH2,h3,pnH3,pFeel,pHomeH],E:[e1,e2,e3,mirror],F:[f1,f2,f3,mirror],H:[h1,h2,h3,mirror],I:[i1,i2,i3,mirror],P:[pIntro,c1,pn1,c2,pn2,c3,pn3,pFeel,pHome]}[mode];
   const HOLD_AFTER=new Set([d1,d2,d3,w1,w2,w3,a1,a2,a3,b1,b2,b3,c1,c2,c3,e1,e2,e3,f1,f2,f3,h1,h2,h3,i1,i2,i3,mirror]);
   const DAYF=[...HOLD_AFTER].filter(f=>f!==mirror);let day=0;
   const prog=k=>document.querySelectorAll('#prog li').forEach((li,i)=>{li.className=i<k-1?'done':i===k-1?'cur':''});prog(0);
@@ -2184,8 +2280,8 @@ function quit(){runId++;if(st&&st.pending){try{st.pending(ABORT)}catch(e){}}if(s
 function home(){runId++;show('pStart');syncWho();setBar(BRAND,SUB)}
 
 function syncWho(){const k=document.querySelector('input[name=who]:checked').value==='K';
-  $('#kidPick').hidden=!k;
-  $('#nameNum').textContent=k?'04':'03';$('#ichLb').textContent=k?'自分のことを、ふだん何と呼ぶ？（会話の中の「わたし」の部分）':'お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）';$('#nameLb').textContent=k?'体験の中でのあなたの名前（本名でなくてOK）':'お子さんの名前（体験の中での仮の名前）';
+  $('#kidPick').hidden=!k;$('#parPick').hidden=k;
+  $('#ichLb').textContent=k?'自分のことを、ふだん何と呼ぶ？（会話の中の「わたし」の部分）':'お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）';$('#nameLb').textContent=k?'体験の中でのあなたの名前（本名でなくてOK）':'お子さんの名前（体験の中での仮の名前）';
   if(k&&$('#nameIn').value==='ゆい')$('#nameIn').value='ひなた';
   if(!k&&$('#nameIn').value==='ひなた')$('#nameIn').value='ゆい';}
 document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',syncWho));
