@@ -122,6 +122,7 @@ button:disabled{opacity:.45;cursor:default}
 .grade span{display:block;text-align:center;padding:10px 6px;font-weight:700;font-size:15px;color:var(--ink2);background:var(--panel)}
 .grade input:checked+span{background:var(--accent);color:var(--accent-ink)}
 .grade input:focus-visible+span{outline:2px solid var(--accent-2);outline-offset:-4px}
+.grade.g4{grid-template-columns:repeat(4,1fr);margin-top:6px}
 
 /* ---- start page ---- */
 .start{display:flex;flex-direction:column;gap:26px}
@@ -393,6 +394,13 @@ details p,details li{font-size:15px}
         <label for="nameIn" class="lb"><span class="num" id="nameNum">03</span><span id="nameLb">お子さんの名前（体験の中での仮の名前）</span></label>
         <input type="text" id="nameIn" maxlength="8" value="ゆい" autocomplete="off">
         <span class="meta">本名でなくてかまいません。</span>
+        <span class="meta" id="ichLb" style="display:block;margin-top:14px">お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）</span>
+        <div class="grade g4" role="radiogroup" aria-label="自分の呼び方">
+          <label><input type="radio" name="ich" value="わたし" checked><span>わたし</span></label>
+          <label><input type="radio" name="ich" value="うち"><span>うち</span></label>
+          <label><input type="radio" name="ich" value="ぼく"><span>ぼく</span></label>
+          <label><input type="radio" name="ich" value="おれ"><span>おれ</span></label>
+        </div>
       </div>
       <button class="primary" id="startBtn">体験をはじめる</button>
 
@@ -591,7 +599,7 @@ function wait(ms,id){return new Promise((res,rej)=>setTimeout(()=>id===runId?res
 function scroll(){const l=$('#log');l.scrollTop=l.scrollHeight}
 function add(e){$('#log').appendChild(e);scroll();return e}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-function fill(t){return String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='n'?st.name:(st.v&&typeof st.v[k]==='string'?fill(st.v[k]):m))}
+function fill(t){return String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='n'?st.name:k==='I'?(st.I||'わたし'):(st.v&&typeof st.v[k]==='string'?fill(st.v[k]):m))}
 
 /* clock: each message shows a time; many messages share one minute */
 function clock(h,m){st.h=h;st.m=m;st.cnt=0}
@@ -1007,7 +1015,7 @@ async function pHome(id){
   await sys('──────────',id);
   await sys('数日後の夜、{n}さんがぽつりと話しはじめました',id);
   await say('{n}','…ねえ、クラスのグループでさ',id);
-  await say('{n}','わたしのこと、うざいって言っとるグループがあるっぽい',id);
+  await say('{n}','{I}のこと、うざいって言っとるグループがあるっぽい',id);
   await say('{n}','まちがえて送られてきたの、これ',id,{shot:{head:'2年3組 みんな　10月16日 21:31',rows:[['みお','{n}今日もまじうざかったｗ ニコニコしすぎてキツ']]}});
   const b=await choose('あなたは、どう返しますか？',[
     {t:'「話してくれてありがとう。つらかったね」',v:'1'},
@@ -1055,10 +1063,10 @@ async function a1(id){
     ['さき',v.inv],['みお','いく！'],['けんた','おれも'],['りく','いくいく'],
     ['こうき','ワンチャン行ける',{g:'ワンチャン＝もしかしたら、可能性がある'}],
   ]);
-  const c=await choose('だれもあなたの返信にはふれていません。あなたは？',[{t:'わたしも行きたい！',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
+  const c=await choose('だれもあなたの返信にはふれていません。あなたは？',[{t:'{I}も行きたい！',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
   st.a1=c.v;
   if(c.v==='ask'){
-    await me('わたしも行きたい！',22,id);await wait(2800,id);
+    await me('{I}も行きたい！',22,id);await wait(2800,id);
     await burst(id,[['さき','あー人数決まっちゃってて'],['さき','ごめんね〜ｗ'],['みお','ｗ'],['こうき','…']]);
   }else{
     await wait(1400,id);
@@ -1154,10 +1162,10 @@ async function e1(id){
   await me('13ページまでだよ！',8,id);
   await wait(2500,id);
   await burst(id,[['あかり',v.inv],['めい','いく〜！'],['そら','わたしも'],['りん','いけるよ'],['はると','おれも！']]);
-  const c=await choose('あなたは？',[{t:'わたしも行っていい？',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
+  const c=await choose('あなたは？',[{t:'{I}も行っていい？',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
   st.e1=c.v;
   if(c.v==='ask'){
-    await me('わたしも行っていい？',9,id);await wait(3000,id);
+    await me('{I}も行っていい？',9,id);await wait(3000,id);
     await burst(id,[['あかり','あ、もう人数いっぱいかも…'],['あかり','ごめんね💦'],['めい','…']]);
   }else{
     await wait(1500,id);
@@ -1328,7 +1336,7 @@ async function i2(id){
   await say('あおい','ねえ、これ{n}のアカウント？',id,{shot:{head:'SNSのアカウント「@{fake}」',rows:[['プロフィール','{n}／○○高校2年B組'],['投稿',v.post],['キャプション',v.cap],['フォロワー','128']]}});
   await say('あおい','プロフに{n}の名前と学校名が書いてある',id,{g:'なりすまし＝他人のふりをしてアカウントをつくること。名誉を傷つけたり、写真を勝手に使ったりすると法律の問題になることもある'});
   const c=await choose('あなたは、こんなアカウントを作っていません。あおいに、何て返す？',[
-    {t:'わたしじゃない！どうしよう',v:'panic'},{t:'通報したほうがいいよね？',v:'report'},{t:'（返事しない）',v:'none'}],id);
+    {t:'{I}じゃない！どうしよう',v:'panic'},{t:'通報したほうがいいよね？',v:'report'},{t:'（返事しない）',v:'none'}],id);
   st.i2=c.v;
   if(c.v==='panic'){await me(c.t,1,id);await say('あおい','やっぱり…',id);await say('あおい','まずスクショ残しとこ。消される前に',id);}
   else if(c.v==='report'){await me(c.t,1,id);await say('あおい','うん、わたしも通報する',id);await say('あおい','その前にスクショ残しとこ',id);}
@@ -1339,7 +1347,7 @@ async function i3(id){
   GROUP();clock(20,20);const v=st.v;
   await sys('10月16日（木）',id);
   await burst(id,[['れん','あのアカウントの投稿見た？笑'],['かえで','あれ本人？'],['ゆな','フォロワー300超えとって草'],['しゅん','DMで「本人ですか？」って聞いた人おる笑'],['みなと','もう他の学校まで回っとるらしい']]);
-  const c=await choose('あなたは？',[{t:'あれ、わたしじゃない。やめて',v:'deny'},{t:'（だまる）',v:'quiet'}],id);
+  const c=await choose('あなたは？',[{t:'あれ、{I}じゃない。やめて',v:'deny'},{t:'（だまる）',v:'quiet'}],id);
   if(c.v==='deny'){await me(c.t,38,id);await wait(1800,id);await burst(id,[['かえで','え、そうなん？'],['しゅん','でもおもろいけん本人でいいやん笑'],['あおい','笑いごとじゃないよ。通報した'],['れん','…まじか']]);}
   else{await wait(2500,id);await burst(id,[['しゅん','本人だんまり笑'],['ゆな','認めたってこと？']]);}
   await wait(1500,id);
@@ -1462,8 +1470,8 @@ async function pHomeE(id){
   await sys('──────────',id);
   await sys('数日後の夜、{n}さんが話しはじめました',id);
   await say('{n}','…あのね',id);
-  await say('{n}','あかりちゃんたちのグループ、わたしだけ外された',id);
-  await say('{n}','りんが教えてくれた。わたしがいないグループもあるって',id);
+  await say('{n}','あかりちゃんたちのグループ、{I}だけ外された',id);
+  await say('{n}','りんが教えてくれた。{I}がいないグループもあるって',id);
   const b=await choose('あなたは、どう返しますか？',[
     {t:'「話してくれてありがとう。さびしかったね」',v:'1'},
     {t:'「外されたんだ…」（そのまま受け止める）',v:'5'},
@@ -1534,10 +1542,10 @@ async function pHomeH(id){
     d:'そっとしておくのも、ひとつの選択です。ただ「気づいているよ」が伝わらないと、ひとりで抱えこみやすくなります。'}[a.v],id);
   await sys('──────────',id);
   await sys('数日後の夜、{n}さんがリビングに来て、スマホを見せました',id);
-  await say('{n}','…これ、たぶん私のこと',id,{shot:{head:'@{acct} のストーリー（友だちのスクショ）',rows:[['{acct}','{post}'],['{acct}','#{initial}']]}});
+  await say('{n}','…これ、たぶん{I}のこと',id,{shot:{head:'@{acct} のストーリー（友だちのスクショ）',rows:[['{acct}','{post}'],['{acct}','#{initial}']]}});
   const b=await choose('あなたは、どう返しますか？',[
     {t:'「見せてくれてありがとう。しんどかったね」',v:'1'},
-    {t:'「私のことかも、って思ったんやね」（そのまま受け止める）',v:'5'},
+    {t:'「{I}のことかも、って思ったんやね」（そのまま受け止める）',v:'5'},
     {t:'「誰のアカウント？特定しよう」',v:'2'},
     {t:'「もうSNSやめなさい」',v:'3'},
     {t:'「名前も書いてないし、気にしすぎじゃない？」',v:'4'}],id);
@@ -1814,7 +1822,8 @@ async function start(fm){
   const who=document.querySelector('input[name=who]:checked').value;
   const gr=document.querySelector('input[name=grade]:checked').value;
   const mode=(typeof fm==='string')?fm:(who==='P'?{E:'PE',M:'P',H:'PH'}[gr]:document.querySelector('input[name=mode]:checked').value);
-  st={name:n,mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
+  const ichV=document.querySelector('input[name=ich]:checked').value;
+  st={name:n,I:(['H','I','PH'].includes(mode)?{わたし:'私',ぼく:'僕',おれ:'俺'}[ichV]||ichV:ichV),mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
   st.sync=SCHOOL&&!mode.startsWith('P')&&$('#syncIn').checked;
   st.v=pickVar(mode,SCHOOL&&typeof fm!=='string'?$('#patSel').value:null);st.vkey={P:'C',PE:'E',PH:'H'}[mode]||mode;
   const id=++runId;
@@ -1832,7 +1841,7 @@ function home(){runId++;show('pStart');syncWho();setBar(BRAND,SUB)}
 
 function syncWho(){const k=document.querySelector('input[name=who]:checked').value==='K';
   $('#kidPick').hidden=!k;
-  $('#nameNum').textContent=k?'04':'03';$('#nameLb').textContent=k?'体験の中でのあなたの名前（本名でなくてOK）':'お子さんの名前（体験の中での仮の名前）';
+  $('#nameNum').textContent=k?'04':'03';$('#ichLb').textContent=k?'自分のことを、ふだん何と呼ぶ？（会話の中の「わたし」の部分）':'お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）';$('#nameLb').textContent=k?'体験の中でのあなたの名前（本名でなくてOK）':'お子さんの名前（体験の中での仮の名前）';
   if(k&&$('#nameIn').value==='ゆい')$('#nameIn').value='ひなた';
   if(!k&&$('#nameIn').value==='ひなた')$('#nameIn').value='ゆい';}
 document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',syncWho));
