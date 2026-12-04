@@ -659,7 +659,7 @@ async function me(text,read,id){
   await wait(250,id);
   const r=el('div','row me in');const m=el('div','meta2');const rd=el('span','tm','');m.append(rd,el('span','tm',st.h!=null?now():''));
   r.append(el('div','line'));r.firstChild.append(el('div','bub',fill(text)),m);add(r);st.last='__me';
-  if(read){for(const n of [3,9,read]){await wait(350,id);rd.textContent='既読 '+n}}
+  if(read){for(const n of (read===1?[1]:[3,9,read].filter(x=>x<=read))){await wait(350,id);rd.textContent=read===1?'既読':'既読 '+n}}
 }
 function idleDock(text){const d=$('#dock');d.innerHTML='';d.append(el('div','fake-input',text||'メッセージを入力'))}
 function choose(q,opts,id){return new Promise((res,rej)=>{
@@ -1147,9 +1147,9 @@ async function d2(id){
     {t:'まあ…ちょっとわかるかも',v:'agree'},{t:'うーん、どうやろ',v:'vague'},
     {t:'{I}はそこまで思わんかな',v:'dis'},{t:'（既読のまま返さない）',v:'none'}],id);
   st.d2=c.v;
-  if(c.v==='agree'){await me(c.t,33,id);await burst(id,[['さき','やろ？ｗ'],['りく','{n}も言うんやけん相当'],['みお','ｗｗ']]);}
-  else if(c.v==='vague'){await me(c.t,33,id);await burst(id,[['さき','どっち？ｗ'],['りく','はっきりせんなあ'],['みお','{n}は{tgt}派？']]);}
-  else if(c.v==='dis'){await me(c.t,33,id);await wait(1600,id);
+  if(c.v==='agree'){await me(c.t,5,id);await burst(id,[['さき','やろ？ｗ'],['りく','{n}も言うんやけん相当'],['みお','ｗｗ']]);}
+  else if(c.v==='vague'){await me(c.t,5,id);await burst(id,[['さき','どっち？ｗ'],['りく','はっきりせんなあ'],['みお','{n}は{tgt}派？']]);}
+  else if(c.v==='dis'){await me(c.t,5,id);await wait(1600,id);
     await burst(id,[['さき','え、{tgt}の味方？'],['りく','空気…'],['みお','いい子ぶっとる？'],['あや','…わたしも、そこまでは思わんかも'],['さき','あやまで笑'],['けんた','まあ好きにしたらよくね']]);}
   else{await wait(2600,id);await burst(id,[['りく','{n}、既読ついとるよね'],['さき','無言は賛成ってことでｗ'],['みお','ｗ']]);}
   await wait(1500,id);
@@ -1161,8 +1161,8 @@ async function d2(id){
   const e=await choose('あなたは、あのグループのことを知っています。どう返す？',[
     {t:'気のせいやない？',v:'deny'},{t:'…ちょっと気になることはある。明日話せる？',v:'talk'},{t:'（返信できない）',v:'none'}],id);
   st.d2b=e.v;
-  if(e.v==='deny'){await me(e.t,24,id);await say('{tgt}','そっか…',id);await say('{tgt}','ならいいんやけど。ありがと',id);}
-  else if(e.v==='talk'){await me(e.t,24,id);await say('{tgt}','やっぱり、なんかあるんやね',id);await say('{tgt}','…うん、話したい。聞いてくれてありがと',id);}
+  if(e.v==='deny'){await me(e.t,1,id);await say('{tgt}','そっか…',id);await say('{tgt}','ならいいんやけど。ありがと',id);}
+  else if(e.v==='talk'){await me(e.t,1,id);await say('{tgt}','やっぱり、なんかあるんやね',id);await say('{tgt}','…うん、話したい。聞いてくれてありがと',id);}
   else{await wait(2800,id);await sys('既読のまま、時間がすぎていきます',id);await say('{tgt}','ごめん、変なこと聞いた',id);}
   await feel('2日目',id);
 }
@@ -1176,7 +1176,7 @@ async function d3(id){
   const c=await choose('{tgt}のメッセージには、だれも返していません。あなたは同じ班です',[
     {t:'エプロンと三角きんなら持っていけるよ',v:'reply'},{t:'（みんなに合わせて、返さない）',v:'ignore'}],id);
   st.d3=c.v;
-  if(c.v==='reply'){await me(c.t,44,id);await burst(id,[['{tgt}','ありがとう！助かる'],['あや','わたし、食材のメモ持ってくね'],['{tgt}','あやもありがとう']]);
+  if(c.v==='reply'){await me(c.t,14,id);await burst(id,[['{tgt}','ありがとう！助かる'],['あや','わたし、食材のメモ持ってくね'],['{tgt}','あやもありがとう']]);
     await wait(900,id);room('ura','2-3（{tgt}ぬき）',fill('7人｜{tgt}はいません'),'ura');clock(20,47);
     await burst(id,[['さき','{n}、空気よんで〜ｗ'],['りく','あやも返しとるし'],['けんた','まあ班のことやし、よくね'],['さき','…まあね']]);}
   else{await wait(2600,id);await sys('{tgt}がメッセージの送信を取り消しました',id);await wait(900,id);}
@@ -1334,7 +1334,7 @@ async function e1(id){
   const c=await choose('あなたは？',[{t:'{I}も行っていい？',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
   st.e1=c.v;
   if(c.v==='ask'){
-    await me('{I}も行っていい？',9,id);await wait(3000,id);
+    await me('{I}も行っていい？',8,id);await wait(3000,id);
     await burst(id,[['あかり','あ、もう人数いっぱいかも…'],['あかり','ごめんね💦'],['めい','…']]);
   }else{
     await wait(1500,id);
@@ -1824,7 +1824,7 @@ const WCFG={
   good:{a:'そらから聞いた',b1:'{n}が、かばってくれたって',b2:'グループのこと。{n}はうわさを回さなかったって',c:'{n}がいてくれて、ちょっと元気が出た。ありがとう'},
   neu:['グループのこと、聞いたよ','{n}も、あそこにいたんだね','…なにも言ってくれなかったんだね'],neuS:'なにも送っていなくても、{tgt}には「みんなが見ていた」と見えていました',
   end:[{t:'{tgt}に、自分のことばで話す',v:'peer'},{t:'先生に話す',v:'school'},{t:'おうちの人に話す',v:'home'},{t:'なにもしない',v:'none'}]},
- J:{ally:'あおい',
+ J:{ally:'あおい',rd:5,
   pre:[['みなと','明日の古典、小テストあるっけ'],['あおい','あるよ、助動詞'],['みなと','終わった']],
   start:v=>[['しゅん',v.t1],v.t2,v.tag,['みなと','草',{g:GL.kusa}],['しゅん','みんなも思っとったやろ？ｗ']],
   q1:'{tgt}も、このグループのメンバーです。あなたは？',
@@ -1859,7 +1859,7 @@ async function w1(id){
   await sys('10月14日（火）',id);
   await burst(id,[...C.pre,...C.start(v)]);
   const c=await choose(C.q1,C.o1,id);st.d1=c.v;st.w1t=c.t;
-  if(c.v==='quiet')await wait(2500,id);else{await me(c.t,12,id);if(c.v==='stop')await wait(1400,id);}
+  if(c.v==='quiet')await wait(2500,id);else{await me(c.t,C.rd||12,id);if(c.v==='stop')await wait(1400,id);}
   await burst(id,C.r1[c.v]);
   await wait(1800,id);await sys(C.s1,id);await burst(id,C.t1r);await wait(900,id);await burst(id,C.a1);
   await feel('1日目',id);
@@ -1869,14 +1869,14 @@ async function w2(id){
   await sys('10月15日（水）',id);await sys(C.inv,id);
   await burst(id,C.d2(v));
   const c=await choose(C.q2,C.o2,id);st.d2=c.v;
-  if(c.v==='none')await wait(2600,id);else{await me(c.t,33,id);if(c.v==='dis')await wait(1500,id);}
+  if(c.v==='none')await wait(2600,id);else{await me(c.t,5,id);if(c.v==='dis')await wait(1500,id);}
   await burst(id,C.r2[c.v]);
   await wait(1500,id);
   room('tgt','{tgt}','');clock(21,40);
   await sys(C.dmS,id);
   for(const t of C.dm)await say('{tgt}',t,id);
   const e=await choose(C.q2b,C.o2b,id);st.d2b=e.v;
-  if(e.v==='none'){await wait(2800,id);await sys('既読のまま、時間がすぎていきます',id);}else await me(e.t,44,id);
+  if(e.v==='none'){await wait(2800,id);await sys('既読のまま、時間がすぎていきます',id);}else await me(e.t,1,id);
   for(const t of C.r2b[e.v])await say('{tgt}',t,id);
   await feel('2日目',id);
 }
@@ -1885,7 +1885,7 @@ async function w3(id){
   await sys('10月16日（木）',id);
   await burst(id,C.d3);await wait(2600,id);await sys(C.noR,id);await burst(id,C.chat);
   const c=await choose(C.q3,C.o3,id);st.d3=c.v;
-  if(c.v==='reply'){await me(c.t,54,id);await burst(id,C.rep);await wait(900,id);
+  if(c.v==='reply'){await me(c.t,C.rd||12,id);await burst(id,C.rep);await wait(900,id);
     room('ura',C.room[0],fill(C.room[1]),'ura');clock(19,58);await burst(id,C.ura3);}
   else{await wait(2600,id);await sys('{tgt}がメッセージを取り消しました',id);await wait(900,id);}
   await wait(1200,id);
