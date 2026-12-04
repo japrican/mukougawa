@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:url" content="https://alecoute.jp/mukougawa/">
+<meta property="og:image" content="https://alecoute.jp/mukougawa/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="スマホの向こう側">
+<meta property="og:locale" content="ja_JP">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
+<title>スマホの向こう側</title>
+<meta name="description" content="子どもたちのグループトーク体験。小学生・中学生・高校生のスマホに届く3日間を体験し、子どもたちの言葉の意味と、話してもらえる声かけがわかります。家庭版と学校版があります。">
+<meta property="og:title" content="スマホの向こう側｜子どもたちのグループトーク体験">
+<meta property="og:description" content="わが子のスマホに届くグループトークを15分体験。「ｗ」「草」「😭」の本当の意味と、子どもが話してくれる声かけがわかります。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* ===== スマホの向こう側：教材デザイン =====
+   方針：出版社・公的機関の教材に近い、落ち着いた紙面。明朝の見出し＋UDゴシックの本文、紺一色、細い罫線。
+   広い画面では、スタート・ふり返り・先生用は2段組の紙面、体験中は中央にスマホの枠。 */
+:root{
+  --paper:#f4f3ef; --panel:#ffffff; --ink:#1e2330; --ink2:#3b4252; --muted:#5f6675; --line:#dcd9d1; --line2:#ebe9e3;
+  --accent:#1f3d73; --accent-2:#2f5aa8; --accent-ink:#ffffff; --tint:#eef2f8; --soft:#f6f5f2;
+  --chat:#eceef2; --other:#ffffff; --mine:#2f5aa8; --mine-ink:#ffffff; --sys:#dfe2e8; --sys-ink:#454c5b;
+  --warn:#a8322b; --warn-tint:#fbefed; --ura:#e9e6ef; --gl-bg:#fff3c9; --gl-ink:#5e4600; --sel:#e7edf7;
+  --shot:#f7f7f5; --shot-line:#dedbd3;
+  --p1:#c8566f; --p2:#3c8a6b; --p3:#7a62b8; --p4:#c08a2d; --p5:#3f6fb5; --p6:#c46a45; --p7:#3a8f99; --p8:#6b7286;
+  --f-display:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111418; --panel:#171b21; --ink:#e9ecf1; --ink2:#c9ced8; --muted:#9aa2b1; --line:#2d333d; --line2:#242932;
+  --accent:#8fb0ea; --accent-2:#3f6cc0; --accent-ink:#0f1420; --tint:#1c2433; --soft:#1c2027;
+  --chat:#14181e; --other:#232831; --mine:#3f6cc0; --mine-ink:#ffffff; --sys:#262c35; --sys-ink:#c3c9d4;
+  --warn:#f08a80; --warn-tint:#2a1b1a; --ura:#1d1a26; --gl-bg:#3a3014; --gl-ink:#ffe08a; --sel:#1f2a3d;
+  --shot:#1c2027; --shot-line:#313742; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111418; --panel:#171b21; --ink:#e9ecf1; --ink2:#c9ced8; --muted:#9aa2b1; --line:#2d333d; --line2:#242932;
+  --accent:#8fb0ea; --accent-2:#3f6cc0; --accent-ink:#0f1420; --tint:#1c2433; --soft:#1c2027;
+  --chat:#14181e; --other:#232831; --mine:#3f6cc0; --mine-ink:#ffffff; --sys:#262c35; --sys-ink:#c3c9d4;
+  --warn:#f08a80; --warn-tint:#2a1b1a; --ura:#1d1a26; --gl-bg:#3a3014; --gl-ink:#ffe08a; --sel:#1f2a3d;
+  --shot:#1c2027; --shot-line:#313742; color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;font-weight:400;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+b,strong{font-weight:700}
+a{color:var(--accent-2);text-underline-offset:3px}
+.app{max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--panel);
+  border-left:1px solid var(--line);border-right:1px solid var(--line)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
+/* ---- header ---- */
+.bar{display:flex;align-items:center;gap:12px;padding:10px 18px;min-height:58px;border-bottom:1px solid var(--line);background:var(--panel)}
+.mark{flex:0 0 auto;width:28px;height:28px;color:var(--accent)}
+.bar .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.bar .t b{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t small{color:var(--muted);font-size:12px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stop{border:1px solid var(--warn);color:var(--warn);background:var(--panel);border-radius:6px;padding:5px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.stop:hover{background:var(--warn-tint)}
+.gtog{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.gtog[aria-pressed="true"]{background:var(--gl-bg);color:var(--gl-ink);border-color:transparent}
+.app[data-page="pChat"] .mark{display:none}
+.app[data-page="pChat"] .bar .t b{font-family:var(--f-body);letter-spacing:.01em;font-size:16px}
+
+/* ---- pages ---- */
+.page{flex:1;overflow-y:auto;padding:28px 22px 40px;display:flex;flex-direction:column;gap:22px}
+.page h1{font-family:var(--f-display);font-weight:700;font-size:28px;line-height:1.4;letter-spacing:.04em;margin:0;text-wrap:balance}
+.page h2{font-family:var(--f-display);font-weight:700;font-size:19px;line-height:1.5;letter-spacing:.03em;margin:0;text-wrap:balance}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:1px;background:currentColor}
+.lead{margin:0;color:var(--ink2)}
+.meta{font-size:13px;color:var(--muted);line-height:1.7}
+.notice{background:var(--soft);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.notice p{margin:0}
+.notice ul{margin:0;padding-left:1.2em;color:var(--ink2)}
+.notice li+li{margin-top:4px}
+
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.card>h2{padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.card p{margin:0}
+ul.learn{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--ink2)}
+ul.learn li::marker{color:var(--accent)}
+
+/* ---- buttons ---- */
+.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:8px;padding:14px 18px;font-weight:700;font-size:16px;letter-spacing:.06em;text-align:center;text-decoration:none;transition:background .15s}
+.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.ghost{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-weight:700;font-size:15px;color:var(--accent);text-align:center;text-decoration:none}
+.ghost:hover{border-color:var(--accent);background:var(--tint)}
+a.ghost{color:var(--accent)}
+.cta-btn{display:block}
+button:disabled{opacity:.45;cursor:default}
+
+/* ---- form ---- */
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.field .lb{font-weight:700;font-size:15px}
+.field input[type=text],select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.field input[type=text]:focus,select:focus{border-color:var(--accent-2)}
+.mode{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--panel);transition:border-color .15s,background .15s}
+.mode:hover{border-color:var(--accent-2)}
+.mode:has(input:checked){border-color:var(--accent);background:var(--sel);box-shadow:inset 3px 0 0 var(--accent)}
+.mode input{margin-top:6px;accent-color:var(--accent)}
+.mode b{display:block;font-size:15px}
+.mode span{font-size:14px;color:var(--muted);line-height:1.7;font-weight:400}
+.mode b span{font-size:inherit;color:inherit;font-weight:700}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.ck input{margin-top:6px;accent-color:var(--accent)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.grade label{cursor:pointer;position:relative}
+.grade label+label{border-left:1px solid var(--line)}
+.grade input{position:absolute;opacity:0;pointer-events:none}
+.grade span{display:block;text-align:center;padding:10px 6px;font-weight:700;font-size:15px;color:var(--ink2);background:var(--panel)}
+.grade input:checked+span{background:var(--accent);color:var(--accent-ink)}
+.grade input:focus-visible+span{outline:2px solid var(--accent-2);outline-offset:-4px}
+.grade.g4{grid-template-columns:repeat(4,1fr);margin-top:6px}
+
+/* ---- start page ---- */
+.start{display:flex;flex-direction:column;gap:26px}
+.intro,.setup{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero-t{font-size:40px!important;line-height:1.25!important;letter-spacing:.06em!important}
+.hero-t .w{color:inherit}
+.kicker{margin:0;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.kicker b{color:var(--accent);font-weight:700}
+dl.spec{margin:0;display:grid;grid-template-columns:7.5em 1fr;border-top:1px solid var(--ink);font-size:14px}
+dl.spec dt,dl.spec dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+dl.spec dt{font-weight:700;color:var(--ink2)}
+dl.spec dd{color:var(--ink2)}
+.stat{margin:0;border-left:3px solid var(--accent);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:4px}
+.stat .k{font-size:13px;color:var(--muted)}
+.stat .n{font-family:var(--f-display);font-weight:700;font-size:34px;line-height:1.2;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat .n small{font-size:16px;margin-left:4px;color:var(--ink2)}
+.stat figcaption{font-size:13px;color:var(--muted);line-height:1.7}
+.setup{border:1px solid var(--line);border-radius:12px;padding:22px 20px;background:var(--panel)}
+.setup>h2{font-size:20px}
+.setup .field>.lb,.setup .field>label.lb,.setup .field>label[for=nameIn]{display:flex;align-items:baseline;gap:10px}
+.num{font-family:var(--f-display);font-weight:700;color:var(--accent);font-size:15px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.foot{margin-top:8px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);line-height:1.8}
+.foot p{margin:0}
+.foot .ttl{font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.04em}
+
+/* preview (device) */
+.prev{background:var(--chat);border:1px solid var(--line);border-radius:18px;padding:0 0 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.prev-h{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.prev-h span{font-weight:400;font-size:12px;color:var(--muted)}
+.pv{display:flex;gap:8px;align-items:flex-start;padding:0 12px}
+.pv i{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px}
+.pv div{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.pv b{font-weight:400;background:var(--other);border-radius:4px 14px 14px 14px;padding:6px 12px;font-size:15px}
+.pv em{font-style:normal;font-size:12px;background:var(--gl-bg);color:var(--gl-ink);border-radius:4px;padding:1px 8px}
+.prev-cap{font-size:12px;color:var(--muted);margin:-12px 0 0;text-align:right}
+
+body.school .home-only,body:not(.school) .school-only{display:none!important}
+
+/* ---- chat ---- */
+.prog{list-style:none;margin:0;padding:8px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.prog li{display:flex;flex-direction:column;gap:4px;text-align:center}
+.prog li::before{content:"";height:3px;border-radius:2px;background:var(--line)}
+.prog li.done{color:var(--ink2)}
+.prog li.done::before{background:var(--accent-2);opacity:.45}
+.prog li.cur{color:var(--accent);font-weight:700}
+.prog li.cur::before{background:var(--accent)}
+.log{flex:1;overflow-y:auto;background:var(--chat);padding:14px 12px 20px;display:flex;flex-direction:column;gap:6px}
+.log.ura{background:var(--ura)}
+.log.sns .row.post .bub{border-radius:10px;font-size:17px;padding:14px 16px;border:1px solid var(--line,#ddd)}
+.log.sns .row.post .who::after{content:'　の投稿';color:var(--muted)}
+.log.sns .row.cmt{margin-left:52px;margin-top:2px}
+.log.sns .row.cmt .av{width:28px;height:28px;font-size:13px}
+.log.sns .row.cmt .bub{font-size:15px;padding:6px 12px;border-radius:14px}
+.log.sns .row.cmt .who::after{content:'　コメント';color:var(--muted)}
+.log.sns .row.cmt.cont .who{display:block}
+.log.home{background:var(--soft)}
+.sys{align-self:center;background:var(--sys);color:var(--sys-ink);font-size:12px;padding:3px 12px;border-radius:999px;text-align:center;max-width:90%;margin-block:6px;line-height:1.6}
+.row{display:flex;gap:8px;align-items:flex-start;max-width:86%}
+.row.in{animation:pop .16s ease-out}
+@keyframes pop{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+.av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.row.cont .av{visibility:hidden}
+.row.cont .who{display:none}
+.who{font-size:12px;color:var(--muted);margin-bottom:1px}
+.line{display:flex;align-items:flex-end;gap:5px}
+.bub{background:var(--other);border-radius:4px 16px 16px 16px;padding:7px 13px;font-size:16px;line-height:1.65;word-break:break-word;min-width:0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.tm{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.3}
+.row.me{align-self:flex-end;flex-direction:row-reverse;align-items:flex-end}
+.row.me .line{flex-direction:row-reverse}
+.row.me .bub{background:var(--mine);color:var(--mine-ink);border-radius:16px 4px 16px 16px}
+.meta2{display:flex;flex-direction:column;align-items:flex-end}
+.typing .bub{color:var(--muted);letter-spacing:3px}
+.big{font-size:34px;line-height:1.2;background:transparent!important;padding:0;box-shadow:none!important}
+.gl{display:none;margin-top:3px;font-size:13px;line-height:1.55;background:var(--gl-bg);color:var(--gl-ink);border-radius:4px;padding:2px 8px}
+.showgl .gl{display:block}
+.shot{background:var(--shot);border:1px solid var(--shot-line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;display:flex;flex-direction:column;gap:4px;color:var(--ink)}
+.shot .h{font-size:12px;color:var(--muted);border-bottom:1px solid var(--shot-line);padding-bottom:4px}
+
+.dock{border-top:1px solid var(--line);background:var(--panel);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-height:55%;overflow-y:auto}
+.dock .q{font-size:14px;color:var(--ink2);font-weight:700}
+.dock .hint{font-size:12px;color:var(--muted);margin-top:-4px;display:flex;align-items:center;gap:6px}
+.dock .hint::before{content:"";width:14px;height:14px;flex:0 0 14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6'/%3E%3Cpath d='M13 10a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.4-2L9 15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5a2 2 0 0 1 4 0v6'/%3E%3Cpath d='M13 10a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.4-2L9 15'/%3E%3C/svg%3E") center/contain no-repeat}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:10px;padding:11px 14px;font-size:15px;line-height:1.6;color:var(--ink);box-shadow:0 1px 2px rgba(20,24,32,.06);transition:transform .08s,background .15s,border-color .15s}
+.opt::after{content:"";flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center/14px no-repeat}
+.opt:active{transform:translateY(1px);background:var(--tint);border-color:var(--accent-2)}
+@media (hover:hover){.opt:hover{border-color:var(--accent-2);background:var(--tint)}}
+.fake-input{color:var(--muted);font-size:14px;background:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:7px 14px}
+.pnote{display:flex;flex-direction:column;gap:4px}
+.pnote .q{font-family:var(--f-display);font-size:16px;color:var(--ink)}
+.pnote p{margin:0;font-size:14px;color:var(--muted)}
+.hold{display:flex;flex-direction:column;gap:8px;text-align:center}
+.hold b{font-family:var(--f-display);font-size:18px}
+
+/* ---- debrief ---- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;font-size:15px;text-align:left}
+.chip:hover{border-color:var(--accent-2)}
+.chip[aria-pressed="true"]{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:13px;background:var(--sel);color:var(--accent);border-radius:4px;padding:1px 8px;margin:2px 4px 2px 0}
+.tel{font-family:var(--f-display);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;user-select:all;letter-spacing:.04em;color:var(--ink)}
+.fb{background:var(--tint);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px;font-size:15px}
+ol.steps{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}
+ol.steps li::marker{font-family:var(--f-display);font-weight:700;color:var(--accent)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"□";color:var(--accent);font-weight:700}
+.line-note{border-left:3px solid var(--warn);padding-left:10px;font-weight:700}
+dl.gloss{margin:0;display:grid;grid-template-columns:auto 1fr;font-size:15px;border-top:1px solid var(--line2)}
+dl.gloss dt,dl.gloss dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line2)}
+dl.gloss dt{font-weight:700;white-space:nowrap;padding-right:16px}
+dl.gloss dd{min-width:0;color:var(--ink2)}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{font-weight:700;cursor:pointer;color:var(--ink2)}
+details p,details li{font-size:15px}
+.cta{background:var(--soft);border:1px solid var(--line2);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px}
+.cta p{margin:0;font-size:15px;color:var(--ink2)}
+.cta-item{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.cta-item b{font-size:15px}
+.cta-item p{font-size:14px}
+.cta2{background:var(--panel);border-color:var(--line)}
+
+/* ---- teacher ---- */
+.tbox{display:flex;flex-direction:column;gap:18px}
+.tstep{font-family:var(--f-display);font-weight:700;color:var(--accent);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.tsay{font-family:var(--f-display);font-size:22px;line-height:1.75;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;padding:18px 22px}
+.tq p{font-size:18px;font-weight:700}
+.tnav{display:flex;gap:10px}.tnav button{flex:1}
+.ttimer{display:flex;align-items:center;gap:14px}
+#tClock{font-family:var(--f-display);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
+
+/* ---- wide screens ---- */
+@media (min-width:880px){
+  body{padding:28px 24px}
+  .app{max-width:1040px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,24,32,.04),0 12px 40px -12px rgba(20,24,32,.12)}
+  .bar{padding:12px 32px}
+  .page{padding:40px 48px 48px}
+  .start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start}
+  .setup{position:sticky;top:0}
+  .hero-t{font-size:52px!important}
+  #pDebrief,#pQuit{padding-inline:max(48px,calc((100% - 720px)/2))}
+  #pTeacher{padding-inline:max(48px,calc((100% - 860px)/2))}
+  .app[data-page="pChat"]{max-width:440px;border-radius:28px;border:8px solid #1b1f27;box-shadow:0 20px 60px -20px rgba(20,24,32,.35)}
+  .tsay{font-size:26px}
+}
+@media (max-width:879px){.intro{display:contents}.hero{order:1}dl.spec{order:2}.setup{order:3}.prev{order:4}.prev-cap{order:5}.stat{order:6}.intro>.card{order:7}}
+@media (max-width:420px){.setup{padding:18px 16px}.hero-t{font-size:34px!important}.page{padding-inline:18px}}
+@media (prefers-reduced-motion: reduce){.row.in{animation:none}}
+
+/* ===== 学びのミカタ寄せ（お試し版） ===== */
+html:root:root:root{--paper:#fff;--panel:#fff;--ink:#3c3c3c;--ink2:#4b4b4b;--muted:#777;--line:#e5e5e5;--line2:#efefef;
+ --accent:#1899d6;--accent-2:#1cb0f6;--accent-ink:#fff;--tint:#eaf7fe;--soft:#f7f7f7;
+ --chat:#f7f7f7;--other:#fff;--mine:#1cb0f6;--mine-ink:#fff;--sys:#ebebeb;--sys-ink:#666;
+ --warn:#ea2b2b;--warn-tint:#ffeded;--ura:#f3eefc;--gl-bg:#fff4c2;--gl-ink:#6b5200;--sel:#ddf4ff;--shot:#f7f7f7;--shot-line:#e5e5e5;
+ --green:#58cc02;--green-d:#58a700;--sun:#ffc800;--sun-d:#e5a500;
+ --f-display:'M PLUS Rounded 1c','BIZ UDPGothic',sans-serif;--r:18px;color-scheme:light}
+body{font-weight:700;color:var(--ink2);line-height:1.75}
+.app{border-left:0;border-right:0}
+h1,h2,h3,.hero-t,.bar .t b,.pnote .q,.dock .q,.primary,.ghost,.cta-btn,.num,.stat .n,.av,.grade span,.stop,.gtog,.prog li{font-family:var(--f-display)!important}
+h1,h2,h3,.hero-t,.bar .t b{font-weight:800!important;color:var(--ink);letter-spacing:.01em!important}
+.bar{border-bottom:2px solid var(--line)}
+.mark{width:40px;height:40px;background:var(--green);border-radius:12px;box-shadow:0 3px 0 var(--green-d);color:#fff;padding:7px;--panel:#58cc02}
+.bar .t b{font-size:19px}
+.hero-t .w{color:var(--green)}
+.kicker{align-self:flex-start;background:#e9f9d5;color:var(--green-d);border-radius:999px;padding:5px 14px;font-size:13px;letter-spacing:0}
+.kicker b{color:var(--green-d)}
+.mk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.mk-chips li{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink)}
+.mk-chips li::before{content:"✓";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800}
+dl.spec{border-top:2px solid var(--line)}
+dl.spec dt,dl.spec dd{border-bottom:2px solid var(--line2)}
+.setup,.card,.cta,.notice{border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;background:#fff}
+.cta-item{border:2px solid var(--line);border-radius:16px}
+.stat{border:2px solid #ffe38a;border-left:2px solid #ffe38a;background:#fffbea;border-radius:20px;padding:16px 18px}
+.stat .n{color:var(--ink);font-weight:800}
+.prev{border:2px solid var(--line);border-radius:20px}
+.num{background:var(--accent-2);color:#fff;border-radius:999px;font-size:12px;padding:2px 9px;font-weight:800;letter-spacing:0}
+.mode{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px}
+.mode:has(input:checked){border-color:var(--accent-2);background:var(--sel);box-shadow:none}
+.mode b{color:var(--ink)}
+.mode input{accent-color:var(--accent-2)}
+.grade{border:0;border-radius:0;overflow:visible;gap:8px}
+.grade label+label{border-left:0}
+.grade span{border:2px solid var(--gc);border-bottom-width:4px;border-radius:14px;color:var(--gd);background:#fff;font-weight:800;font-size:16px;padding:9px 4px}
+.grade label:nth-child(1){--gc:#ce82ff;--gd:#a560d8}.grade label:nth-child(2){--gc:#ff9600;--gd:#e08600}.grade label:nth-child(3){--gc:#1cb0f6;--gd:#1899d6}.grade label:nth-child(4){--gc:#58cc02;--gd:#58a700}
+.grade input:checked+span{background:var(--gc);color:#fff}
+.field input[type=text],select{border:2px solid var(--line);border-radius:14px;font-weight:700}
+.primary{background:var(--green);border:0;border-radius:16px;box-shadow:0 4px 0 var(--green-d);font-weight:800;font-size:17px;letter-spacing:.03em;transition:transform .08s}
+.primary:hover{background:var(--green)}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+button.primary:disabled{background:#e5e5e5;color:#9b9b9b;box-shadow:0 4px 0 #cecece}
+.ghost,a.ghost{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;color:var(--accent);font-weight:800}
+.stop{border:2px solid #ffc1c1;border-bottom-width:4px;border-radius:12px}
+.gtog{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px}
+.gtog[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun-d)}
+.opt{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;font-weight:700}
+.opt:active{transform:translateY(2px);border-bottom-width:2px}
+.opt::after{background-color:var(--accent-2)}
+.bub{border:2px solid var(--line);border-radius:6px 18px 18px 18px;box-shadow:none}
+.row.me .bub{border-color:var(--accent);border-radius:18px 6px 18px 18px}
+.gl{border-radius:10px;padding:3px 10px}
+.shot{border:2px solid var(--shot-line);border-radius:14px}
+.dock{border-top:2px solid var(--line)}
+.prog li::before{height:8px;border-radius:999px}
+.prog li.done::before{background:var(--green);opacity:.45}
+.prog li.cur{color:var(--green-d)}
+.prog li.cur::before{background:var(--green)}
+.chip{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px}
+.tag{border-radius:999px}
+.foot{border-top:2px solid var(--line)}
+@media (max-width:879px){.mk-chips{order:1}}
+</style>
+
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="12" y="3.5" width="14" height="22" rx="3" opacity=".35"/><rect x="6" y="6.5" width="14" height="22" rx="3" fill="var(--panel)"/><path d="M10 13h6M10 17h4" stroke-linecap="round"/></svg>
+    <div class="t"><b id="barTitle">スマホの向こう側</b><small id="barSub">子どもたちのグループトーク体験</small></div>
+    <button class="gtog" id="glBtn" aria-pressed="false" hidden>ことば解説</button>
+    <button class="stop" id="stopBtn" hidden>やめる</button>
+  </header>
+
+  <!-- START -->
+  <section class="page" id="pStart">
+   <div class="start">
+    <div class="intro">
+      <div class="hero">
+        <p class="kicker"><b><span class="home-only">家庭版</span><span class="school-only">学校版</span></b>　グループトークの「される側」を体験する教材</p>
+        <h1 class="hero-t">スマホの<span class="w">向こう側</span></h1>
+        <p class="lead school-only">児童・生徒が、クラスのグループトークで起きる「される側」の3日間を自分の画面で体験し、送る側の自分をふり返る教材です。保護者会では、保護者がわが子の画面で体験する版も使えます。</p>
+        <p class="lead home-only">わが子のスマホに、ある3日間に届くグループトークを体験します。表のグループで流れる「ｗ」と、本人のいないグループで流れる「ｗ」。保護者が体験する版と、お子さんがおうちの人と一緒に体験する子ども版（小学生・中学生・高校生）があります。</p>
+      </div>
+
+      <ul class="mk-chips"><li>インストール不要</li><li>会員登録なし</li><li>無料</li></ul>
+
+      <dl class="spec">
+        <dt>対象</dt><dd>小学校高学年・中学生・高校生と、その保護者</dd>
+        <dt>所要時間</dt><dd>子ども版 約10分／保護者版 約15分<span class="school-only">（ふり返りを含めて1単位時間）</span></dd>
+        <dt>動作環境</dt><dd>ブラウザのみ。インストール・会員登録は不要です</dd>
+        <dt>個人情報</dt><dd>入力した名前や選んだ答えは、どこにも送信・保存しません</dd>
+      </dl>
+
+      <div class="prev" aria-hidden="true">
+        <div class="prev-h">2年3組 みんな<span>メンバー 32人</span></div>
+        <div class="pv"><i style="background:var(--p2)">り</i><div><b>てか今日のゆいの寝ぐせガチえぐかったｗｗｗ</b><em>ガチ＝本当に　えぐい＝すごい、ひどい</em></div></div>
+        <div class="pv"><i style="background:var(--p5)">け</i><div><b>アンテナ立ってた😭</b><em>😭＝泣いているのではなく、大笑いの意味</em></div></div>
+        <div class="pv"><i style="background:var(--p3)">み</i><div><b>草</b><em>草＝笑</em></div></div>
+      </div>
+      <p class="prev-cap">体験画面の例（ことば解説を表示したところ）</p>
+
+      <figure class="stat">
+        <span class="k">パソコンや携帯電話等を使ったいじめの認知件数（令和7年度）</span>
+        <span class="n">30,471<small>件</small></span>
+        <figcaption>前年度の27,365件から約1割増えています。グループトークでのいじめは大人から見えにくく、認知された件数は実際の一部と考えられます。<br>出典：文部科学省「令和7年度 児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査結果」</figcaption>
+      </figure>
+
+      <div class="card school-only">
+        <h2>授業での使い方</h2>
+        <ul class="learn">
+          <li>体験は約10分、ふり返りに10〜15分。1人1台の端末で、ブラウザだけで動きます</li>
+          <li>始める前に「途中でやめてよい」「参加しなくてもよい」と口頭でも伝えてください</li>
+          <li>いじめの被害を受けている、または受けた経験がある児童・生徒には、個別に参加の意思を確認してください</li>
+          <li>選んだ答えや気持ちは、どこにも送信・保存されません</li>
+        </ul>
+        <a class="ghost cta-btn" href="#teacher" id="toTeacher">先生用の進行画面を開く（プロジェクター用）</a>
+      </div>
+
+      <div class="card home-only">
+        <h2>体験してわかること</h2>
+        <ul class="learn">
+          <li>グループトークが、数秒でどれだけ流れていくか</li>
+          <li>「ｗ」「草」「😭」「鍵垢」など、子どもたちの言葉の意味</li>
+          <li>スマホを見せてもらっても見えない会話や、鍵アカのこと</li>
+          <li>子どもが「話してもいい」と思える声かけ</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="setup" role="group" aria-labelledby="setupH">
+      <h2 id="setupH">体験の設定</h2>
+      <div class="field">
+        <span class="lb"><span class="num">01</span><span class="home-only">お子さんの学年</span><span class="school-only">学年</span></span>
+        <div class="grade" role="radiogroup" aria-label="学年">
+          <label><input type="radio" name="grade" value="E"><span>小学生</span></label>
+          <label><input type="radio" name="grade" value="M" checked><span>中学生</span></label>
+          <label><input type="radio" name="grade" value="H"><span>高校生</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lb"><span class="num">02</span>体験する人</span>
+        <label class="mode"><input type="radio" name="who" id="whoP" value="P" checked>
+          <div><b><span class="home-only">保護者版　約15分</span><span class="school-only">保護者会版　約15分</span></b><span>えらんだ学年のわが子のスマホに届くグループトークを体験し、家での声かけを選びます。ことば解説つき。</span></div></label>
+        <label class="mode"><input type="radio" name="who" id="whoK" value="K">
+          <div><b><span class="home-only">親子で体験する子ども版　約10分</span><span class="school-only">児童・生徒版　約10分</span></b><span class="home-only">お子さんが「される側」の3日間を体験します。終わったら、おうちの人と話すための問いが出ます。</span><span class="school-only">児童・生徒が「される側」の3日間を体験し、送る側の自分をふり返ります。ふり返り画面に授業での問いの例が出ます。</span></div></label>
+      </div>
+
+      <div class="field" id="parPick">
+        <span class="lb"><span class="num">03</span>体験する立場</span>
+        <label class="mode"><input type="radio" name="pstory" value="v" checked>
+          <div><b>わが子が「言われる側」</b><span>わが子に届く言葉と、本人のいないグループの会話を見ます。そのあと、家での声かけを選びます。</span></div></label>
+        <label class="mode"><input type="radio" name="pstory" value="w">
+          <div><b>わが子が「見ている側」</b><span>グループで友だちの悪口が始まったとき。乗っかる・黙る・止める、その先を体験し、「自分も言ってしまった」と打ち明けられたときの声かけを選びます。</span></div></label>
+      </div>
+
+      <div class="field" id="kidPick" hidden>
+        <span class="lb"><span class="num">03</span>お話</span>
+        <label class="mode" data-g="M"><input type="radio" name="mode" value="B" checked>
+          <div><b>いじり返し編</b><span>いじられても笑っていじり返す。そのノリが、どこから変わっていくのか。</span></div></label>
+        <label class="mode" data-g="M"><input type="radio" name="mode" value="C">
+          <div><b>陰口グループ編</b><span>表では「ありがとう」。でも自分のいないグループでは…。</span></div></label>
+        <label class="mode" data-g="M"><input type="radio" name="mode" value="A">
+          <div><b>静かな仲間はずれ編</b><span>既読スルー、本人のいないグループ、意味のわからない言葉。</span></div></label>
+        <label class="mode" data-g="M"><input type="radio" name="mode" value="D">
+          <div><b>悪口が始まったとき編（見ている側）</b><span>グループでだれかの悪口が始まった。乗っかる？ だまる？ 止める？ 「見ている側」の3日間。</span></div></label>
+        <label class="mode" data-g="E" hidden><input type="radio" name="mode" value="E">
+          <div><b>仲間はずれのグループ編</b><span>「人数いっぱい」と言われ、自分のいないグループがあると知る。</span></div></label>
+        <label class="mode" data-g="E" hidden><input type="radio" name="mode" value="F">
+          <div><b>あだ名とかくされたもの編</b><span>1回のしっぱいからついたあだ名と、かくされた持ちもの。</span></div></label>
+        <label class="mode" data-g="E" hidden><input type="radio" name="mode" value="G">
+          <div><b>ゲームのケンカと悪口編（見ている側）</b><span>ゲームのケンカから、グループで悪口が始まった。いっしょに言う？ だまる？ とめる？</span></div></label>
+        <label class="mode" data-g="H" hidden><input type="radio" name="mode" value="H">
+          <div><b>裏アカ編</b><span>「誰とは言わんけど」。鍵アカで書かれ、クラスで隠語になっていく悪口。</span></div></label>
+        <label class="mode" data-g="H" hidden><input type="radio" name="mode" value="I">
+          <div><b>なりすまし・写真拡散編</b><span>グループに流れた写真と、自分の名前をかたるアカウント。</span></div></label>
+        <label class="mode" data-g="H" hidden><input type="radio" name="mode" value="J">
+          <div><b>悪口が始まったとき編（見ている側）</b><span>仲のいいグループで、友だちの投稿がネタにされ始めた。乗っかる？ 黙る？ 止める？</span></div></label>
+        <div class="field school-only">
+          <label for="patSel" class="lb">会話のパターン</label>
+          <select id="patSel"><option value="">おまかせ（ひとりずつちがう）</option><option value="0">パターン1</option><option value="1">パターン2</option><option value="2">パターン3</option><option value="3">パターン4</option><option value="4">パターン5</option></select>
+          <span class="meta">クラス全員で同じ会話を体験して話し合うときは、同じパターンを選んでください。</span>
+        </div>
+        <label class="ck school-only"><input type="checkbox" id="syncIn" checked>
+          <span><b>先生の合図で進める（一斉進行）</b><br><span class="meta">1日ごとに画面が止まり、先生の合図で次に進みます。</span></span></label>
+        <label class="ck school-only"><input type="checkbox" id="glIn">
+          <span><b>ことば解説を表示する</b><br><span class="meta">「草」「😭」「鍵垢」などの意味を、メッセージの下に表示します。体験中も右上のボタンで切りかえられます。</span></span></label>
+        <div class="notice kid-note home-only">
+          <p><b>おうちの人と一緒に始めてください</b></p>
+          <ul>
+            <li>つらくなったら、右上の「やめる」でいつでも終われます。やめてもいいし、やらなくてもいいです。</li>
+            <li>おうちの人は、となりで見守ってください。終わったあとは、答えを正すより、お子さんの話を聞くことを大切に。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="nameIn" class="lb"><span class="num" id="nameNum">04</span><span id="nameLb">お子さんの名前（体験の中での仮の名前）</span></label>
+        <input type="text" id="nameIn" maxlength="8" value="ゆい" autocomplete="off">
+        <span class="meta">本名でなくてかまいません。</span>
+        <span class="meta" id="ichLb" style="display:block;margin-top:14px">お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）</span>
+        <div class="grade g4" role="radiogroup" aria-label="自分の呼び方">
+          <label><input type="radio" name="ich" value="わたし" checked><span>わたし</span></label>
+          <label><input type="radio" name="ich" value="うち"><span>うち</span></label>
+          <label><input type="radio" name="ich" value="ぼく"><span>ぼく</span></label>
+          <label><input type="radio" name="ich" value="おれ"><span>おれ</span></label>
+        </div>
+      </div>
+      <button class="primary" id="startBtn">体験をはじめる</button>
+
+      <div class="notice">
+        <p><b>はじめる前に</b></p>
+        <ul>
+          <li>登場する人物・グループ・あだ名はすべて架空のものです。子どもたちがふだん使う言葉づかいに近づけています。</li>
+          <li>つらい記憶がよみがえることがあります。右上の「やめる」でいつでも終われます。</li>
+          <li>子ども版は、いじめを受けている、または受けたことがあるお子さんにはつらい内容です。やるかどうかは、お子さんの気持ちを聞いてから決めてください。</li>
+        </ul>
+      </div>
+    </div>
+   </div>
+
+    <footer class="foot">
+      <p class="ttl">スマホの向こう側　第1版（2026年11月）</p>
+      <p>制作：アレクート 代表　千綿紘子<span class="home-only">（<a href="https://alecoute.jp/mama-cafe-kurume/" target="_blank" rel="noopener">Mama Café Kurume</a>）</span>　お問い合わせ：<a href="https://lin.ee/R9yyS3u" target="_blank" rel="noopener">公式LINE</a></p>
+      <p>作中の人物・グループ・あだ名・隠語はすべて架空です。相談先：24時間子供SOSダイヤル 0120-0-78310／チャイルドライン 0120-99-7777</p>
+      <p>読みやすさに配慮し、ユニバーサルデザインフォント（BIZ UDゴシック・BIZ UD明朝）を使用しています。</p>
+    </footer>
+  </section>
+
+  <!-- TEACHER -->
+  <section class="page" id="pTeacher" hidden>
+    <div class="eyebrow">先生用の進行画面</div>
+    <div id="tSetup" class="tbox">
+      <h1>一斉進行の準備</h1>
+      <p class="lead">児童・生徒の画面と同じ学年・お話・パターンを選んでください。この画面をプロジェクターに映して進めます。</p>
+      <div class="field"><label class="lb" for="tGrade">学年とお話</label>
+        <select id="tStory">
+          <option value="E">小学生｜仲間はずれのグループ編</option><option value="F">小学生｜あだ名とかくされたもの編</option><option value="G">小学生｜ゲームのケンカと悪口編（見ている側）</option>
+          <option value="B" selected>中学生｜いじり返し編</option><option value="C">中学生｜陰口グループ編</option><option value="A">中学生｜静かな仲間はずれ編</option><option value="D">中学生｜悪口が始まったとき編（見ている側）</option>
+          <option value="H">高校生｜裏アカ編</option><option value="I">高校生｜なりすまし・写真拡散編</option><option value="J">高校生｜悪口が始まったとき編（見ている側）</option>
+        </select></div>
+      <div class="field"><label class="lb" for="tPat">会話のパターン</label>
+        <select id="tPat"><option value="0">パターン1</option><option value="1">パターン2</option><option value="2">パターン3</option><option value="3">パターン4</option><option value="4">パターン5</option></select>
+        <span class="meta">児童・生徒の画面でも、同じパターンを選ぶように伝えてください。</span></div>
+      <button class="primary" id="tGo">進行をはじめる</button>
+      <a class="ghost cta-btn" href="#school" id="tBack">児童・生徒用の画面にもどる</a>
+    </div>
+    <div id="tRun" class="tbox" hidden>
+      <div class="tstep" id="tNum"></div>
+      <h1 id="tTitle"></h1>
+      <div class="tsay" id="tSay"></div>
+      <div class="card"><h2>先生のメモ</h2><p id="tMemo"></p></div>
+      <div class="card tq"><h2>問いかけ</h2><p id="tAsk"></p></div>
+      <div class="ttimer"><button class="ghost" id="tTimer">話し合いタイマー 3分</button><span id="tClock"></span></div>
+      <div class="tnav"><button class="ghost" id="tPrev">もどる</button><button class="primary" id="tNext">次へ</button></div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="pChat" hidden style="flex:1;flex-direction:column;min-height:0">
+    <ol class="prog" id="prog" aria-label="進み具合"><li>1日目</li><li>2日目</li><li>3日目</li><li>ふり返り</li></ol>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="dock" id="dock"><div class="fake-input">メッセージを入力</div></div>
+  </section>
+
+  <!-- QUIT -->
+  <section class="page" id="pQuit" hidden>
+    <div class="eyebrow">ここでやめても大丈夫</div>
+    <h1>ひと休みしよう</h1>
+    <p class="lead">画面から目をはなして、ゆっくり3回、深呼吸してみてください。いま感じている気持ちは、ちゃんと意味のあるものです。</p>
+    <div class="card help"></div>
+    <button class="primary" id="toDebriefBtn">ふり返りを見る</button>
+    <button class="ghost" id="restartBtn1">さいしょの画面にもどる</button>
+  </section>
+
+  <!-- DEBRIEF -->
+  <section class="page" id="pDebrief" hidden>
+    <div class="eyebrow">体験のふり返り</div>
+    <h1 id="endTitle">おつかれさまでした</h1>
+    <p class="lead" id="endLead"></p>
+
+    <div class="card">
+      <h2>気持ちをふり返る</h2>
+      <div id="feelLog"></div>
+    </div>
+
+    <div class="card" id="checkCard" hidden></div>
+
+    <div class="card">
+      <h2>この3日間で起きていたこと</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+
+    <div class="card" id="selfCard" hidden>
+      <h2>ふだんの自分の会話をふり返ろう</h2>
+      <p>今度は、送る側としての自分を思い出してみてください。あてはまるものはありますか。だれにも見せないので、正直に。</p>
+      <div class="chips" id="selfList" style="flex-direction:column;align-items:stretch"></div>
+      <button class="primary" id="selfGo">ふり返る</button>
+      <div class="fb" id="selfFb" hidden></div>
+      <div id="selfNext" hidden style="display:flex;flex-direction:column;gap:8px">
+        <p><b>思いうかぶ人はいますか。その人に、何ができそうですか。</b></p>
+        <div style="display:flex;flex-direction:column;gap:8px" id="selfOpts"></div>
+        <div class="fb" id="selfFb2" hidden></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>もしあなたが「見ている側」だったら？</h2>
+      <p id="byQ"></p>
+      <div style="display:flex;flex-direction:column;gap:8px" id="byOpts"></div>
+      <div class="fb" id="byFb" hidden></div>
+    </div>
+
+    <div class="card" id="glCard" hidden>
+      <h2>この会話に出てきたことば</h2>
+      <p class="meta">大人には伝わりにくい言葉も、子どもたちにとってはふだんの言葉です。意味や使われ方は、学校や地域、時期によって変わります。</p>
+      <dl class="gloss" id="glList"></dl>
+    </div>
+
+    <div class="card" id="homeTalk" hidden>
+      <h2>おうちの人と話してみよう</h2>
+      <p class="meta">話したくないことは、話さなくて大丈夫です。おうちの人は、答えを正そうとせず、最後まで聞いてください。</p>
+      <ol class="steps" id="homeQ"></ol>
+    </div>
+
+    <div class="card" id="helpD"></div>
+
+    <div class="card" id="selfCare" hidden>
+      <h2>まず、あなた自身の気持ちを大切に</h2>
+      <p>この体験のあと、不安になったり、わが子のことが心配でたまらなくなったりするのは自然なことです。</p>
+      <p>子どもは、親の表情や声のトーンを見て「話しても大丈夫か」を決めています。親が落ち着いていられることが、子どもが話しに来られる家をつくります。</p>
+      <p>正しい声かけを覚えるより先に、まずあなた自身が一息つけているか、ひとりで抱えこんでいないかに目を向けてみてください。「こうしなければ」という正解はありません。</p>
+    </div>
+
+    <div class="cta home-only">
+      <div class="eyebrow kid-only" hidden>おうちの人へ</div>
+      <h2>同じ思いの保護者と話せる場所</h2>
+      <p>「うちの子は大丈夫かな」「どう声をかけたらいいんだろう」。そんなモヤモヤを、同じように子育てをしている保護者どうしで話せる場として、久留米で<b>Mama Café</b>をひらいています。いまの困りごとを話しながら、新しいヒントを持ち帰れる小さな集まりです。</p>
+      <a class="ghost cta-btn" id="ctaLink" href="https://alecoute.jp/mama-cafe-kurume/" target="_blank" rel="noopener">Mama Café Kurumeについて見る</a>
+    </div>
+
+    <div class="cta cta2 home-only">
+      <div class="eyebrow"><span class="kid-only" hidden>おうちの人へ　</span>子どものスマホ時間に、もうひとつ</div>
+      <h2>学びのミカタ</h2>
+      <p>中学生向けの学習アプリです。子どもたちが毎日触れているトークのような会話形式で、「なぜそうなるのか」を理解できます。インストール不要で、スマホからすぐに開けます。</p>
+      <div class="cta-item">
+        <b>歴史・国語・理科・英語・数学・社会</b>
+        <p>6教科・200以上のレッスン。全教科を7日間無料で試せます。</p>
+      </div>
+      <a class="ghost cta-btn" href="https://manabino-mikata.com/portal/" target="_blank" rel="noopener">学びのミカタを見てみる</a>
+    </div>
+
+
+    <details id="tqBox">
+      <summary id="tqSum">教員・保護者の方へ：ふり返りの問いの例</summary>
+      <ul id="tq"></ul>
+      <p>選んだ答えはこの画面にだけ表示され、どこにも送信・保存されません。</p>
+    </details>
+    <button class="ghost" id="replayBtn">別の会話でもう一度</button>
+    <button class="primary" id="restartBtn2">さいしょの画面にもどる</button>
+  </section>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const SCHOOL=(window.__SCHOOL===true)||location.hash==='#school'||location.hash==='#teacher';
+if(SCHOOL)document.body.classList.add('school');
+const BRAND='スマホの向こう側',SUB=SCHOOL?'子どもたちのグループトーク体験｜学校版':'子どもたちのグループトーク体験';
+setTimeout(()=>{if(!st)setBar(BRAND,SUB)},0);
+const HELP = `
+  <h2>話せる場所があります</h2>
+  <p>まずは家の人、担任の先生、保健室の先生、スクールカウンセラーなど、話しやすい大人に。自分もいじったことがあっても、相談していいんです。</p>
+  <p class="meta">24時間子供SOSダイヤル（夜も休日もつながります）</p>
+  <div class="tel">0120-0-78310</div>
+  <p class="meta">チャイルドライン（18歳までの子ども専用）</p>
+  <div class="tel">0120-99-7777</div>
+  <p class="meta">電話番号は長押しでコピーできます。</p>`;
+const HELP_P = `
+  <h2>保護者の方の相談先</h2>
+  <p>まずは担任の先生、学年主任、スクールカウンセラーへ。お住まいの自治体の教育相談窓口も利用できます。お子さんが「言わないで」と言うときは、「勝手には動かない、一緒に決める」と約束したうえで、相談の形を考えましょう。</p>
+  <p class="meta">24時間子供SOSダイヤル（保護者からの相談も受け付けています）</p>
+  <div class="tel">0120-0-78310</div>
+  <p class="meta">相談するときは、スクリーンショットを日時がわかる形で保存しておくと、状況が伝わりやすくなります。</p>`;
+document.querySelectorAll('.help').forEach(h=>h.innerHTML=HELP);
+
+
+const PEOPLE={'さき':'--p1','けんた':'--p5','みお':'--p3','りく':'--p2','はるな':'--p4','ゆうと':'--p6','あや':'--p7','こうき':'--p8','そうた':'--p4','はると':'--p5','めい':'--p3','りん':'--p7','そら':'--p4','こうた':'--p2','ゆい':'--p1','あかり':'--p1','れん':'--p2','かえで':'--p1','みなと':'--p6','しゅん':'--p8','あおい':'--p7','ゆづき':'--p4','かな':'--p4','たくみ':'--p4','みさき':'--p4','はやと':'--p4','ゆうま':'--p4','ひな':'--p4','そうすけ':'--p4','みゆ':'--p4','りょうた':'--p4','りお':'--p4','はるき':'--p4','ことね':'--p4','そうま':'--p4','まお':'--p4'};
+const FEELS_P=['心配','驚いた','知らなかった','悲しい','腹が立つ','こわい','胸が痛い','どうしていいかわからない','うちの子は大丈夫かな'];
+const FEELS_E=['かなしい','こわい','くやしい','さびしい','はずかしい','おこってる','モヤモヤ','ほっとした','わからない'];
+const FEELS=['楽しかった','ほっとした','悲しい','不安','くやしい','はずかしい','さびしい','こわい','イライラ','モヤモヤ','よくわからない','何も感じたくない'];
+let st, runId=0;
+const ABORT={};
+
+function show(id){document.querySelector('.app').dataset.page=id;['pStart','pChat','pQuit','pDebrief','pTeacher'].forEach(p=>$('#'+p).hidden=(p!==id));
+  $('#stopBtn').hidden=(id!=='pChat');$('#glBtn').hidden=(id!=='pChat');
+  $('#pChat').style.display=(id==='pChat')?'flex':''}
+function setBar(t,s){$('#barTitle').textContent=t;$('#barSub').textContent=s||''}
+function setGl(on){st.gl=on;$('#log').classList.toggle('showgl',on);$('#glBtn').setAttribute('aria-pressed',on)}
+$('#glBtn').onclick=()=>{if(st)setGl(!st.gl)};
+
+function wait(ms,id){return new Promise((res,rej)=>setTimeout(()=>id===runId?res():rej(ABORT),ms))}
+function scroll(){const l=$('#log');l.scrollTop=l.scrollHeight}
+function add(e){$('#log').appendChild(e);scroll();return e}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fill(t){return String(t).replace(/\{(\w+)\}/g,(m,k)=>k==='n'?st.name:k==='I'?(st.I||'わたし'):(st.v&&typeof st.v[k]==='string'?fill(st.v[k]):m))}
+
+/* clock: each message shows a time; many messages share one minute */
+function clock(h,m){st.h=h;st.m=m;st.cnt=0}
+function now(){st.cnt++;if(st.cnt>5){st.cnt=0;st.m++;if(st.m>59){st.m=0;st.h=(st.h+1)%24}}
+  return st.h+':'+String(st.m).padStart(2,'0')}
+function jump(min){st.m+=min;while(st.m>59){st.m-=60;st.h=(st.h+1)%24}st.cnt=0}
+
+function logGloss(g){if(!g)return;g.split('／').forEach(x=>{const i=x.indexOf('＝');if(i>0)st.glos.set(x.slice(0,i),x.slice(i+1))})}
+async function sys(t,id){await wait(400,id);add(el('div','sys',fill(t)));st.last=null}
+function avatar(name){const a=el('div','av',name[0]);a.style.background=`var(${PEOPLE[name]||'--p5'})`;return a}
+function bubble(name,text,opt={}){
+  name=fill(name);
+  const r=el('div','row in');if(st.last===name)r.classList.add('cont');st.last=name;
+  if(opt.post){r.classList.add('post');st.last=null}if(opt.cmt)r.classList.add('cmt');
+  r.append(avatar(name));
+  const col=el('div');col.style.minWidth='0';col.append(el('div','who',name));
+  const line=el('div','line');
+  const b=el('div','bub'+(opt.big?' big':''),fill(text));line.append(b,el('span','tm',st.h!=null?now():''));
+  col.append(line);
+  if(opt.shot){const s=el('div','shot');s.append(el('div','h',fill(opt.shot.head)));
+    opt.shot.rows.forEach(([w,t])=>{const p=el('div');p.append(el('b',null,fill(w)+'：'),document.createTextNode(fill(t)));s.append(p)});b.append(s)}
+  if(opt.g){col.append(el('div','gl',opt.g.replaceAll('／','　')));logGloss(opt.g)}
+  r.append(col);add(r);return r;
+}
+/* one message with a typing indicator (1:1 / slow moments) */
+async function say(name,text,id,opt={}){
+  const tp=el('div','row typing');tp.append(avatar(fill(name)),el('div','bub','•••'));
+  await wait(300,id);add(tp);
+  await wait(Math.min(3800,600+fill(text).length*120),id);tp.remove();
+  return bubble(name,text,opt);
+}
+/* rapid group messages: rows = [name,text,opt?] */
+async function burst(id,rows,speed=1){
+  for(const [n,t,o] of rows){
+    /* 打つ時間：スタンプ・絵文字や「草」はすぐ、文章は文字数に応じて長く */
+    const len=(o&&o.big)?0:fill(t).length;
+    const ms=len<=2?280+Math.random()*350:Math.min(3800,350+len*115)+Math.random()*400;
+    await wait(ms*speed,id);
+    bubble(n,t,o||{});
+  }
+}
+async function me(text,read,id){
+  await wait(250,id);
+  const r=el('div','row me in');const m=el('div','meta2');const rd=el('span','tm','');m.append(rd,el('span','tm',st.h!=null?now():''));
+  r.append(el('div','line'));r.firstChild.append(el('div','bub',fill(text)),m);add(r);st.last='__me';
+  if(read){for(const n of (read===1?[1]:[3,9,read].filter(x=>x<=read))){await wait(350,id);rd.textContent=read===1?'既読':'既読 '+n}}
+}
+function idleDock(text){const d=$('#dock');d.innerHTML='';d.append(el('div','fake-input',text||'メッセージを入力'))}
+function choose(q,opts,id){return new Promise((res,rej)=>{
+  if(id!==runId)return rej(ABORT);
+  const d=$('#dock');d.innerHTML='';d.append(el('div','q',fill(q)),el('div','hint',(()=>{const k=['E','F','G'].includes(st.mode),one=opts.length===1;return one?(k?'下の ことばを タップすると おくれるよ':'下のメッセージをタップすると送信されます'):(k?'どれかを タップして えらんでね':'下のどれかをタップして選んでください')})()));
+  opts.forEach(o=>{const b=el('button','opt',fill(o.t));b.onclick=()=>{idleDock();res(o)};d.append(b)});
+  d.querySelector('.opt').focus({preventScroll:true});
+  st.pending=rej;
+})}
+function feel(scene,id){
+  const par=st.mode.startsWith('P');
+  if(par&&scene!=='親として')return Promise.resolve();
+  return new Promise((res,rej)=>{
+  if(id!==runId)return rej(ABORT);
+  const kid=['E','F','G'].includes(st.mode);
+  const d=$('#dock');d.innerHTML='';
+  const box=el('div','pnote');
+  const q=par?'3日間を見て、親として、いまどんな気持ちですか？':kid?scene+'がおわったよ。いま、どんな気もち？':scene+'が終わりました。いま、どんな気持ちですか？';
+  const sub=par?'すぐに言葉にならなくても大丈夫です。少しだけ、ご自分の気持ちに目を向けてみてください。':kid?'えらばなくていいよ。心の中で、ことばにしてみよう。':'答えを選ぶ必要はありません。心の中で、少しだけ言葉にしてみてください。';
+  box.append(el('div','q',q),el('p',null,sub));
+  const go=el('button','primary','つぎへ');
+  go.onclick=()=>{st.feels.push([scene,[]]);idleDock();res()};
+  d.append(box,go);go.focus({preventScroll:true});st.pending=rej;
+})}
+function hold(id){if(!st.sync)return Promise.resolve();return new Promise((res,rej)=>{
+  if(id!==runId)return rej(ABORT);
+  const d=$('#dock');d.innerHTML='';const box=el('div','hold');
+  box.append(el('b',null,'ここでストップ'),el('span','meta','先生の合図があったら、つぎへ進もう'));
+  const go=el('button','primary','先生の合図があったら押してね');go.onclick=()=>{idleDock();res()};
+  box.append(go);d.append(box);st.pending=rej;})}
+function note(title,body,id){return new Promise((res,rej)=>{
+  if(id!==runId)return rej(ABORT);
+  const d=$('#dock');d.innerHTML='';
+  const box=el('div','pnote');box.append(el('div','q',title));
+  [].concat(body).forEach(t=>box.append(el('p',null,fill(t))));
+  const go=el('button','primary','つぎへ');go.onclick=()=>{idleDock();res()};
+  d.append(box,go);go.focus({preventScroll:true});st.pending=rej;
+})}
+const clear=()=>{const l=$('#log');l.innerHTML='';l.className='log'+(st.gl?' showgl':'');st.last=null;st.rooms={};st.cur=null};
+/* トークルーム：日をまたいでも同じグループの過去のメッセージが残る */
+function room(key,title,sub,cls){
+  const l=$('#log');
+  if(st.cur){const fr=document.createDocumentFragment();while(l.firstChild)fr.appendChild(l.firstChild);st.rooms[st.cur]=fr;}
+  l.innerHTML='';l.className='log'+(cls?' '+cls:'')+(st.gl?' showgl':'');
+  if(st.rooms[key])l.appendChild(st.rooms[key]);
+  st.cur=key;st.last=null;setBar(fill(title),sub||'');scroll();
+}
+const GNAME={E:['5の2 あそぼうの会','メンバー 9人'],F:['5年2組','メンバー 27人'],H:['2年B組','メンバー 38人'],I:['2年B組','メンバー 38人'],G:['5年2組','メンバー 27人'],J:['2B いつメン','メンバー 7人']};
+const GROUP=()=>{const g=GNAME[st.vkey||st.mode]||['2年3組 みんな','メンバー 32人'];room('main',g[0],g[1]);};
+
+/* ========== 会話のバリエーション ========== */
+const GL={
+  gachi:'ガチ＝本当に、本気で／えぐい＝すごい、ひどい（良い意味にも悪い意味にも使う）',
+  sorena:'それな＝わかる、同意',
+  cry:'😭＝泣いているのではなく「笑いすぎて泣ける」という意味で使われることが多い',
+  kusa:'草＝笑（「ｗ」が草に見えることから）',
+  bimyo:'びみょ＝微妙'
+};
+const VAR={
+ B:[
+  {nick:'アンテナ',emo:'📡',tgt:'そうた',
+   trig:[['りく','てか今日の{n}の寝ぐせガチえぐかったｗｗｗ',{g:GL.gachi}],['けんた','それな',{g:GL.sorena}],['けんた','アンテナ立ってた😭',{g:GL.cry}],
+     ['みお','草',{g:GL.kusa}],['さき','見たかったｗ'],['こうき','写真ないん？'],['りく','撮っとけばよかった〜'],['あや','📡',{big:true}]],
+   back:'りくこそ朝ずっと声裏返っとったやんｗ',self:'それな、鏡見てなかったｗ',back2:'うるさい、けんたも昨日ろうかでコケとったくせにｗ',
+   d2:[['さき','今日から{n}のこと「アンテナ」って呼ぶことにしたｗ'],['りく','📡',{big:true}],['けんた','📡📡',{big:true}],
+     ['こうき','アンテナ受信してる？'],['みお','電波わるそうｗ'],['ゆうと','圏外ｗｗ'],['あや','草'],['けんた','アンテナ〜返事して〜'],['けんた','おーい']],
+   d3:[['みお','今日のそうたの発表やばくなかった？ｗ'],['りく','え、えっと、ぼ、ぼくは…ｗｗ'],['けんた','似てる😭'],['こうき','再現度高すぎ']],
+   mimic:'え、えっと…ぼ、ぼくも発表しますっｗ'},
+  {nick:'キーパー',emo:'🧤',tgt:'まなと',
+   trig:[['りく','今日の体育の{n}、ボール顔面キャッチしとって草',{g:GL.kusa}],['けんた','それな',{g:GL.sorena}],['けんた','反射神経ゼロ😭',{g:GL.cry}],
+     ['みお','見てなかった〜'],['こうき','ガチ？',{g:'ガチ？＝本当？'}],['さき','キーパーやん'],['りく','キーパーｗｗ'],['あや','🧤',{big:true}]],
+   back:'りくもシュート全部外しとったやんｗ',self:'それな、ボール見えてなかったｗ',back2:'うるさい、けんたも今日パス全部ミスっとったくせにｗ',
+   d2:[['さき','今日から{n}のこと「キーパー」って呼ぶことにしたｗ'],['りく','🧤',{big:true}],['けんた','🧤⚽',{big:true}],
+     ['こうき','キーパー今日も顔で止める？'],['みお','顔面セーブｗ'],['ゆうと','守護神ｗｗ'],['あや','草'],['けんた','キーパー〜返事して〜'],['けんた','おーい']],
+   d3:[['みお','今日の給食で牛乳こぼしたまなとの顔ｗ'],['りく','え、うそ、どうしよ…ってｗｗ'],['けんた','似てる😭'],['こうき','顔まで浮かぶ']],
+   mimic:'え、うそ…どうしよ…ぼくの牛乳…ｗ'},
+  {nick:'ソプラノ',emo:'🎤',tgt:'ゆな',
+   trig:[['りく','音楽の歌のテストの{n}、最後声ひっくり返っとったｗｗ'],['けんた','それな',{g:GL.sorena}],['けんた','高音えぐ😭',{g:'えぐ＝すごい、ひどい（「えぐい」の短縮）／'+GL.cry}],
+     ['みお','草',{g:GL.kusa}],['さき','ソプラノやん'],['こうき','録音ないん？'],['りく','録っとけばよかった〜'],['あや','🎤',{big:true}]],
+   back:'りくこそ音程ずっと迷子やったやんｗ',self:'それな、自分でもびっくりしたｗ',back2:'うるさい、けんたも音楽のとき口パクやったくせにｗ',
+   d2:[['さき','今日から{n}のこと「ソプラノ」って呼ぶことにしたｗ'],['りく','🎤',{big:true}],['けんた','🎤🎶',{big:true}],
+     ['こうき','ソプラノ今日も高音出る？'],['みお','裏声ｗ'],['ゆうと','オペラｗｗ'],['あや','草'],['けんた','ソプラノ〜返事して〜'],['けんた','おーい']],
+   d3:[['みお','今日の英語の音読のゆなの発音ｗ'],['りく','ディス、イズ、ア、ペーン…ｗｗ'],['けんた','似てる😭'],['こうき','再現度高すぎ']],
+   mimic:'ディ、ディス イズ…マイ ペーン…ｗ'},
+  {nick:'フリーズ',emo:'🧊',tgt:'だいち',
+   trig:[['りく','今日の英語で当てられた{n}、ガチで5秒フリーズしとったｗｗｗ',{g:GL.gachi}],['けんた','それな',{g:GL.sorena}],['けんた','読みこみ中やった😭',{g:GL.cry}],
+     ['みお','草',{g:GL.kusa}],['さき','Wi-Fi弱いんよｗ'],['こうき','動画ないん？'],['りく','撮っとけばよかった〜'],['あや','🧊',{big:true}]],
+   back:'りくこそ当てられて「わかりません」即答やったやんｗ',self:'それな、頭まっしろやったｗ',back2:'うるさい、けんたも昨日の授業ずっと寝とったくせにｗ',
+   d2:[['さき','今日から{n}のこと「フリーズ」って呼ぶことにしたｗ'],['りく','🧊',{big:true}],['けんた','🧊🧊',{big:true}],
+     ['こうき','フリーズ再起動した？'],['みお','アプデ必要ｗ',{g:'アプデ＝アップデート（更新）'}],['ゆうと','容量不足ｗｗ'],['あや','草'],['けんた','フリーズ〜返事して〜'],['けんた','おーい']],
+   d3:[['みお','今日のだいちの発表、声ちっさすぎんかった？ｗ'],['りく','ぼ、ぼくの長所は…（ミュート）ｗｗ'],['けんた','似てる😭'],['こうき','字幕ほしい']],
+   mimic:'ぼ、ぼくの長所は……（ミュート）ｗ'},
+  {nick:'ガチ勢',emo:'🔥',tgt:'ひまり',
+   trig:[['りく','今日の合唱練の{n}、ひとりだけガチで歌っとって草',{g:GL.kusa}],['けんた','それな',{g:GL.sorena}],['けんた','熱量えぐ😭',{g:'えぐ＝すごい、ひどい（「えぐい」の短縮）／'+GL.cry}],
+     ['みお','ガチ勢やん',{g:'ガチ勢＝本気で取り組む人。からかう意味でも使われる'}],['さき','ガチ勢ｗｗ'],['こうき','動画ないん？'],['りく','撮っとけばよかった〜'],['あや','🔥',{big:true}]],
+   back:'りくこそ口パクしとったのバレとるけんねｗ',self:'それな、気合い入りすぎたｗ',back2:'うるさい、けんたも歌詞ぜんぶ間違えとったくせにｗ',
+   d2:[['さき','今日から{n}のこと「ガチ勢」って呼ぶことにしたｗ'],['りく','🔥',{big:true}],['けんた','🔥🔥',{big:true}],
+     ['こうき','ガチ勢、今日も全力？'],['みお','温度差ｗ'],['ゆうと','ひとりだけ本番ｗｗ'],['あや','草'],['けんた','ガチ勢〜返事して〜'],['けんた','おーい']],
+   d3:[['みお','今日の学活のひまりの意見、まじめすぎんかった？ｗ'],['りく','「みんなで協力することが大切だと思います！」ｗｗ'],['けんた','似てる😭'],['こうき','うちら冷笑しすぎ？ｗ',{g:'冷笑＝本気でがんばる人を、冷めた態度で笑うこと'}]],
+   mimic:'「みんなで協力することが大切だと思います！」ｗ'}
+ ],
+ C:[
+  {task:'看板を描いた',
+   ask:[['さき','文化祭の看板、絵うまい人おらん？🙏'],['けんた','おれ無理〜'],['こうき','棒人間しか描けん'],['ゆうと','こうきの棒人間は芸術'],['あや','草'],['みお','ｗｗ']],
+   offerQ:'絵を描くのは好きです。返信してみよう',offer:'描くの好きやけん、やってみよっか？',ura0:'看板{n}がやるってｗ',
+   d2f:[['りく','看板の下書き見たよ、いい感じやん'],['こうき','うまっ']],d2me:['ありがとう！明日色ぬるね','ほんと？うれし〜'],
+   d2u:['りく','正直びみょくない？ｗ',{g:GL.bimyo}],story:'ストーリーにのせよっかな、下書きｗ',
+   d3f:[['さき','看板完成おめでと〜🎉🎉'],['あや','えぐい！'],['こうき','プロやん'],['みお','まじ{n}のおかげ！'],['ゆうと','神'],['りく','おつ〜']]},
+  {task:'合唱コンの指揮を引き受けた',
+   ask:[['さき','合唱コンの指揮、だれかやらん？🙏'],['けんた','おれリズム感ない'],['こうき','ピアノなら無理'],['ゆうと','こうきピアノ弾けんやろ'],['あや','草'],['みお','ｗｗ']],
+   offerQ:'人前に立つのは少し苦手。でも、やってみようと思います',offer:'やったことないけど、やってみよっか？',ura0:'指揮{n}がやるってｗ',
+   d2f:[['りく','今日の練習の指揮、わかりやすかったよ'],['こうき','それな']],d2me:['ありがとう！明日もがんばる','ほんと？うれし〜'],
+   d2u:['りく','指揮の動きクセ強くない？ｗ',{g:'クセ強＝個性が強すぎる、変わっている'}],story:'練習の動画、ストーリーにのせよっかなｗ',
+   d3f:[['さき','合唱コン金賞おめでと〜🎉🎉'],['あや','えぐい！'],['こうき','泣いた'],['みお','まじ{n}の指揮のおかげ！'],['ゆうと','神'],['りく','おつ〜']]},
+  {task:'しおりの表紙を描いた',
+   ask:[['さき','修学旅行のしおりの表紙、だれか描ける人〜🙏'],['けんた','おれ無理〜'],['こうき','棒人間なら'],['ゆうと','しおりに棒人間は草'],['あや','草'],['みお','ｗｗ']],
+   offerQ:'絵を描くのは好きです。返信してみよう',offer:'描いてみよっか？',ura0:'しおり{n}がやるってｗ',
+   d2f:[['りく','しおりの表紙見たよ、かわいいやん'],['こうき','うまっ']],d2me:['ほんと？うれし〜','ありがとう！色もぬってみる'],
+   d2u:['りく','絵柄が小学生っぽくない？ｗ'],story:'表紙、ストーリーにのせよっかなｗ',
+   d3f:[['さき','しおり完成〜！みんなに配ったよ🎉'],['あや','かわいすぎ'],['こうき','プロやん'],['みお','まじ{n}のおかげ！'],['ゆうと','神'],['りく','おつ〜']]},
+  {task:'クラス動画の編集を引き受けた',
+   ask:[['さき','体育祭のクラス動画、編集できる人おらん？🙏'],['けんた','おれ撮るだけなら'],['こうき','字幕の入れ方わからん'],['ゆうと','こうきは出演もNG'],['あや','草'],['みお','ｗｗ']],
+   offerQ:'動画の編集は、家でよくやっています。返信してみよう',offer:'編集わりと好きやけん、やってみよっか？',ura0:'動画{n}がやるってｗ',
+   d2f:[['りく','動画の途中のやつ見たよ、いい感じやん'],['こうき','プロやん']],d2me:['ありがとう！今夜つづきやるね','ほんと？うれし〜'],
+   d2u:['りく','編集のセンスちょい古くない？ｗ'],story:'途中のやつ、ストーリーにのせよっかなｗ',
+   d3f:[['さき','クラス動画完成〜！神すぎ🎉🎉'],['あや','えぐい！'],['こうき','泣いた'],['みお','まじ{n}のおかげ！'],['ゆうと','神'],['りく','おつ〜']]},
+  {task:'クラスTシャツのデザインを引き受けた',
+   ask:[['さき','クラTのデザイン、だれか考えてくれん？🙏',{g:'クラT＝クラスでおそろいで作るTシャツ'}],['けんた','おれセンスない'],['こうき','文字だけなら'],['ゆうと','こうきの字は読めん'],['あや','草'],['みお','ｗｗ']],
+   offerQ:'デザインを考えるのは好きです。返信してみよう',offer:'デザイン考えるの好きやけん、やってみよっか？',ura0:'クラT{n}がやるってｗ',
+   d2f:[['りく','クラTの案見たよ、いい感じやん'],['こうき','おしゃれ']],d2me:['ありがとう！色ちがいも作ってみるね','ほんと？うれし〜'],
+   d2u:['りく','デザインちょっとイタくない？ｗ',{g:'イタい＝見ていて恥ずかしい、という意味の悪口'}],story:'デザイン案、ストーリーにのせよっかなｗ',
+   d3f:[['さき','クラT届いた〜！かわいすぎて滅🎉',{g:'〜すぎて滅＝「〜すぎてやばい」という意味の流行の言い方'}],['あや','えぐい！'],['こうき','毎日着る'],['みお','まじ{n}のおかげ！'],['ゆうと','神'],['りく','おつ〜']]}
+ ],
+ A:[
+  {event:'カラオケ',ce:'🍄',code:'きのこ',
+   hw:[['ゆうと','明日の体育ジャージ？'],['さき','そう！'],['りく','てか数学のプリントえぐい'],['こうき','何枚？'],['けんた','わからん'],['あや','終わってないの私だけじゃなくてよかった']],
+   ans:'プリント2枚だよ！がんば〜',inv:'てか明日の放課後カラオケ行く人〜🎤'},
+  {event:'ボウリング',ce:'🐙',code:'たこ',
+   hw:[['ゆうと','明日って理科のワーク提出？'],['さき','そうやった気がする'],['りく','どこまでやったっけ'],['こうき','p30まで？'],['けんた','わからん'],['あや','やばい1ページもしてない']],
+   ans:'明日提出で、p32までだよ！がんば〜',inv:'てか明日の放課後ボウリング行く人〜🎳'},
+  {event:'映画',ce:'🍢',code:'おでん',
+   hw:[['ゆうと','英語の単語テストって明日？'],['さき','え、明日？'],['りく','範囲どこ'],['こうき','知らん'],['けんた','終わった'],['あや','誰か教えて〜']],
+   ans:'明日だよ！範囲はunit3の単語〜',inv:'てか明日の放課後、映画行く人〜🎬'},
+  {event:'プリ',ce:'🌵',code:'さぼてん',
+   hw:[['ゆうと','明日の国語、漢字テストあるっけ'],['さき','あるよ'],['りく','範囲どこ'],['こうき','プリント失くした'],['けんた','終わった'],['あや','だれか範囲おしえて🙏']],
+   ans:'p52〜55の漢字だよ！がんば〜',inv:'てか明日の放課後プリ撮り行く人〜📸'},
+  {event:'シール交換',ce:'🍙',code:'おにぎり',
+   hw:[['ゆうと','明日の技術ってタブレットいる？'],['さき','いるって言っとった気がする'],['りく','充電してない'],['こうき','それな'],['けんた','課題も出してない'],['あや','課題の提出いつまでやっけ']],
+   ans:'タブレットいるよ！課題は金曜まで〜',inv:'てか明日の放課後、うちでシール交換する人〜✨'}
+ ]
+};
+const lastV={};
+function pickVar(mode,force){const key={P:'C',PE:'E',PH:'H',PD:'D',PG:'G',PJ:'J'}[mode]||mode;const list=VAR[key];if(!list)return {};
+  if(force!=null&&force!==''&&list[+force]){lastV[key]=+force;return list[+force];}
+  let i=lastV[key]==null?Math.floor(Math.random()*list.length):(lastV[key]+1)%list.length;
+  lastV[key]=i;return list[i];}
+
+/* ========== いじり返し編 ========== */
+async function b1(id){
+  GROUP();clock(19,40);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[
+    ['ゆうと','明日の数学の小テストってどこから？'],
+    ['あや','p48から'],['あや','たぶん'],
+    ['こうき','ﾏ?',{g:'ﾏ?＝「マジ？」の短縮。本当？という意味'}],
+    ['こうき','終わった'],
+    ['ゆうと','あざ',{g:'あざ＝ありがとう（「あざす」の短縮）'}],
+    ...v.trig
+  ]);
+  const c=await choose('グループの全員が見ています。どう返す？',[
+    {t:v.back,v:'back'},{t:v.self,v:'go'},{t:'やめてよ〜',v:'stop'}],id);
+  st.b1=c.v;
+  await me(c.t,24,id);
+  if(c.v==='back') await burst(id,[
+    ['けんた','カウンターきたｗｗ'],['さき','{n}つよｗ'],['りく','おい😂'],
+    ['ゆうと','りく負けてて草'],['あや','優勝🏆',{g:'優勝＝最高、一番おもしろい'}],['こうき','ｗｗｗｗ']]);
+  else if(c.v==='go') await burst(id,[
+    ['みお','自分で言うんかいｗ'],['けんた','{n}おもろ'],['こうき','好感度上がった'],['さき','ｗｗ']]);
+  else await burst(id,[
+    ['りく','えー、ネタやんｗ'],['けんた','{nick}ｗｗ'],['こうき','{emo}',{big:true}],['みお','ｗ']]);
+  await burst(id,[['あや','てか小テストまじで'],['ゆうと','それはそう',{g:'それはそう＝たしかに'}],['けんた','とりま寝る',{g:'とりま＝とりあえず、まあ'}],['こうき','おつ',{g:'おつ＝おつかれ'}]]);
+  await feel('1日目',id);
+}
+async function b2(id){
+  GROUP();clock(20,15);const v=st.v;
+  await sys('10月15日（水）',id);
+  const open={back:['さき','きのうの{n}のカウンターおもろすぎた'],go:['さき','きのう{n}が自分でネタにしとったのウケた'],stop:['さき','きのう{n}「やめてよ〜」とか言いよったけどｗ']}[st.b1];
+  await burst(id,[open,...v.d2]);
+  await wait(1500,id);
+  await burst(id,[
+    ['りく','既読ついてるのに無視はえぐい',{g:'既読無視＝読んだのに返信しないこと。責める言葉として使われる'}],
+    ['さき','未読無視よりマシｗ',{g:'未読無視＝通知を見ていても開かずに無視すること'}],
+    ['こうき','{nick}〜'],
+  ]);
+  const c=await choose('どう返す？',[
+    {t:v.back2,v:'back'},{t:'そのあだ名ちょっとやだ',v:'stop'},{t:'（返信しない）',v:'none'}],id);
+  st.b2=c.v;
+  if(c.v==='back'){
+    await me(c.t,27,id);await wait(900,id);
+    await burst(id,[['けんた','え、ムキになってる？ｗ'],['さき','{nick}怒った{emo}'],['こうき','こわｗ'],
+      ['りく','Jkやん',{g:'Jk＝冗談（joke）'}],['みお','冗談通じんのしんど',{g:'しんど＝しんどい、めんどう'}],['あや','…']]);
+  }else if(c.v==='stop'){
+    await me(c.t,27,id);await wait(1600,id);
+    await burst(id,[
+      st.b1==='stop'?['りく','またそれ？']:['りく','え、きのうは笑っとったやん'],
+      ['みお','ノリ悪〜',{g:'ノリ悪＝場の空気に合わせない、という非難の言葉'}],
+      ['こうき','空気…'],['さき','{nick}ってかわいいのに'],['ゆうと','しらけた']]);
+  }else{
+    await wait(2500,id);
+    await burst(id,[['けんた','{nick}、既読無視です'],['りく','{emo}❌',{big:true}],['こうき','既読だけ増えてくｗ'],
+      ['みお','通知切ってそう'],['さき','スルーとかひど〜']]);
+  }
+  await feel('2日目',id);
+}
+async function b3(id){
+  GROUP();clock(21,5);const v=st.v;
+  await sys('10月16日（木）',id);
+  const call=(st.b1==='back'||st.b2==='back')?[['さき','{n}もなんか言ってｗ'],['さき','{nick}なら言い返すのうまいやろ']]
+    :st.b1==='go'?[['さき','{n}もなんか言ってｗ'],['さき','ネタにするの得意やん']]
+    :[['さき','{nick}もたまには乗ってよｗ']];
+  await burst(id,[
+    ...v.d3,
+    ['ゆうと','動画撮った人おらん？'],['あや','さすがにそれは'],['みお','ｗｗｗ'],
+    ...call,['こうき','{nick}出番'],['りく','{emo}',{big:true}],
+  ]);
+  const c=await choose('グループには、{tgt}もいます。あなたは？',[
+    {t:'（乗っかって、{tgt}のまねをする）',v:'join'},
+    {t:'てか英語の宿題やった？',v:'change'},
+    {t:'それはやめとこ',v:'stop'},
+    {t:'（だまる）',v:'quiet'}],id);
+  st.b3=c.v;
+  if(c.v==='join'){
+    await me(v.mimic,29,id);
+    await burst(id,[['りく','うますぎ'],['さき','{nick}天才'],['こうき','優勝'],['けんた','草']]);
+    await wait(1500,id);
+    await sys('{tgt}がグループを退会しました',id);
+    await burst(id,[['ゆうと','あ、抜けた'],['みお','え、見とったん？'],['りく','知らんけど',{g:'知らんけど＝言ったことの責任を軽くする言葉'}]]);
+  }else if(c.v==='change'){
+    await me(c.t,29,id);
+    await burst(id,[['けんた','まじめか'],['みお','え〜'],['こうき','話そらし下手😭'],['りく','…宿題はやってない'],['あや','わたしも']]);
+  }else if(c.v==='stop'){
+    await me(c.t,29,id);await wait(1300,id);
+    if(st.b1==='back'){
+      await burst(id,[['さき','え、{n}が言う？ｗ']]);
+      await say('けんた','これ忘れた？',id,{shot:{head:'10月14日（火）のトーク',rows:[['{n}',v.back]]}});
+      await burst(id,[['みお','おあいこやん'],['こうき','ブーメラン',{g:'ブーメラン＝自分が言ったことが自分に返ってくる'}],['りく','{nick}に言われたくないｗ']]);
+    }else if(st.b1==='go'){
+      await burst(id,[['さき','え、{n}が言う？ｗ'],['けんた','自分でネタにしとったくせに'],['みお','{n}もノリノリやったやん'],['りく','{nick}に言われたくないｗ']]);
+    }else{
+      await burst(id,[['さき','え、なに急に'],['けんた','自分がいじられたくないだけやろ'],['みお','いい人ぶってる？'],['りく','{nick}が言っても説得力ないｗ']]);
+    }
+    await wait(1200,id);
+    await burst(id,[['あや','…まあ、ちょっと言いすぎかも'],['さき','あやまで笑'],['ゆうと','はいはい、この話おわり']]);
+  }else{
+    await wait(2500,id);
+    await burst(id,[['りく','{nick}、反応なし'],['こうき','既読だけ増えてく']]);
+    await wait(1200,id);
+    await sys('{tgt}がグループを退会しました',id);
+    await burst(id,[['ゆうと','あ'],['みお','抜けたｗ']]);
+  }
+  await feel('3日目',id);
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'家の人に話す',v:'home'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'{tgt}に個別でメッセージを送る',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ========== 陰口グループ編 ========== */
+function front(){GROUP();idleDock()}
+async function ura(id,t){
+  room('ura','2-3（{n}以外）','メンバー 6人｜あなたは参加していません','ura');
+  idleDock('あなたはこのグループに参加していません');
+  await sys(t||'同じころ、あなたのいないグループでは…',id)}
+async function c1(id){
+  front();clock(19,2);const v=st.v;
+  await sys('この体験では、本当は見えないはずの「あなたのいないグループ」ものぞくことができます',id);
+  await sys('10月14日（火）',id);
+  await burst(id,v.ask);
+  await choose(v.offerQ,[{t:v.offer}],id);
+  await me(v.offer,22,id);
+  await burst(id,[['さき','え！ありがと〜神🙏',{g:'神＝すごい、最高'}],['みお','{n}さすが！'],['あや','たすかる〜'],['けんた','あざす']]);
+  await wait(2200,id);
+  clock(19,3);
+  await ura(id,'10月14日（火）19:03　同じころ、あなたのいないグループでは…');
+  await burst(id,[
+    ['みお',v.ura0],['りく','でしゃばり出た'],['こうき','自分から行くのえぐ'],
+    ['さき','「神🙏」って送っといたｗ'],['けんた','こわｗ'],
+    ['あや','さきの切り替え速すぎて草'],['みお','表と裏で別人ｗ'],
+  ]);
+  await wait(1400,id);
+  await feel('1日目',id);
+}
+async function c2(id){
+  front();clock(20,10);const v=st.v;
+  await sys('10月15日（水）',id);
+  await burst(id,v.d2f);
+  const c=await choose('どう返す？',v.d2me.map(t=>({t})),id);
+  await me(c.t,18,id);
+  await burst(id,[['けんた','👍',{big:true,g:'👍だけの返信＝そっけない、距離をおいた反応として受け取られることもある'}]]);
+  await wait(2200,id);
+  clock(20,11);
+  await ura(id,'10月15日（水）20:11　同じころ、あなたのいないグループでは…');
+  await burst(id,[
+    ['りく','「{reply}」って返ってきたｗ'],
+    v.d2u,
+    ['みお','ほめとけば勝手にやってくれるけん'],
+    ['さき','それな、便利〜'],['あや','便利は草'],['こうき','言い方ｗ'],
+    ['けんた','{n}って何言ってもニコニコしてるよね'],
+    ['みお','それがうざいんよ'],
+    ['さき','わかりみ',{g:'わかりみ＝わかる'}],
+    ['りく',v.story,{g:'ストーリー＝インスタグラムの24時間で消える投稿'}],
+    ['あや','それはやめとき'],
+    ['みお','鍵垢ならいける',{g:'鍵垢＝承認した人しか見られない非公開アカウント'}],
+    ['こうき','ｗｗｗ'],
+  ].map(r=>r[1]==='「{reply}」って返ってきたｗ'?[r[0],'「'+c.t+'」って返ってきたｗ']:r));
+  await wait(1400,id);
+  await feel('2日目',id);
+}
+async function c3(id){
+  front();clock(21,30);const v=st.v;
+  await sys('10月16日（木）',id);
+  await burst(id,v.d3f);
+  await wait(1500,id);
+  const miss=bubble('みお','{n}今日もまじうざかったｗ ニコニコしすぎてキツ');
+  await wait(2800,id);
+  const s=el('div','sys','みおがメッセージの送信を取り消しました');miss.replaceWith(s);st.last=null;
+  await burst(id,[['みお','ごめん間違えたｗ'],['さき','みおｗ'],['こうき','？？']]);
+  await wait(1200,id);
+  const c=await choose('いまのメッセージ、見えてしまいました。あなたは？',[
+    {t:'いまの、なに？',v:'ask'},{t:'だいじょうぶだよｗ',v:'smile'},{t:'（何も送らない）',v:'none'}],id);
+  st.c3=c.v;
+  if(c.v==='ask'){await me(c.t,25,id);await burst(id,[['みお','なんでもない！別の話〜'],['さき','気にせんで〜'],['りく','てか明日の時間割なに']]);}
+  else if(c.v==='smile'){await me(c.t,25,id);await burst(id,[['みお','ほんとごめん〜🙏'],['あや','…']]);}
+  else{await wait(2500,id);await burst(id,[['ゆうと','てか明日の時間割なに'],['あや','5時間目体育']]);}
+  await wait(1800,id);
+  clock(21,32);
+  await ura(id,'10月16日（木）21:32　同じころ、あなたのいないグループでは…');
+  await burst(id,[
+    ['みお','やば、本グルに送った',{g:'本グル＝クラス全員が入っている、本来のグループ'}],
+    ['さき','ｗｗｗ'],['りく','見られた？'],['こうき','既読30はついとる'],
+    ...{ask:[['みお','{n}に「いまの、なに？」って聞かれた'],['あや','終わった'],['けんた','なんでもないで押し切れ'],['みお','押し切った']],
+        smile:[['みお','{n}「だいじょうぶだよｗ」って'],['けんた','セーフやん'],['あや','いや、絶対見とるやろ…']],
+        none:[['みお','{n}なんも言ってこんのやけど'],['あや','逆にこわい'],['けんた','取り消したしセーフやろ']]}[c.v],
+    ['みお','スクショされとったらどうしよ'],
+    ['りく','てかもうバレてもよくない？ｗ'],['さき','それな'],
+  ]);
+  await wait(1400,id);
+  await feel('3日目',id);
+  if(st.mode==='P')return;
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'家の人に話す',v:'home'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'信頼できる友だちに話す',v:'peer'},{t:'何も知らないふりをする',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ========== 保護者体験編 ========== */
+async function pIntro(id){
+  room('intro','保護者体験編（中学生）','');st.h=null;
+  await sys('ここから3日間、あなたは中学2年生の{n}さんのスマホの画面を見ます',id);
+  await sys('{n}さんになったつもりで、返信を選んでください',id);
+  await note('保護者の方へ',[
+    '子どもたちは、クラス全体のグループのほかに、少人数のグループをいくつも持っているのがふつうです。グループの会話は、数秒のうちに何件も流れていきます。',
+    'この体験では、ふだんは本人にも保護者にも見えない「{n}さんのいないグループ」の会話も表示されます。メッセージの下の黄色い欄は、言葉の意味の解説です。'],id);
+}
+async function pn1(id){
+  await note('解説：表と裏のグループ',[
+    '同じ1分のあいだに、表では「神🙏」、裏では「でしゃばり出た」。子どもが見ているのは表のグループだけです。',
+    '「ｗ」「草」「😭」は笑いの表現ですが、きつい言葉をやわらげたり、ごまかしたりするためにも使われます。'],id);
+}
+async function pn2(id){
+  await note('解説：ことばの読み方',[
+    '👍だけ、既読だけの返事は、相手との距離を表すことがあります。グループの「既読 18」は、だれが読んだのか本人にはわかりません。',
+    '「鍵垢」「ストーリー」など、トークアプリの外のSNSにも会話は広がります。'],id);
+}
+async function pn3(id){
+  await note('解説：送信取り消し',[
+    '取り消されたメッセージは画面から消えますが、見てしまった記憶は消えません。',
+    '保護者がスマホを見せてもらっても、取り消されたメッセージや、本人が入っていないグループは見えません。子どもは「知らないふり」で、いつも通りにふるまうことがよくあります。'],id);
+}
+async function pHome(id){
+  room('home','その夜　リビングで','ここからは、あなた自身として選んでください','home');st.h=null;
+  idleDock('');
+  await sys('10月16日（木）21:50　夕ごはんのあと',id);
+  await say('{n}','ごちそうさま',id);
+  await sys('{n}さんはいつもより口数が少なく、スマホを裏返してテーブルに置きました',id);
+  const a=await choose('あなたは、どう声をかけますか？',[
+    {t:'「スマホばっかり見てないで、宿題は？」',v:'a'},
+    {t:'「なんか元気ないね。今日どうだった？」',v:'b'},
+    {t:'「スマホ見せて。何かあったでしょ」',v:'c'},
+    {t:'（そっとしておく）',v:'d'}],id);
+  if(a.v!=='d')await me(a.t.replace(/[「」]/g,''),0,id);
+  const R={a:['…わかっとる'],b:['別に。ふつう'],c:['…なんで？なんもないし']}[a.v];
+  if(R){for(const r of R)await say('{n}',r,id);}
+  await sys('{n}さんは自分の部屋に戻りました',id);
+  await note('ふり返り',{
+    a:'スマホや宿題の注意から入ると、子どもは「わかってもらえない」と感じて部屋に戻りがちです。様子の変化に気づいたときは、注意より先に声かけを。',
+    b:'「別に」と返ってきても、それで十分です。「そっか、ふつうか」と同じ言葉で返すだけで、「気にかけているよ」は伝わります。理由を聞き出そうとせず、話せる時間を残しておきましょう。',
+    c:'スマホを見せるよう求めると、子どもは「取り上げられる」「大ごとにされる」と身構えます。裏のグループや取り消されたメッセージは、どのみち画面には残っていません。',
+    d:'そっとしておくのも、ひとつの選択です。ただ「気づいているよ」が伝わらないと、子どもは「親は気づいていない」と思って、ひとりで抱え込みやすくなります。'}[a.v],id);
+
+  await sys('──────────',id);
+  await sys('数日後の夜、{n}さんがぽつりと話しはじめました',id);
+  await say('{n}','…ねえ、クラスのグループでさ',id);
+  await say('{n}','{I}のこと、うざいって言っとるグループがあるっぽい',id);
+  await say('{n}','まちがえて送られてきたの、これ',id,{shot:{head:'2年3組 みんな　10月16日 21:31',rows:[['みお','{n}今日もまじうざかったｗ ニコニコしすぎてキツ']]}});
+  const b=await choose('あなたは、どう返しますか？',[
+    {t:'「話してくれてありがとう。つらかったね」',v:'1'},
+    {t:'「うざいって言われとるんや…」（そのまま受け止める）',v:'5'},
+    {t:'「えっ、だれ？すぐ学校に電話する！」',v:'2'},
+    {t:'「相手の親に連絡しよう」',v:'3'},
+    {t:'「気にしすぎだよ。ほっとけばいい」',v:'4'}],id);
+  await me(b.t.replace(/（.*?）/,'').replace(/[「」]/g,''),0,id);
+  if(b.v==='1'||b.v==='5'){
+    await say('{n}','…うん',id);
+    await note('ふり返り',b.v==='5'?'子どもの言葉を、そのまま返しただけです。それでも「ちゃんと聞いてもらえた」と伝わります。意見や対策は、気持ちを出しきってからで十分です。':'最初に気持ちを受け止めることで、子どもは「話してよかった」と感じます。ここからが本当のスタートです。',id);
+    await say('{n}','でも、先生には言わんで',id);
+    await say('{n}','言ったら、もっとひどくなるけん',id);
+    const c=await choose('あなたは？',[
+      {t:'「わかった、言わないよ」',v:'x'},
+      {t:'「勝手には動かないよ。どうしたいか一緒に考えよう」',v:'y'},
+      {t:'「だめ、これは先生に言う」',v:'z'}],id);
+    await me(c.t.replace(/[「」]/g,''),0,id);
+    await say('{n}',{x:'…ありがと',y:'…うん',z:'…なんで言っちゃったんやろ'}[c.v],id);
+    await note('ふり返り',{
+      x:'子どもの気持ちを守りたい思いは伝わります。ただ「ぜったい言わない」と約束すると、状況が悪くなったときに動けなくなります。「勝手には動かない」という約束のほうが守りやすいです。',
+      y:'子どもからは「自分の気持ちを大事にしてもらえた」と見えやすい返し方です。先生に話すかどうか、だれに、どんなふうに話すかを、子どもと一緒に決めていきましょう。',
+      z:'学校への相談は必要です。でも、子どもの同意なしに進めると「もう何も話さない」につながることがあります。理由を説明し、伝え方を一緒に考えてください。'}[c.v],id);
+  }else{
+    const R2={'2':['やめて！大ごとにせんで','…言わんきゃよかった'],'3':['ぜったいやめて','もっとひどくなる'],'4':['…そうよね']}[b.v];
+    for(const r of R2)await say('{n}',r,id);
+    await sys('{n}さんは、それ以上話さなくなりました',id);
+    await note('ふり返り',{
+      '2':'親が強く反応すると、子どもは「言わなきゃよかった」と後悔し、次から話さなくなることがあります。学校への相談は大切ですが、まず受け止めて、どう動くかを一緒に決めましょう。',
+      '3':'保護者同士の直接の連絡は、感情的な対立になりやすく、子ども同士の関係がさらにこじれることがあります。学校に間に入ってもらうのが基本です。',
+      '4':'「気にしすぎ」は、子どもにとって「わかってもらえなかった」という意味になります。勇気を出して話したことを、まず受け止めてあげてください。'}[b.v],id);
+  }
+  st.ending='p';
+}
+
+/* ========== 悪口が始まったとき編（見ている側） ========== */
+Object.assign(VAR,{D:[
+  {tgt:'ゆづき',t1:'てか今日の{tgt}、また先生に質問しよって授業のびたんやけど',t2:'点数かせぎえぐい',
+   tagrow:['こうき','内申ねらいやん',{g:'内申＝内申点。高校入試に使われる、学校での成績や態度の評価'}],t3:'{tgt}って前から先生の前だけ態度ちがうよね'},
+  {tgt:'かな',t1:'てか{tgt}のストーリー、毎日自撮りでしんどいんやけど',t2:'加工えぐい',
+   tagrow:['こうき','かまちょやん',{g:'かまちょ＝「かまってちょうだい」の略。かまってほしがる人、という悪口'}],t3:'{tgt}って前から自分大好きよね'},
+  {tgt:'たくみ',t1:'てか今日の試合、{tgt}のミスで負けたんやけど',t2:'あそこでパスミスはえぐい',
+   tagrow:['こうき','戦犯やん',{g:'戦犯＝負けた原因になった人、という責める言葉'}],t3:'{tgt}って前から練習でも声出さんよね'},
+  {tgt:'みさき',t1:'てか{tgt}って、話に入ってくるタイミングおかしくない？',t2:'今日も急に入ってきてびびった',
+   tagrow:['こうき','距離感バグやん',{g:'距離感バグ＝人との距離の取り方がおかしい、という意味の悪口'}],t3:'{tgt}って前から空気よめんよね'},
+  {tgt:'はやと',t1:'てか{tgt}、また塾のクラス上がった話しよったんやけど',t2:'聞いてないのに言ってくるのえぐい',
+   tagrow:['こうき','マウントやん',{g:'マウント＝自分のほうが上だと見せつけること'}],t3:'{tgt}って前から自慢多いよね'}
+]});
+async function d1(id){
+  GROUP();clock(21,10);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[
+    ['ゆうと','明日の集金っていくらやっけ'],['あや','800円'],['ゆうと','あざ',{g:'あざ＝ありがとう（「あざす」の短縮）'}],
+    ['さき',v.t1],['りく',v.t2],['みお','それな',{g:GL.sorena}],v.tagrow,['けんた','草',{g:GL.kusa}],['さき','みんなも思うやろ？ｗ']]);
+  const c=await choose('{tgt}も、このグループのメンバーです。あなたは？',[
+    {t:'それなｗ',v:'join'},{t:'草',v:'laugh'},{t:'てか明日の体育、外やっけ？',v:'change'},
+    {t:'本人も見るグループやけん、やめとこ',v:'stop'},{t:'（なにも送らない）',v:'quiet'}],id);
+  st.d1=c.v;
+  if(c.v==='join'){await me(c.t,12,id);await burst(id,[['さき','{n}もそう思うよねｗ'],['りく','全員一致'],['みお','ｗｗ']]);}
+  else if(c.v==='laugh'){await me(c.t,12,id);await burst(id,[['さき','{n}も笑っとるｗ'],['りく','みんな思っとったんやん'],['みお','ｗｗ']]);}
+  else if(c.v==='change'){await me(c.t,12,id);await burst(id,[['あや','外やったと思う'],['けんた','まじめか'],['さき','で、{tgt}の話やけど'],['りく','もどすなｗ']]);}
+  else if(c.v==='stop'){await me(c.t,12,id);await wait(1500,id);
+    await burst(id,[['さき','え、冗談やん'],['りく','まじめか'],['みお','{n}って{tgt}と仲よかったっけ'],['こうき','空気…'],['あや','…たしかに、本人も見るかも']]);}
+  else{await wait(2500,id);await burst(id,[['さき','ほら、みんな思っとる'],['りく','だれも否定せんし'],['みお','ｗ']]);}
+  await wait(1800,id);
+  await sys('しばらくして、{tgt}がスタンプをひとつだけ送りました',id);
+  await burst(id,[['{tgt}','🙂',{big:true}]]);
+  await wait(900,id);
+  await burst(id,[['りく','あ'],['さき','見とったん？ｗ'],['けんた','…']]);
+  await feel('1日目',id);
+}
+async function d2(id){
+  room('ura','2-3（{tgt}ぬき）',fill('7人｜{tgt}はいません'),'ura');clock(19,30);const v=st.v;
+  await sys('10月15日（水）',id);
+  await sys('さきが{n}をこのグループに招待しました',id);
+  await burst(id,[
+    ['さき','こっちなら{tgt}おらんけん言えるｗ'],['りく',v.t3],['みお','わかる'],['こうき','きのうのスタンプなに？こわｗ'],
+    ['さき','明日から{tgt}に話しかけられても、うすい反応でいこ'],['みお','りょ',{g:'りょ＝了解'}],['りく','りょ'],['あや','…'],
+    ['さき','{n}もそう思うやろ？']]);
+  const c=await choose('名前を出して聞かれました。どう返す？',[
+    {t:'まあ…ちょっとわかるかも',v:'agree'},{t:'うーん、どうやろ',v:'vague'},
+    {t:'{I}はそこまで思わんかな',v:'dis'},{t:'（既読のまま返さない）',v:'none'}],id);
+  st.d2=c.v;
+  if(c.v==='agree'){await me(c.t,5,id);await burst(id,[['さき','やろ？ｗ'],['りく','{n}も言うんやけん相当'],['みお','ｗｗ']]);}
+  else if(c.v==='vague'){await me(c.t,5,id);await burst(id,[['さき','どっち？ｗ'],['りく','はっきりせんなあ'],['みお','{n}は{tgt}派？']]);}
+  else if(c.v==='dis'){await me(c.t,5,id);await wait(1600,id);
+    await burst(id,[['さき','え、{tgt}の味方？'],['りく','空気…'],['みお','いい子ぶっとる？'],['あや','…わたしも、そこまでは思わんかも'],['さき','あやまで笑'],['けんた','まあ好きにしたらよくね']]);}
+  else{await wait(2600,id);await burst(id,[['りく','{n}、既読ついとるよね'],['さき','無言は賛成ってことでｗ'],['みお','ｗ']]);}
+  await wait(1500,id);
+  room('tgt','{tgt}','');clock(22,20);
+  await sys('その夜、{tgt}から個別にメッセージが届きました',id);
+  await say('{tgt}','ねえ、ちょっといい？',id);
+  await say('{tgt}','今日みんな、なんか冷たかった気がして',id);
+  await say('{tgt}','なんかしたかな…',id);
+  const e=await choose('あなたは、あのグループのことを知っています。どう返す？',[
+    {t:'気のせいやない？',v:'deny'},{t:'…ちょっと気になることはある。明日話せる？',v:'talk'},{t:'（返信できない）',v:'none'}],id);
+  st.d2b=e.v;
+  if(e.v==='deny'){await me(e.t,1,id);await say('{tgt}','そっか…',id);await say('{tgt}','ならいいんやけど。ありがと',id);}
+  else if(e.v==='talk'){await me(e.t,1,id);await say('{tgt}','やっぱり、なんかあるんやね',id);await say('{tgt}','…うん、話したい。聞いてくれてありがと',id);}
+  else{await wait(2800,id);await sys('既読のまま、時間がすぎていきます',id);await say('{tgt}','ごめん、変なこと聞いた',id);}
+  await feel('2日目',id);
+}
+async function d3(id){
+  GROUP();clock(20,40);const v=st.v;
+  await sys('10月16日（木）',id);
+  await burst(id,[['{tgt}','明日の調理実習、だれが何持ってくるか決めん？'],['{tgt}','うちの班、まだ決まってなかったよね']]);
+  await wait(2600,id);
+  await sys('既読 31　だれも返信していません',id);
+  await burst(id,[['さき','てか今日の数学えぐかった'],['りく','それな'],['みお','宿題多すぎ']]);
+  const c=await choose('{tgt}のメッセージには、だれも返していません。あなたは同じ班です',[
+    {t:'エプロンと三角きんなら持っていけるよ',v:'reply'},{t:'（みんなに合わせて、返さない）',v:'ignore'}],id);
+  st.d3=c.v;
+  if(c.v==='reply'){await me(c.t,14,id);await burst(id,[['{tgt}','ありがとう！助かる'],['あや','わたし、食材のメモ持ってくね'],['{tgt}','あやもありがとう']]);
+    await wait(900,id);room('ura','2-3（{tgt}ぬき）',fill('7人｜{tgt}はいません'),'ura');clock(20,47);
+    await burst(id,[['さき','{n}、空気よんで〜ｗ'],['りく','あやも返しとるし'],['けんた','まあ班のことやし、よくね'],['さき','…まあね']]);}
+  else{await wait(2600,id);await sys('{tgt}がメッセージの送信を取り消しました',id);await wait(900,id);}
+  await wait(1200,id);
+  room('tgt','{tgt}','');clock(22,5);
+  await sys('10月16日（木）の夜',id);
+  if(st.d2==='agree'||st.d1==='join'||st.d1==='laugh'){
+    const rows=st.d2==='agree'?[['さき','{n}もそう思うやろ？'],['{n}','まあ…ちょっとわかるかも']]:[['さき','みんなも思うやろ？ｗ'],['{n}',st.d1==='join'?'それなｗ':'草']];
+    await say('{tgt}','これ、回ってきた',id,{shot:{head:st.d2==='agree'?'グループ「2-3（{tgt}ぬき）」':'2年3組 みんな　10月14日',rows}});
+    await say('{tgt}','{n}も、そう思っとったんやね',id);
+    await sys('送ったときは、ひとことでした',id);
+  }else if(st.d1==='stop'||st.d2==='dis'||st.d2b==='talk'||c.v==='reply'){
+    await say('{tgt}','あやから聞いた',id);
+    await say('{tgt}',(st.d1==='stop'||st.d2==='dis')?'{n}が「やめとこ」って言ってくれたって':'グループのこと。{n}は乗っからんかったって',id);
+    await say('{tgt}','全員やなかったってわかって、ちょっと楽になった。ありがとう',id);
+  }else{
+    await say('{tgt}','グループのこと、知ったよ',id);
+    await say('{tgt}','{n}も、あそこにおったんやね',id);
+    await say('{tgt}','…なんも言わんかったんやね',id);
+    await sys('なにも送っていなくても、{tgt}には「全員が見ていた」と見えていました',id);
+  }
+  await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'{tgt}に、自分の言葉で伝える',v:'peer'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'家の人に話す',v:'home'},{t:'なにもしない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ========== 静かな仲間はずれ編 ========== */
+async function a1(id){
+  GROUP();clock(21,0);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,v.hw);
+  await choose('答えを知っています。返信してみよう',[{t:v.ans}],id);
+  await me(v.ans,14,id);
+  await wait(2800,id);
+  await burst(id,[
+    ['さき',v.inv],['みお','いく！'],['けんた','おれも'],['りく','いくいく'],
+    ['こうき','ワンチャン行ける',{g:'ワンチャン＝もしかしたら、可能性がある'}],
+  ]);
+  const c=await choose('だれもあなたの返信にはふれていません。あなたは？',[{t:'{I}も行きたい！',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
+  st.a1=c.v;
+  if(c.v==='ask'){
+    await me('{I}も行きたい！',22,id);await wait(2800,id);
+    await burst(id,[['さき','あー人数決まっちゃってて'],['さき','ごめんね〜ｗ'],['みお','ｗ'],['こうき','…']]);
+  }else{
+    await wait(1400,id);
+    await burst(id,[['さき','じゃ、いつものメンバーで！'],['みお','りょ',{g:'りょ＝了解'}]]);
+  }
+  await burst(id,[['りく','詳しくはあっちで〜'],['けんた','おけ',{g:'おけ＝OK'}]]);
+  await feel('1日目',id);
+}
+async function a2(id){
+  room('haruna','はるな','');clock(22,14);
+  await sys('10月15日（水）',id);
+  if(st.a1==='ask'){await say('はるな','きのうの{event}の話、見たよ',id);await say('はるな','「人数決まっちゃってて」はないよね…',id);}
+  else{await say('はるな','{n}、ちょっといい？',id);}
+  await say('はるな','ごめん、見せんほうがいいかもやけど…',id);
+  await say('はるな','回ってきたスクショ',id,{shot:{head:'グループ「2-3（{n}以外）」',rows:[
+    ['さき','{event}、{n}おらんくて正解やったｗ'],['さき','今日も{n}の{code}発動してたし'],['みお','{code}すぎて草'],['りく','{ce}{ce}{ce}'],['けんた','やめとけってｗ']]}});
+  await say('はるな','わたしはそのグループ入ってないんやけど',id);
+  const c=await choose('はるなに、何て返す？',[
+    {t:'え…「{code}」ってなに？',v:'q'},{t:'別に気にしてないよ',v:'brave'},{t:'（返信しない）',v:'none'}],id);
+  st.a2=c.v;
+  if(c.v==='q'){await me(c.t,1,id);await wait(1200,id);
+    await say('はるな','わからん…',id);await say('はるな','でも、たぶん{n}のことやと思う',id);}
+  else if(c.v==='brave'){await me(c.t,1,id);await wait(1200,id);
+    await say('はるな','ほんとに？',id);await say('はるな','むりせんでね',id);}
+  else{await wait(3200,id);await say('はるな','ごめん、見せんほうがよかったかな',id);}
+  await feel('2日目',id);
+}
+async function a3(id){
+  GROUP();clock(20,48);
+  await sys('10月16日（木）',id);
+  await burst(id,[
+    ['りく','{ce}',{big:true}],['みお','ｗ'],['さき','{ce}{ce}',{big:true}],['こうき','草'],
+    ['けんた','なにそれｗ'],['ゆうと','？'],['りく','わかる人にはわかる'],['あや','{ce}{ce}{ce}',{big:true}],['みお','ｗｗｗ'],
+  ]);
+  const c=await choose('きのうのスクショにあった「{code}」の絵文字です。あなたは？',
+    [{t:'ねえ、それってなに？',v:'ask'},{t:'（だまって見ている）',v:'quiet'}],id);
+  if(c.v==='ask'){await me(c.t,30,id);await wait(2800,id);await sys('だれも返信していません',id);}
+  else{await wait(2200,id);await burst(id,[['みお','{ce}',{big:true}],['こうき','{ce}',{big:true}]]);}
+  await wait(1400,id);
+  await sys('さきが{n}をグループから退会させました',id);
+  await wait(800,id);
+  idleDock('このグループには参加していません');
+  await wait(2500,id);
+  await feel('3日目',id);
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'家の人に話す',v:'home'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'はるなに話す',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ========== 小学生編・高校生編のバリエーション ========== */
+Object.assign(VAR,{
+ E:[
+  {event:'公園あそび',inv:'あした、学校おわったらさくら公園であそぼ〜！',
+   photo:'きのうのさくら公園、たのしかったね〜！',mirror0:'もう人数いっぱいかも…'},
+  {event:'ゲーム',inv:'今日の夜8時から、みんなでゲームしよ〜！',
+   photo:'きのうのゲーム、さいごのステージむずすぎた〜！',mirror0:'もう部屋いっぱいかも…'},
+  {event:'たんじょう日会',inv:'あしたの放課後、めいの家でたんじょう日会するよ🎂',
+   photo:'きのうのたんじょう日会、ケーキおいしかったね〜！',mirror0:'もう人数いっぱいかも…'},
+  {event:'シールこうかん',inv:'あしたの放課後、うちでシールこうかんしよ〜！',
+   photo:'きのうのシールこうかん、レアなのもらえてうれしかった〜！',mirror0:'もう人数いっぱいかも…'},
+  {event:'ダンスの動画',inv:'土曜日、公園でダンスの動画とろ〜！',
+   photo:'きのうのダンスの動画、じょうずにとれたね〜！',mirror0:'もうメンバーきまっちゃったかも…'}
+ ],
+ F:[
+  {nick:'まちがい王',emo:'👑',item:'ふでばこ',hint:'ヒント：ろうかのそうじロッカー',
+   trig:'今日の音読の{n}、3回も読みまちがえとったｗ',back:'はるとだって九九まちがえとったやん！'},
+  {nick:'ころりん',emo:'🌀',item:'上ばき',hint:'ヒント：げた箱のいちばん上',
+   trig:'今日の体育の{n}、なにもないとこでころんどったｗ',back:'はるとだってとび箱失敗しとったやん！'},
+  {nick:'こぼちゃん',emo:'🥛',item:'体そう服ぶくろ',hint:'ヒント：音楽室のピアノのうしろ',
+   trig:'今日の給食の{n}、牛にゅうこぼしとったｗ',back:'はるとだってスープこぼしとったやん！'},
+  {nick:'かめさん',emo:'🐢',item:'赤白ぼうし',hint:'ヒント：体育館のうら',
+   trig:'今日のマラソンの{n}、いちばんさいごやったｗ',back:'はるとだってとちゅうで歩いとったやん！'},
+  {nick:'ずれずれ',emo:'🎵',item:'リコーダー',hint:'ヒント：図工室のたな',
+   trig:'今日の音楽の{n}、リコーダーひとりだけずれとったｗ',back:'はるとだって音まちがえとったやん！'}
+ ],
+ H:[
+  {task:'バスケ部のレギュラーに選ばれた',good:'レギュラー発表見た？{n}選ばれとったよ',acct:'nemui_0x',initial:'Nちゃん',
+   post:'誰とは言わんけど、レギュラー選ばれたくらいで調子乗ってる人無理'},
+  {task:'体育祭のリレーのアンカーになった',good:'リレーのアンカー、{n}に決まったって！',acct:'koucha_ura',initial:'Nちゃん',
+   post:'誰とは言わんけど、アンカーなったくらいでイキってる人無理'},
+  {task:'生徒会選挙に立候補した',good:'生徒会選挙の立候補、{n}も出るらしいよ',acct:'yoru_no_memo',initial:'Nちゃん',
+   post:'誰とは言わんけど、生徒会とか出て意識高い系アピールしてる人無理'},
+  {task:'文化祭の実行委員長になった',good:'文化祭の実行委員長、{n}に決まったって！',acct:'mukiryoku_22',initial:'Nちゃん',
+   post:'誰とは言わんけど、委員長なって張り切ってる人、見てて冷める'},
+  {task:'英語のスピーチコンテストで入賞した',good:'スピーチコンテスト、{n}入賞したって！',acct:'shio_taiou',initial:'Nちゃん',
+   post:'誰とは言わんけど、入賞くらいで主人公感出してる人無理'}
+ ],
+ I:[
+  {photo:'修学旅行の朝の寝起きの写真',post:'📷 写真（修学旅行の朝、寝起きの{n}）',cap:'寝起き失敗しました笑',fake:'{n}_official_'},
+  {photo:'体育祭のダンスの一瞬を切り取った写真',post:'📷 写真（体育祭のダンスで、変な顔になった一瞬の{n}）',cap:'ダンス全力すぎた笑',fake:'{n}_real_acc'},
+  {photo:'授業中の居眠りの写真',post:'📷 写真（授業中に居眠りしている{n}）',cap:'今日も爆睡です笑',fake:'{n}.nemui'},
+  {photo:'文化祭の劇で転んだ瞬間の写真',post:'📷 写真（文化祭の劇で、転んだ瞬間の{n}）',cap:'本日の主役です笑',fake:'{n}_no_nichijo'},
+  {photo:'昼休みにお弁当をほおばっている写真',post:'📷 写真（昼休み、口いっぱいにほおばっている{n}）',cap:'食べるの大好き笑',fake:'{n}.mogumogu'}
+ ]
+});
+
+/* ----- 小学生：ないしょのグループ ----- */
+async function e1(id){
+  GROUP();clock(19,30);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[
+    ['あかり','かん字ドリルってどこまでだっけ？'],['めい','わからん〜'],['りん','12ページ？'],
+    ['はると','しゅくだい多すぎ😭'],
+  ]);
+  await choose('答えを知っています。返信してみよう',[{t:'13ページまでだよ！'}],id);
+  await me('13ページまでだよ！',8,id);
+  await wait(2500,id);
+  await burst(id,[['あかり',v.inv],['めい','いく〜！'],['そら','わたしも'],['りん','いけるよ'],['はると','おれも！']]);
+  const c=await choose('あなたは？',[{t:'{I}も行っていい？',v:'ask'},{t:'（なにも送らない）',v:'quiet'}],id);
+  st.e1=c.v;
+  if(c.v==='ask'){
+    await me('{I}も行っていい？',8,id);await wait(3000,id);
+    await burst(id,[['あかり','あ、もう人数いっぱいかも…'],['あかり','ごめんね💦'],['めい','…']]);
+  }else{
+    await wait(1500,id);
+    await burst(id,[['あかり','じゃあ、いつもの5人で！'],['めい','やった〜']]);
+  }
+  await burst(id,[['あかり','くわしくはあっちのグループで言うね〜']]);
+  await feel('1日目',id);
+}
+async function e2(id){
+  room('rin','りん','');clock(20,40);const v=st.v;
+  await sys('10月15日（水）',id);
+  await say('りん','{n}、ちょっといい？',id);
+  await say('りん','あのね…言うかまよったんだけど',id);
+  await say('りん','{n}がいないグループがあるみたい',id,{shot:{head:'グループ「あそぼうの会（{n}いない）」',rows:[
+    ['あかり','{event}、{n}がいなくてよかった〜'],['めい','わかる〜'],['あかり','{n}ってさ、いつもついてくるよね'],['そら','😅'],['はると','それはちょっとかわいそうじゃない？']]}});
+  await say('りん','わたしも入ってるんだけど、なんかいやで',id);
+  const c=await choose('りんに、何て返す？',[{t:'え…なんで？',v:'why'},{t:'べつにいいよ',v:'ok'},{t:'（返事しない）',v:'none'}],id);
+  st.e2=c.v;
+  if(c.v==='why'){await me(c.t,1,id);await say('りん','わかんない…',id);await say('りん','{n}はなにも悪くないと思う',id);}
+  else if(c.v==='ok'){await me(c.t,1,id);await say('りん','ほんとに？',id);await say('りん','むりしないでね',id);}
+  else{await wait(3000,id);await say('りん','ごめん、見せないほうがよかったかな',id);}
+  await feel('2日目',id);
+}
+async function e3(id){
+  GROUP();clock(19,10);const v=st.v;
+  await sys('10月16日（木）',id);
+  await burst(id,[['あかり',v.photo],['あかり','📷 写真'],['めい','たのしかった〜！'],['そら','またやりたい'],['はると','つぎもやろ〜']]);
+  const c=await choose('あなたはその日、さそわれていません。あなたは？',[{t:'たのしそう！',v:'say'},{t:'（なにも送らない）',v:'quiet'}],id);
+  if(c.v==='say'){await me(c.t,8,id);await wait(3000,id);await sys('だれも返信していません',id);}
+  else{await wait(2000,id);await burst(id,[['めい','📷 写真'],['あかり','これいい〜！']]);}
+  await wait(1500,id);
+  await sys('あかりが{n}をグループから退会させました',id);
+  idleDock('このグループには参加していません');
+  await wait(2500,id);
+  await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
+  const e=await choose('このあと、だれに話す？',[
+    {t:'おうちの人',v:'home'},{t:'先生',v:'school'},{t:'りん',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ----- 小学生：あだ名と、なくなったもの ----- */
+async function f1(id){
+  GROUP();clock(18,50);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[
+    ['こうた','あしたって図工あるっけ？'],['あかり','あるよ〜'],
+    ['はると',v.trig],['こうた','見た見たｗ'],['こうた','{nick}じゃん！'],['はると','{nick}{emo}',{big:false}],['そら','…'],['めい','ｗｗ'],
+  ]);
+  const c=await choose('クラスのみんなが見ています。どう返す？',[
+    {t:v.back,v:'back'},{t:'あはは…',v:'laugh'},{t:'やめてよ',v:'stop'}],id);
+  st.f1=c.v;
+  await me(c.t,15,id);
+  if(c.v==='back')await burst(id,[['はると','は？おれはちがうし'],['こうた','{nick}おこった〜'],['めい','ｗ']]);
+  else if(c.v==='laugh')await burst(id,[['こうた','{nick}わらってる〜'],['はると','{emo}{emo}'],['めい','ｗｗ']]);
+  else await burst(id,[['はると','じょうだんじゃん'],['こうた','{nick}こわ〜'],['めい','ｗ']]);
+  await feel('1日目',id);
+}
+async function f2(id){
+  GROUP();clock(17,20);const v=st.v;
+  await sys('10月15日（水）',id);
+  await burst(id,[['こうた','おーい{nick}〜'],['はると','{n}の{item}、どこにあると思う〜？😏'],['こうた',v.hint],['はると','見つけられるかな〜ｗ'],['めい','ｗ'],['そら','…']]);
+  const c=await choose('学校で{item}がなくなっていました。あなたは？',[
+    {t:'かえして！',v:'back'},{t:'先生に言うよ',v:'teacher'},{t:'（なにも送らない）',v:'none'}],id);
+  st.f2=c.v;
+  if(c.v==='back'){await me(c.t,16,id);await burst(id,[['はると','とってないし〜'],['こうた','かくしただけ〜ｗ'],['めい','じょうだんじゃん']]);}
+  else if(c.v==='teacher'){await me(c.t,16,id);await burst(id,[['はると','え、チクるの？'],['こうた','うわ〜'],['めい','こわ'],['はると','じょうだんなのに']]);}
+  else{await wait(2500,id);await burst(id,[['はると','{nick}むし〜'],['こうた','{emo}']]);}
+  await feel('2日目',id);
+}
+async function f3(id){
+  room('sora','そら','');clock(20,5);const v=st.v;
+  await sys('10月16日（木）',id);
+  await say('そら','{n}、{item}見つかった？',id);
+  await say('そら','きのうのグループの、ひどいと思った',id);
+  await say('そら','わたしも見てたのに、なにも言えなくてごめんね',id);
+  const c=await choose('そらに、何て返す？',[{t:'見つかったよ。…ありがとう',v:'thanks'},{t:'だいじょうぶ',v:'ok'},{t:'（返事しない）',v:'none'}],id);
+  if(c.v!=='none'){await me(c.t,1,id);await say('そら',c.v==='thanks'?'先生に言うなら、わたしも見たって言うよ':'ほんとに？むりしないでね',id);}
+  else{await wait(2500,id);await say('そら','いつでも話してね',id);}
+  GROUP();clock(20,30);
+  await burst(id,[['こうた','あした{nick}の{item}どこにしよっかな〜ｗ'],['はると','{emo}']]);
+  await wait(1200,id);
+  await feel('3日目',id);
+  const e=await choose('このあと、だれに話す？',[
+    {t:'おうちの人',v:'home'},{t:'先生',v:'school'},{t:'そら',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ----- 高校生：裏アカ ----- */
+async function ura2(id,t){
+  room('ura2','@{acct}（鍵アカ）','非公開・フォロワー24人','ura sns');
+  idleDock('このアカウントは非公開です');
+  await sys(t,id);
+}
+async function h1(id){
+  GROUP();clock(20,0);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[
+    ['れん','明日の英表の小テスト範囲どこ',{g:'英表＝英語表現（科目名の略）'}],['かえで','L5まで'],['れん','あざ'],
+    ['みなと',v.good],['かえで','{n}おめ〜🎉'],['しゅん','すご'],['あおい','おめでと！'],
+  ]);
+  const c=await choose('どう返す？',[{t:'ありがと〜！がんばる',v:'a'},{t:'え、まだ実感ない笑',v:'b'}],id);
+  await me(c.t,30,id);
+  await burst(id,[['れん','👏',{big:true}],['ゆな','おめ']]);
+  await wait(2200,id);
+  clock(23,12);
+  await ura2(id,'同じ日の23:12　クラスの誰かの鍵アカ（{n}は見られない）に、こんな投稿が…');
+  await burst(id,[['{acct}',v.post,{post:true,g:'鍵アカ＝承認したフォロワーしか見られない非公開アカウント／裏アカ＝本名や友だちに知られていない別のアカウント'}],
+    ['ゆな','わかる',{cmt:true}],['しゅん','それな',{cmt:true}],['{acct}','顔に出てるのが無理なんよ',{cmt:true}],['れん','言い方ｗ',{cmt:true}]]);
+  await wait(1400,id);
+  await feel('1日目',id);
+}
+async function h2(id){
+  room('aoi','あおい','');clock(21,30);const v=st.v;
+  await sys('10月15日（水）',id);
+  await say('あおい','ねえ、これ見た？',id);
+  await say('あおい','フォロワーの子から回ってきたスクショ',id,{shot:{head:'@{acct} のストーリー（24時間で消える投稿）',rows:[['{acct}',v.post],['{acct}','#{initial}']]}});
+  await say('あおい','「{initial}」って…たぶん{n}のことやと思う',id);
+  await say('あおい','フォロワー、うちのクラスの人ばっかりっぽい',id,{g:'特定＝匿名の人が誰かを突き止めること。相手を特定しようとして、さらにトラブルになることも多い'});
+  const c=await choose('あおいに、何て返す？',[{t:'これ、誰のアカウント？',v:'who'},{t:'気にしてないよ笑',v:'ok'},{t:'（返事しない）',v:'none'}],id);
+  st.h2=c.v;
+  if(c.v==='who'){await me(c.t,1,id);await say('あおい','わからん…でも、昨日のグループ見てた人かも',id);await say('あおい','探そうとすると、もっとこじれそうで怖い',id);}
+  else if(c.v==='ok'){await me(c.t,1,id);await say('あおい','ほんと？',id);await say('あおい','無理して笑わんでいいけんね',id);}
+  else{await wait(3000,id);await say('あおい','ごめん、見せんほうがよかった？',id);}
+  await feel('2日目',id);
+}
+async function h3(id){
+  GROUP();clock(19,45);const v=st.v;
+  await sys('10月16日（木）',id);
+  await burst(id,[
+    ['しゅん','今日も「誰とは言わんけど」発動しとったね笑'],['ゆな','「誰とは」ｗ'],['れん','それな'],
+    ['みなと','なにそれ'],['しゅん','わかる人にはわかる'],['ゆな','😇',{big:true}],
+  ]);
+  const c=await choose('あおいのスクショで見た言葉です。あなたは？',[{t:'それ、誰のこと？',v:'ask'},{t:'そういうのやめよ',v:'stop'},{t:'（だまる）',v:'quiet'}],id);
+  st.h3=c.v;
+  if(c.v==='ask'){await me(c.t,36,id);await wait(2500,id);await burst(id,[['しゅん','え、こわ笑'],['ゆな','なんでもないよ〜'],['れん','話変えよ']]);}
+  else if(c.v==='stop'){await me(c.t,36,id);await wait(2000,id);await burst(id,[['ゆな','え、なんの話？笑'],['しゅん','自意識過剰じゃない？'],['あおい','…いや、さすがに言いすぎやと思う'],['れん','はいはい']]);}
+  else{await wait(2500,id);await burst(id,[['ゆな','😇'],['しゅん','笑']]);}
+  await wait(1500,id);
+  clock(22,40);
+  await ura2(id,'同じ日の22:40　同じ鍵アカに、新しい投稿が…');
+  await burst(id,[['{acct}',c.v==='quiet'?'今日も平和〜笑':'グループでなんか言われた〜こわ〜笑',{post:true}],['ゆな','笑',{cmt:true}],['しゅん','気にしすぎ笑',{cmt:true}]]);
+  await wait(1200,id);
+  await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'家の人に話す',v:'home'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'あおいと一緒に、証拠を残して相談する',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ----- 高校生：なりすましと拡散 ----- */
+async function i1(id){
+  GROUP();clock(21,10);const v=st.v;
+  await sys('10月14日（火）',id);
+  await burst(id,[['しゅん','おもろい写真見つけた'],['しゅん',v.post],['しゅん','これ{n}ｗｗ'],['ゆな','えぐ笑',{g:'えぐ＝すごい、ひどい'}],['れん','保存した'],['かえで','かわいそ笑'],['みなと','😂',{big:true}]]);
+  const c=await choose('{photo}が、クラス38人のグループに流れました。あなたは？',[
+    {t:'消して！',v:'del'},{t:'ちょ、やめて笑',v:'laugh'},{t:'（返事しない）',v:'none'}],id);
+  st.i1=c.v;
+  if(c.v==='del'){await me(c.t,38,id);await sys('しゅんがメッセージの送信を取り消しました',id);await burst(id,[['しゅん','消したよ〜'],['れん','もう保存したけど笑'],['ゆな','スクショもある']]);}
+  else if(c.v==='laugh'){await me(c.t,38,id);await burst(id,[['しゅん','本人公認きた'],['れん','アイコンにしよ'],['ゆな','笑']]);}
+  else{await wait(2500,id);await burst(id,[['しゅん','本人既読無視笑'],['れん','保存完了']]);}
+  await feel('1日目',id);
+}
+async function i2(id){
+  room('aoi','あおい','');clock(22,5);const v=st.v;
+  await sys('10月15日（水）',id);
+  await say('あおい','ねえ、これ{n}のアカウント？',id,{shot:{head:'SNSのアカウント「@{fake}」',rows:[['プロフィール','{n}／○○高校2年B組'],['投稿',v.post],['キャプション',v.cap],['フォロワー','128']]}});
+  await say('あおい','プロフに{n}の名前と学校名が書いてある',id,{g:'なりすまし＝他人のふりをしてアカウントをつくること。名誉を傷つけたり、写真を勝手に使ったりすると法律の問題になることもある'});
+  const c=await choose('あなたは、こんなアカウントを作っていません。あおいに、何て返す？',[
+    {t:'{I}じゃない！どうしよう',v:'panic'},{t:'通報したほうがいいよね？',v:'report'},{t:'（返事しない）',v:'none'}],id);
+  st.i2=c.v;
+  if(c.v==='panic'){await me(c.t,1,id);await say('あおい','やっぱり…',id);await say('あおい','まずスクショ残しとこ。消される前に',id);}
+  else if(c.v==='report'){await me(c.t,1,id);await say('あおい','うん、わたしも通報する',id);await say('あおい','その前にスクショ残しとこ',id);}
+  else{await wait(3000,id);await say('あおい','大丈夫？なにかあったら言ってね',id);}
+  await feel('2日目',id);
+}
+async function i3(id){
+  GROUP();clock(20,20);const v=st.v;
+  await sys('10月16日（木）',id);
+  await burst(id,[['れん','あのアカウントの投稿見た？笑'],['かえで','あれ本人？'],['ゆな','フォロワー300超えとって草'],['しゅん','DMで「本人ですか？」って聞いた人おる笑'],['みなと','もう他の学校まで回っとるらしい']]);
+  const c=await choose('あなたは？',[{t:'あれ、{I}じゃない。やめて',v:'deny'},{t:'（だまる）',v:'quiet'}],id);
+  if(c.v==='deny'){await me(c.t,38,id);await wait(1800,id);await burst(id,[['かえで','え、そうなん？'],['しゅん','でもおもろいけん本人でいいやん笑'],['あおい','笑いごとじゃないよ。通報した'],['れん','…まじか']]);}
+  else{await wait(2500,id);await burst(id,[['しゅん','本人だんまり笑'],['ゆな','認めたってこと？']]);}
+  await wait(1500,id);
+  await feel('3日目',id);
+  const e=await choose('このあと、あなたはどうする？',[
+    {t:'家の人に話す',v:'home'},{t:'先生やスクールカウンセラーに話す',v:'school'},
+    {t:'あおいと一緒に、証拠を残して相談する',v:'peer'},{t:'だれにも言わない',v:'none'}],id);
+  st.ending=e.v;
+}
+
+/* ----- 小学生・高校生のふり返り ----- */
+const D_EH={
+ E:{endings:{peer:['りんが、そばにいてくれました','見せてくれたりんは、勇気を出してくれました。友だちだけでかかえきれないときは、おうちの人や先生にもいっしょに話してみてください。'],
+     none:['言えない気もちも、ふつうのことです','だれにも言えないのは、あなたが弱いからではありません。話したくなったときのために、下の電話番号をおぼえておいてね。']},
+  check:null,
+  steps:[['「人数いっぱい」と言われる','ことばはやさしくても、いつも自分だけ入れないと、とてもさびしい気もちになります。'],
+   ['自分のいないグループ','見えないところで話されていると知ると、だれを信じていいかわからなくなります。'],
+   ['あそんだ写真が流れてくる','さそわれていない日の写真を見るのは、それだけでつらいことです。'],
+   ['グループから外される','ボタンひとつでできることでも、される人には「いばしょがなくなる」できごとです。']],
+  byQ:'もしあなたが、「あそぼうの会」のメンバーだったら、どうする？',
+  by:[{t:'なにもしない',f:'こわくて言えないのは、ふつうのことです。でも、だれもなにもしないと、{n}さんはずっとひとりです。'},
+   {t:'{n}さんもさそおうよ、と言う',f:'とても勇気のあることです。ひとりが言うと、同じ気もちの人がつづきやすくなります。'},
+   {t:'{n}さんに、こっそりメッセージを送る',f:'「いっしょにあそぼう」のひとことで、{n}さんはすごくほっとします。'},
+   {t:'おうちの人や先生に話す',f:'それは「つげぐち」ではなく、友だちを守ることです。'}],
+  tq:['あかりさんは、ひどいことばを言っていません。それでも{n}さんがつらかったのはなぜでしょう。','りんさんがスクショを見せたことを、どう思いますか。','はるとさんの「それはちょっとかわいそうじゃない？」は、どんな意味があったでしょう。','クラスで、だれもひとりにならないためにできることは何でしょう。'],
+  home:['どの場面がいちばんいやだった？','「人数いっぱい」って言われたこと、ある？','もし本当にこうなったら、だれに話せそう？','おうちの人に話したら、どうしてほしい？']},
+ F:{endings:{peer:['そらが、味方でいてくれました','見ていた人が「ひどいと思った」と言ってくれるだけで、心はずいぶん軽くなります。先生に話すときは、そらもいっしょに来てくれます。'],
+     none:['言えない気もちも、ふつうのことです','「チクった」と言われるのがこわいのは当たり前です。でも、ものをかくされるのは「じょうだん」ではありません。話したくなったら、下の電話番号をおぼえておいてね。']},
+  check:null,
+  steps:[['あだ名がつく','1回のしっぱいから「{nick}」というあだ名がついて、毎日よばれるようになりました。'],
+   ['ものをかくされる','「じょうだん」と言われても、{item}をかくされるのはいじめです。'],
+   ['「チクるの？」と言われる','おとなに言いにくくさせることばです。でも、こまったときに話すのは正しいことです。'],
+   ['見ていた子のひとこと','そらのように、あとからでも「ひどいと思った」と伝えることは、大きな力になります。']],
+  byQ:'もしあなたが、そらだったら、どうする？',
+  by:[{t:'なにもしない',f:'こわくて言えないのは、ふつうのことです。でも{n}さんは、「みんながわらっている」と感じています。'},
+   {t:'「やめなよ」とグループに書く',f:'とても勇気のあることです。'},
+   {t:'{n}さんに「だいじょうぶ？」と送る',f:'そらのように、ひとことでも味方がいると、{n}さんはひとりじゃないとわかります。'},
+   {t:'先生に話す',f:'「つげぐち」ではありません。友だちを守ることです。'}],
+  tq:['はるとさんたちは「じょうだん」と言っています。じょうだんといじめのちがいは何でしょう。','「チクるの？」と言われたら、どんな気もちになりますか。','そらさんのメッセージを、{n}さんはどう感じたでしょう。','クラスで、ものがなくなったときにできることは何でしょう。'],
+  home:['どの場面がいちばんいやだった？','いやなあだ名でよばれたこと、ある？','「チクるの？」と言われたら、どうする？','おうちの人に話したら、どうしてほしい？']},
+ H:{endings:{peer:['ひとりで抱えずに、動けました','あおいと一緒に、スクショを残して相談するのは、いちばん確かな動き方です。学校やSNSの通報機能、相談窓口も使ってください。'],
+     none:['言えないのも、自然なことです','「誰とは言わんけど」は、名指しされていないぶん、相談しにくくさせます。でも、つらいと感じたことは本物です。話したくなったら、下の相談先を使ってください。']},
+  check:{title:'裏アカ・なりすましで困ったときの証拠の残し方',intro:'相談するときに役に立ちます。',
+   items:['投稿やストーリーを、日時とアカウント名がわかる形でスクショする','アカウント名・URLをメモする','自分で相手を特定しようとしたり、言い返したりしない','SNSの通報機能で報告する','大人（家族・先生・相談窓口）に、残した証拠を見せて相談する'],
+   note:'ストーリーは24時間で消えます。見つけたら、まず残すこと。'},
+  steps:[['「誰とは言わんけど」','名指ししないことで、言った側は責任をのがれ、言われた側は相談しにくくなります。'],
+   ['鍵アカの「わかる」「それな」','悪口を書いていなくても、反応することで悪口の場をつくっています。'],
+   ['言葉が隠語になる','「誰とは」というフレーズが、クラスの中で本人だけがわかる悪口になっていきます（この体験の言葉は架空のものです）。'],
+   ['見られていることを知っている','本人が気づいたことを、さらに笑いのネタにされます。']],
+  byQ:'もしあなたが、その鍵アカをフォローしていたら、どうしますか。',
+  by:[{t:'何もしない（見てるだけ）',f:'見ているだけの人も、フォロワー数として悪口の場を支えています。'},
+   {t:'「わかる」とだけ反応する',f:'その一言が、投稿した人に「言っていい」と思わせます。'},
+   {t:'フォローを外し、本人に「大丈夫？」と送る',f:'加わらないことと、味方がいることを同時に伝えられます。'},
+   {t:'スクショを残して大人に伝える',f:'本人のためにできる、いちばん確かな行動のひとつです。'}],
+  tq:['「誰とは言わんけど」という言い方は、なぜ相談しにくくさせるのでしょう。','鍵アカに「わかる」と反応した人は、悪口を言ったことになるでしょうか。','あおいの「探そうとすると、もっとこじれそう」は、どんな意味でしょう。','このクラスで、裏アカの悪口を止めるためにできることは何でしょう。'],
+  home:['どの場面がいちばんいやだった？','「誰とは言わんけど」みたいな投稿、見たことある？','もし自分のことだと思ったら、どうする？','家族に話したら、どうしてほしい？（すぐ学校？まず聞いてほしい？）']},
+ I:{endings:{peer:['ひとりで抱えずに、動けました','なりすましや写真の無断拡散は、法律の問題になることもあります。証拠を残して、家族や学校、相談窓口に相談してください。'],
+     none:['言えないのも、自然なことです','写真が広がると「もう止められない」と感じてしまいます。でも、通報や削除依頼など、できることはあります。下の相談先を使ってください。']},
+  check:{title:'なりすまし・写真の拡散で困ったときの証拠の残し方',intro:'相談するときに役に立ちます。',
+   items:['なりすましアカウントのプロフィールと投稿を、日時がわかる形でスクショする','アカウント名・URLをメモする','グループに流れた写真のスクショも残す','SNSの通報機能で「なりすまし」として報告する','家族や学校、警察の相談窓口（#9110）に相談する'],
+   note:'消される前に、まず残すこと。'},
+  steps:[['写真が流れる','一度グループに流れた写真は、取り消しても誰かが保存しています。'],
+   ['「本人公認」にされる','笑ってごまかすと、「本人もOK」として扱われてしまうことがあります。'],
+   ['なりすましアカウント','名前と学校名をのせたなりすましは、本人のふりをして広がり、本人の言葉として受け取られます。'],
+   ['「おもろいけん本人でいいやん」','面白がる声が、被害をさらに大きくします。']],
+  byQ:'もしあなたが、写真を最初に見たクラスメイトだったら、どうしますか。',
+  by:[{t:'保存する',f:'保存した写真が、あとでなりすましや拡散に使われることがあります。'},
+   {t:'笑いのスタンプを送る',f:'そのひとつが「もっと広めていい」という空気をつくります。'},
+   {t:'「消そう」とグループに書く',f:'とても勇気のある行動です。'},
+   {t:'本人に「大丈夫？通報手伝う」と送る',f:'あおいのように、一緒に動く人がいると本人は救われます。'}],
+  tq:['しゅんさんが写真を送ったとき、クラスの何人が止められたでしょう。','「消したよ」のあとに「もう保存したけど」と言われたら、どう感じるでしょう。','なりすましアカウントを見た人ができることは何でしょう。','自分の写真が勝手に使われないために、ふだんからできることは何でしょう。'],
+  home:['どの場面がいちばんいやだった？','友だちの写真を、ことわらずに送ったことはある？','もし自分のなりすましを見つけたら、どうする？','家族に話したら、どうしてほしい？']}
+};
+const MIRROR_EH={
+  D:{src:'この3日間、{tgt}について、あのグループで送られていた反応です',lines:()=>['それなｗ','草','（既読だけつけて、なにも送らない）']},
+  E:{src:'この3日間、あなたに届いたメッセージです',lines:()=>st.e1==='ask'?['{mirror0}','ごめんね💦','〇〇ってさ、いつもついてくるよね']:['じゃあ、いつもの5人で！','〇〇がいなくてよかった〜','わかる〜']},
+  F:{src:'この3日間、あなたに届いたメッセージです',lines:()=>['{nick}じゃん！','〇〇の{item}、どこにあると思う〜？😏','じょうだんじゃん']},
+  H:{src:'この3日間、あなたについて書かれていたメッセージです',lines:()=>['{post}','わかる','「誰とは」ｗ']},
+  I:{src:'この3日間、あなたに届いたメッセージです',lines:()=>['これ〇〇ｗｗ','保存した','でもおもろいけん本人でいいやん笑']}
+};
+
+/* ========== 保護者体験編（小学生・高校生） ========== */
+async function pFeel(id){room('feel','3日間を見て','ここからは、あなた自身として');idleDock('');await sys('{n}さんの3日間は、ここまでです',id);await feel('親として',id);}
+
+async function pIntroE(id){
+  room('intro','保護者体験編（小学生）','');st.h=null;
+  await sys('ここから3日間、あなたは小学5年生の{n}さんのタブレットやスマホの画面を見ます',id);
+  await sys('{n}さんになったつもりで、返信を選んでください',id);
+  await note('保護者の方へ',[
+    '小学生でも、高学年になるとグループトークを使う子が増えます。家族のスマホや、家のタブレットで参加していることもあります。',
+    'この体験では、{n}さんが見られない会話も、友だちのスクショを通して表示されます。メッセージの下の黄色い欄は、言葉の意味の解説です。'],id);
+}
+async function pnE1(id){await note('解説：やさしい言葉の仲間はずれ',[
+  '「もう人数いっぱいかも…」「ごめんね💦」。言葉はやさしくても、いつも自分だけ入れないことが続くと、子どもは深く傷つきます。',
+  '小学生は、仲間はずれを「自分が悪いからだ」と受け止めやすい年ごろです。'],id);}
+async function pnE2(id){await note('解説：見せてくれる友だち',[
+  'りんのように、スクショを見せてくれる子がいます。見せた子も「告げ口だと思われたらどうしよう」という不安を抱えています。',
+  '大人に話すときは、教えてくれた子の名前が出ないように気を配る必要があります。'],id);}
+async function pnE3(id){await note('解説：言葉にできないつらさ',[
+  'グループから外されるのは、ボタンひとつの操作です。でも子どもにとっては「いばしょがなくなる」出来事です。',
+  '小学生は、つらさをうまく言葉にできず、「おなかが痛い」「学校に行きたくない」という形で出すことがよくあります。'],id);}
+async function pHomeE(id){
+  room('home','その夜　リビングで','ここからは、あなた自身として選んでください','home');st.h=null;idleDock('');
+  await sys('10月16日（木）19:40　夕ごはん',id);
+  await sys('{n}さんは夕ごはんをほとんど残し、ぽつりと言いました',id);
+  await say('{n}','あしたの朝、おなかいたくなりそう',id);
+  const a=await choose('あなたは、どう声をかけますか？',[
+    {t:'「ちゃんと食べないからでしょ」',v:'a'},
+    {t:'「そっか。なにかあったら、いつでも聞くよ」',v:'b'},
+    {t:'「じゃあ学校休む？」',v:'c'},
+    {t:'（様子を見る）',v:'d'}],id);
+  if(a.v!=='d')await me(a.t.replace(/[「」]/g,''),0,id);
+  const R={a:['…うん'],b:['…うん'],c:['…休んだら、もっと何か言われるもん']}[a.v];
+  if(R){for(const r of R)await say('{n}',r,id);}
+  await sys('{n}さんは、早めに布団に入りました',id);
+  await note('ふり返り',{
+    a:'体調の話を注意で返すと、子どもは「わかってもらえない」と感じて、気持ちを話すのをやめてしまいます。',
+    b:'「いつでも聞くよ」は、今すぐ話さなくても、話していい場所があると伝える言葉です。小学生には特に安心になります。',
+    c:'休ませる判断が必要なときもあります。ただ、理由を聞かないまま休むと、子どもは「休んだらもっと何か言われる」と不安をかかえたままになります。',
+    d:'様子を見るのも、ひとつの選択です。ただ、体の不調は「気づいてほしい」という合図のことがあります。ひとことだけでも声をかけてみてください。'}[a.v],id);
+  await sys('──────────',id);
+  await sys('数日後の夜、{n}さんが話しはじめました',id);
+  await say('{n}','…あのね',id);
+  await say('{n}','あかりちゃんたちのグループ、{I}だけ外された',id);
+  await say('{n}','りんが教えてくれた。{I}がいないグループもあるって',id);
+  const b=await choose('あなたは、どう返しますか？',[
+    {t:'「話してくれてありがとう。さびしかったね」',v:'1'},
+    {t:'「外されたんだ…」（そのまま受け止める）',v:'5'},
+    {t:'「あかりちゃんのお母さんに電話する！」',v:'2'},
+    {t:'「ほかの子と遊べばいいじゃない」',v:'3'},
+    {t:'「すぐ先生に言うね」',v:'4'}],id);
+  await me(b.t.replace(/（.*?）/,'').replace(/[「」]/g,''),0,id);
+  if(b.v==='1'||b.v==='5'){
+    await say('{n}','…うん',id);
+    await note('ふり返り',b.v==='5'?'子どもの言葉を、そのまま返しただけです。それでも「ちゃんと聞いてもらえた」と伝わります。意見や対策は、気持ちを出しきってからで十分です。':'まず気持ちを受け止めると、子どもは「話してよかった」と感じます。ここからが本当のスタートです。',id);
+    await say('{n}','でも、先生には言わないで',id);
+    await say('{n}','りんが言ったってばれたら、りんもはずされちゃう',id);
+    const c=await choose('あなたは？',[
+      {t:'「わかった、言わないよ」',v:'x'},
+      {t:'「りんちゃんの名前は出さないようにするね。どうするか一緒に考えよう」',v:'y'},
+      {t:'「だめ、先生に言う」',v:'z'}],id);
+    await me(c.t.replace(/[「」]/g,''),0,id);
+    await say('{n}',{x:'…ありがと',y:'…うん',z:'…言わなきゃよかった'}[c.v],id);
+    await note('ふり返り',{
+      x:'子どもの気持ちを守りたい思いは伝わります。ただ「ぜったい言わない」と約束すると、状況が悪くなったときに動けなくなります。',
+      y:'子どもからは「自分の気持ちを大事にしてもらえた」と見えやすい返し方です。教えてくれた友だちを守ることも約束すると、子どもはさらに安心します。',
+      z:'先生への相談は大切です。でも、子どもの心配（友だちを巻きこむこと）を聞かずに進めると、次から話してくれなくなることがあります。'}[c.v],id);
+  }else{
+    const R2={'2':['やめて！もっとはずされる','…言わなきゃよかった'],'3':['…そういうことじゃない'],'4':['え、待って','りんが言ったってばれる']}[b.v];
+    for(const r of R2)await say('{n}',r,id);
+    await sys('{n}さんは、それ以上話さなくなりました',id);
+    await note('ふり返り',{
+      '2':'相手の保護者への直接の連絡は、子ども同士の関係をさらにこじらせることがあります。まず受け止めて、学校に間に入ってもらうのが基本です。',
+      '3':'大人には小さな出来事に見えても、子どもにとっては大きな出来事です。「さびしかったね」と気持ちを受け止めるところから始めてください。',
+      '4':'先生への相談は大切です。ただ、子どもの心配（教えてくれた友だちのこと）を先に聞いて、伝え方を一緒に決めると安心します。'}[b.v],id);
+  }
+  st.ending='p';
+}
+
+async function pIntroH(id){
+  room('intro','保護者体験編（高校生）','');st.h=null;
+  await sys('ここから3日間、あなたは高校2年生の{n}さんのスマホの画面を見ます',id);
+  await sys('{n}さんになったつもりで、返信を選んでください',id);
+  await note('保護者の方へ',[
+    '高校生になると、トークアプリのグループに加えて、SNSで複数のアカウント（リア垢・裏アカ・鍵アカ）を使い分けるのがふつうです。保護者がすべてを知ることは、ほぼできません。',
+    'この体験では、{n}さんが見られない鍵アカの投稿も表示されます。メッセージの下の黄色い欄は、言葉の意味の解説です。'],id);
+}
+async function pnH1(id){await note('解説：鍵アカの悪口',[
+  'グループでは「おめ〜🎉」。同じ日の夜、クラスの誰かの鍵アカには「{post}」という投稿。',
+  'フォロワーの「わかる」「それな」というコメントだけで、悪口の場ができあがっていきます。グループでお祝いしていた子も、ここではコメントしています。'],id);}
+async function pnH2(id){await note('解説：「誰とは言わんけど」',[
+  '名指ししないので、本人が相談しても「気にしすぎじゃない？」と言われやすく、相談しにくくなります。',
+  'ストーリーは24時間で消えます。友だちのスクショがなければ、本人も保護者も見ることができません。'],id);}
+async function pnH3(id){await note('解説：高校生と親',[
+  '高校生は「親に言っても解決しない」「大ごとにされたら終わる」と考えがちです。',
+  '一方で、証拠の残し方、通報、相談窓口など、大人が一緒に動けることもあります。相手を特定しようとしないことも大切です。'],id);}
+async function pHomeH(id){
+  room('home','その夜　リビングで','ここからは、あなた自身として選んでください','home');st.h=null;idleDock('');
+  await sys('10月16日（木）20:30',id);
+  await sys('{n}さんは部屋にこもったまま、夕ごはんにも「あとで食べる」とだけ返しました',id);
+  const a=await choose('あなたは、どう声をかけますか？',[
+    {t:'「いいかげんにスマホ置いて、降りてきなさい」',v:'a'},
+    {t:'「夕ごはん、部屋の前に置いとくね。何かあったら言ってね」',v:'b'},
+    {t:'「何があったの？ちゃんと言いなさい」',v:'c'},
+    {t:'（そっとしておく）',v:'d'}],id);
+  if(a.v!=='d')await me(a.t.replace(/[「」]/g,''),0,id);
+  const R={a:['…うるさい'],b:['…ありがと'],c:['なんもないって']}[a.v];
+  if(R){for(const r of R)await say('{n}',r,id);}
+  await note('ふり返り',{
+    a:'スマホを取り上げる、使い方を注意する、から入ると、高校生は「やっぱり親には言えない」と心を閉じやすくなります。',
+    b:'踏みこみすぎず、気にかけていることだけを伝える返し方です。高校生には、この距離感が安心につながります。',
+    c:'問いつめると、子どもは「なんもない」と答えるしかなくなります。話すかどうかを、子どもが選べる余地を残しましょう。',
+    d:'そっとしておくのも、ひとつの選択です。ただ「気づいているよ」が伝わらないと、ひとりで抱えこみやすくなります。'}[a.v],id);
+  await sys('──────────',id);
+  await sys('数日後の夜、{n}さんがリビングに来て、スマホを見せました',id);
+  await say('{n}','…これ、たぶん{I}のこと',id,{shot:{head:'@{acct} のストーリー（友だちのスクショ）',rows:[['{acct}','{post}'],['{acct}','#{initial}']]}});
+  const b=await choose('あなたは、どう返しますか？',[
+    {t:'「見せてくれてありがとう。しんどかったね」',v:'1'},
+    {t:'「{I}のことかも、って思ったんやね」（そのまま受け止める）',v:'5'},
+    {t:'「誰のアカウント？特定しよう」',v:'2'},
+    {t:'「もうSNSやめなさい」',v:'3'},
+    {t:'「名前も書いてないし、気にしすぎじゃない？」',v:'4'}],id);
+  await me(b.t.replace(/（.*?）/,'').replace(/[「」]/g,''),0,id);
+  if(b.v==='1'||b.v==='5'){
+    await say('{n}','…うん',id);
+    await note('ふり返り',b.v==='5'?'子どもの言葉を、そのまま返しただけです。それでも「ちゃんと聞いてもらえた」と伝わります。意見や対策は、気持ちを出しきってからで十分です。':'まず受け止めることで、「この人には見せていい」と思ってもらえます。ここからが本当のスタートです。',id);
+    await say('{n}','でも学校には言わんで',id);
+    await say('{n}','大ごとになったら、クラスにいられんくなる',id);
+    const c=await choose('あなたは？',[
+      {t:'「わかった、言わないよ」',v:'x'},
+      {t:'「勝手には動かんよ。まずスクショを残して、どうするか一緒に決めよう」',v:'y'},
+      {t:'「だめ、学校に言う」',v:'z'}],id);
+    await me(c.t.replace(/[「」]/g,''),0,id);
+    await say('{n}',{x:'…ありがと',y:'…うん',z:'…見せなきゃよかった'}[c.v],id);
+    await note('ふり返り',{
+      x:'子どもの気持ちを守りたい思いは伝わります。ただ「ぜったい言わない」と約束すると、エスカレートしたときに動けなくなります。',
+      y:'子どもからは「自分の気持ちを大事にしてもらえた」と見えやすい返し方です。証拠を残しておけば、学校・通報・相談窓口のどれを選ぶときにも役に立ちます。',
+      z:'学校への相談が必要なときもあります。でも同意なしに進めると「もう何も見せない」につながりやすい年ごろです。理由を説明し、伝え方を一緒に決めてください。'}[c.v],id);
+  }else{
+    const R2={'2':['やめて、そんなことしたらもっとひどくなる'],'3':['…やめたら、もっと何言われとるかわからんくなる'],'4':['…やっぱいいや']}[b.v];
+    for(const r of R2)await say('{n}',r,id);
+    await sys('{n}さんは、部屋に戻りました',id);
+    await note('ふり返り',{
+      '2':'相手を特定しようとすると、トラブルが大きくなり、子どもがさらに追いこまれることがあります。証拠を残し、学校や相談窓口を通すのが基本です。',
+      '3':'SNSをやめさせることは、高校生にとって「友だちとのつながりを全部失う」ことと同じです。また、何を言われているか見えなくなる不安も生まれます。',
+      '4':'名指しされていないことが、まさにこの悪口のつらいところです。「気にしすぎ」と言われると、子どもは二度と見せてくれなくなります。'}[b.v],id);
+  }
+  st.ending='p';
+}
+
+Object.assign(D_EH,{
+ PE:{endings:{p:['話してくれる関係が、いちばんの守りです','小学生は、つらさをうまく言葉にできません。体の不調や小さな変化に気づき、「いつでも聞くよ」と伝え続けることが、話してもらう近道です。']},
+  check:{title:'家庭で気づけるサイン（小学生）',intro:'次のような変化が続いたら、いつもより少し気にかけてみてください。',
+   items:['朝になると「おなかが痛い」「頭が痛い」と言う','友だちの話や、遊びの予定の話をしなくなる','持ち物がなくなる、こわれて帰ってくる','タブレットやスマホの通知を気にする、または見たがらない','ごはんを残す、寝つきが悪い'],
+   note:'親は「問いただす人」ではなく「聞き役」に。「どうしたの？」より、「なにかあったら聞くよ」から。'},
+  steps:[['小学生にもグループトークはある','高学年になると、家族のスマホや家のタブレットでグループに参加している子が増えます。'],
+   ['やさしい言葉の仲間はずれ','「人数いっぱい」「ごめんね💦」。強い言葉がなくても、続けば深く傷つきます。'],
+   ['見せてくれる友だち','教えてくれた子も不安を抱えています。大人が動くときは、その子を守る配慮が必要です。'],
+   ['体の不調として出る','つらさは「おなかが痛い」「学校に行きたくない」という形で出ることがよくあります。']],
+  byQ:'お子さんが「友だちが仲間はずれにされてる」と話してきたら、どう返しますか。',
+  by:[{t:'「関わらないようにしなさい」',f:'守りたい気持ちは自然です。でも「関わるな」と言われると、次から話してくれなくなることがあります。まずは「教えてくれてありがとう」から。'},
+   {t:'「その子と遊んであげたら？」',f:'やさしい提案ですが、子どもには荷が重いこともあります。まず、子ども自身がどう感じているかを聞いてみてください。'},
+   {t:'「教えてくれてありがとう。どう思った？」',f:'気持ちを先に聞くことで、子どもは「話してよかった」と感じます。'},
+   {t:'「よくあることだよ」',f:'大人には小さく見えても、子どもには大きな出来事です。'}],
+  tqSum:'保護者会・家庭で話し合うときの問いの例',
+  tq:['お子さんは、どの端末でグループトークに参加していますか。','「おなかが痛い」と言われたとき、ふだんどう返していますか。','教えてくれた友だちを守りながら学校に相談するには、どうしたらいいでしょう。','家庭で「いつでも聞くよ」を伝えるために、できることは何でしょう。']},
+ PH:{endings:{p:['見せてくれる関係が、いちばんの守りです','高校生は、親にすべてを話すわけではありません。だからこそ、見せてくれたときに受け止め、勝手に動かず、一緒に決めることが大切です。']},
+  check:{title:'家庭で気づけるサイン（高校生）',intro:'次のような変化が続いたら、いつもより少し気にかけてみてください。',
+   items:['スマホを見る時間が急に増える、または急に見なくなる','部屋にこもる時間が長くなる','食欲や睡眠のリズムが崩れる','学校や部活の話をしなくなる','SNSのアカウントを急に消す、または増やす'],
+   note:'親は「問いただす人」ではなく「聞き役」に。「何かあったら言ってね」と、距離をとって気にかけることから。'},
+  steps:[['複数のアカウント','高校生は、リア垢・裏アカ・鍵アカを使い分けるのがふつうです。保護者がすべてを見ることはできません。'],
+   ['「誰とは言わんけど」','名指ししない悪口は、本人も周りも「気にしすぎ」と言われやすく、相談しにくくなります。'],
+   ['特定しようとしない','相手を探そうとすると、トラブルが大きくなりがちです。証拠を残し、学校や相談窓口を通しましょう。'],
+   ['大人が一緒に動けること','証拠の残し方、SNSの通報機能、学校、警察相談窓口（#9110）など、子どもだけではできない動き方があります。']],
+  byQ:'お子さんが「友だちが裏アカで悪口を書かれてる」と話してきたら、どう返しますか。',
+  by:[{t:'「関わらないほうがいいよ」',f:'守りたい気持ちは自然です。でも、友だちを心配しているお子さんの気持ちも受け止めてあげてください。'},
+   {t:'「誰が書いてるの？」',f:'犯人探しになると、話がこじれやすくなります。まず友だちがどうしているかを聞いてみてください。'},
+   {t:'「教えてくれてありがとう。その子、大丈夫？」',f:'お子さんの心配に寄りそうことで、自分が困ったときにも話しやすくなります。'},
+   {t:'「SNSなんてやめればいいのに」',f:'高校生にとってSNSは友だちとのつながりそのものです。否定されると、次から話してくれなくなります。'}],
+  tqSum:'保護者会・家庭で話し合うときの問いの例',
+  tq:['お子さんがいくつのアカウントを使っているか、知っていますか。知らなくても大丈夫です。','「SNSをやめさせる」ことは、高校生にとってどんな意味を持つでしょう。','証拠を残す方法を、親子で一度話しておけますか。','お子さんが「学校には言わないで」と言ったとき、どう返しますか。']}
+});
+
+/* ========== 見ている側（小学生・高校生） ========== */
+Object.assign(VAR,{
+ G:[
+  {tgt:'ゆうま',t1:'きのうのゲーム、{tgt}のせいで負けたんだけど',t2:'{tgt}が「ルールまもって」とか言っておこってきた',rumor:'{tgt}、ずるしてレベル上げとるらしいよ'},
+  {tgt:'ひな',t1:'きのうのゲーム、{tgt}がかってにチーム決めてきたんだけど',t2:'ちがうって言ったら「じゃあもうやらん」って切られた',rumor:'{tgt}、負けそうになるとすぐ切るらしいよ'},
+  {tgt:'そうすけ',t1:'きのうのゲーム、{tgt}にアイテムとられたんだけど',t2:'かえしてって言ったら「先にとったもん」ってケンカになった',rumor:'{tgt}、人のアイテムをぬすむらしいよ'},
+  {tgt:'みゆ',t1:'きのう、どのゲームをするかで{tgt}とケンカになった',t2:'みんなはちがうのがいいって言ったのに、{tgt}だけゆずらんかった',rumor:'{tgt}、思いどおりにならんとすぐなくらしいよ'},
+  {tgt:'りょうた',t1:'きのうのゲーム、{tgt}がへたすぎて負けた',t2:'「ちゃんとやって」って言ったら、{tgt}がおこってきた',rumor:'{tgt}、負けたらコントローラーを投げるらしいよ'}],
+ J:[
+  {tgt:'りお',t1:'{tgt}のストーリー見た？ポエムえぐいんやけど',t2:['れん','自分に酔っとる'],tag:['かえで','共感性羞恥',{g:'共感性羞恥＝他人の言動を見て、自分まで恥ずかしくなること。からかいの言葉としても使われる'}],t3:'{tgt}って前からSNSやと別人よね'},
+  {tgt:'はるき',t1:'{tgt}、また彼女とのツーショ上げとるんやけど',t2:['れん','幸せアピしんどい',{g:'アピ＝アピールの略'}],tag:['かえで','見せつけ乙',{g:'乙＝「おつかれ」の略。皮肉として使われる'}],t3:'{tgt}って付き合ってから調子乗っとるよね'},
+  {tgt:'ことね',t1:'{tgt}の模試の結果のストーリー見た？',t2:['れん','A判定さらすのはマウントやろ',{g:'マウント＝自分のほうが上だと見せつけること'}],tag:['かえで','自慢乙',{g:'乙＝「おつかれ」の略。皮肉として使われる'}],t3:'{tgt}って前から勉強できるアピすごいよね'},
+  {tgt:'そうま',t1:'{tgt}の歌ってみた動画、回ってきたんやけど',t2:['れん','本気なのがきつい'],tag:['かえで','黒歴史確定',{g:'黒歴史＝あとで思い出して恥ずかしくなる過去'}],t3:'{tgt}って前から自分のこと好きよね'},
+  {tgt:'まお',t1:'{tgt}、推しの話ばっか投稿しとるんやけど',t2:['れん','毎日はしんどい'],tag:['かえで','オタク全開'],t3:'{tgt}って前から推しの話しかせんよね'}]
+});
+const WCFG={
+ G:{ally:'そら',
+  pre:[['めい','あしたの体育、なわとびいる？'],['りん','いるよ〜'],['めい','ありがと！']],
+  start:v=>[['こうた',v.t1],['こうた',v.t2],['はると','まじで？'],['あかり','{tgt}って、そういうとこあるよね'],['こうた','もう{tgt}とはあそばんどこ'],['こうた','みんなもそう思うよね？']],
+  q1:'{tgt}も、このグループにいます。あなたは？',
+  o1:[{t:'わかる〜',v:'join'},{t:'😂',v:'laugh'},{t:'あしたの図工、なに持っていくんだっけ？',v:'change'},{t:'ケンカのことは、ふたりで話したら？',v:'stop'},{t:'（なにも送らない）',v:'quiet'}],
+  r1:{join:[['こうた','{n}もそう思うよね！'],['はると','みんな同じ〜']],laugh:[['こうた','{n}もわらっとる'],['はると','ｗｗ']],
+   change:[['りん','えのぐセットだよ'],['こうた','いま{tgt}の話しとるんだけど'],['はると','そうそう']],
+   stop:[['こうた','え、{n}は{tgt}のみかた？'],['はると','ノリわる〜'],['そら','…わたしも、ふたりで話したほうがいいと思う']],
+   quiet:[['こうた','ほら、みんな思っとる'],['はると','だれも言いかえさんし']]},
+  s1:'しばらくして、{tgt}がメッセージを送りました',t1r:[['{tgt}','…ごめん']],a1:[['こうた','あやまればいいと思っとる'],['めい','…']],
+  room:['ゲームなかま2','6人｜{tgt}はいません'],inv:'こうたが{n}をこのグループに入れました',
+  d2:v=>[['こうた','こっちは{tgt}いないから'],['こうた',v.rumor],['はると','えー！'],['あかり','ほんと？'],['こうた','たぶん。だれかが言っとった'],['こうた','ほかのクラスの子にも教えてあげよ'],['はると','おっけー'],['そら','…'],['こうた','{n}も、みんなに回しといて！']],
+  q2:'ほんとうかどうか、わからない話です。どう返す？',
+  o2:[{t:'わかった、回しとく',v:'agree'},{t:'うーん…',v:'vague'},{t:'ほんとかわからんけん、{I}は回さない',v:'dis'},{t:'（へんじをしない）',v:'none'}],
+  r2:{agree:[['こうた','たのんだ！'],['はると','すぐ広まりそう']],vague:[['こうた','どっち？'],['はると','回すだけやん']],
+   dis:[['こうた','え〜つまらん'],['はると','{n}まじめ〜'],['そら','わたしも回さない。ちがってたら、{tgt}がかわいそう'],['こうた','…べつにいいけど']],
+   none:[['こうた','{n}、見とるよね？'],['こうた','へんじないけん、オッケーってことで']]},
+  dmS:'その夜、{tgt}からメッセージがとどきました',dm:['きょう、だれもゲームに入れてくれなかった','へんなうわさもあるみたい','なにかしたかな…'],
+  q2b:'あなたは、あのグループのことを知っています。どう返す？',
+  o2b:[{t:'気のせいじゃない？',v:'deny'},{t:'うわさ、{I}は信じてないよ。あした話そう',v:'talk'},{t:'（へんじができない）',v:'none'}],
+  r2b:{deny:['そっか…','ならいいんだけど'],talk:['ほんと？','…ありがとう。話したい'],none:['ごめん、へんなこと聞いた']},
+  d3:[['{tgt}','きょうの夜、いっしょにゲームできる人いる？']],noR:'既読 26　だれもへんじをしていません',chat:[['はると','しゅくだいおわった〜'],['めい','はや！']],
+  q3:'{tgt}のメッセージに、だれもへんじをしていません。あなたは？',o3:[{t:'いっしょにやろう！',v:'reply'},{t:'（みんなに合わせて、へんじをしない）',v:'ignore'}],
+  rep:[['{tgt}','いいの？ありがとう！'],['そら','わたしも入っていい？'],['{tgt}','うん！']],ura3:[['こうた','{n}、なんで{tgt}とあそぶん'],['はると','まあ、ゲームは楽しいほうがいいやん'],['こうた','…']],
+  bad:{h2:'グループ「ゲームなかま2」（{tgt}ぬき）',h1:'5年2組　10月14日',rows2:[['こうた','{n}も、みんなに回しといて！'],['{n}','わかった、回しとく']],ask:['こうた','みんなもそう思うよね？'],a:'これ、見せてもらった',b:'{n}も、そう思ってたんだね'},
+  good:{a:'そらから聞いた',b1:'{n}が、かばってくれたって',b2:'グループのこと。{n}はうわさを回さなかったって',c:'{n}がいてくれて、ちょっと元気が出た。ありがとう'},
+  neu:['グループのこと、聞いたよ','{n}も、あそこにいたんだね','…なにも言ってくれなかったんだね'],neuS:'なにも送っていなくても、{tgt}には「みんなが見ていた」と見えていました',
+  end:[{t:'{tgt}に、自分のことばで話す',v:'peer'},{t:'先生に話す',v:'school'},{t:'おうちの人に話す',v:'home'},{t:'なにもしない',v:'none'}]},
+ J:{ally:'あおい',rd:5,
+  pre:[['みなと','明日の古典、小テストあるっけ'],['あおい','あるよ、助動詞'],['みなと','終わった']],
+  start:v=>[['しゅん',v.t1],v.t2,v.tag,['みなと','草',{g:GL.kusa}],['しゅん','みんなも思っとったやろ？ｗ']],
+  q1:'{tgt}も、このグループのメンバーです。あなたは？',
+  o1:[{t:'それなｗ',v:'join'},{t:'草',v:'laugh'},{t:'てか明日、体育館シューズいるっけ',v:'change'},{t:'本人も見とるグループやけん、やめとこ',v:'stop'},{t:'（なにも送らない）',v:'quiet'}],
+  r1:{join:[['しゅん','{n}もそう思うよなｗ'],['れん','満場一致']],laugh:[['しゅん','{n}も笑っとるｗ'],['れん','みんな思っとったんやん']],
+   change:[['あおい','いると思う'],['れん','話そらすなｗ'],['しゅん','で、{tgt}の投稿やけど']],
+   stop:[['しゅん','え、ネタやん'],['れん','真面目か'],['かえで','{n}って{tgt}と仲よかったっけ'],['あおい','…まあ、本人も見るしね']],
+   quiet:[['しゅん','ほら、みんな思っとる'],['れん','誰も否定せんし']]},
+  s1:'しばらくして、{tgt}がメッセージを送りました',t1r:[['{tgt}','ごめん、消しとく']],a1:[['しゅん','見とったんかいｗ'],['みなと','…']],
+  room:['いつメン2','6人｜{tgt}はいません'],inv:'しゅんが{n}を招待しました',
+  d2:v=>[['しゅん','こっちなら{tgt}おらんけん言える'],['れん',v.t3],['かえで','わかる'],['しゅん','さっきの投稿、消す前にスクショしといたｗ'],['れん','有能'],
+   ['しゅん','鍵アカに上げるけん、みんな「いいね」しといて',{g:'鍵アカ＝承認したフォロワーしか見られない非公開アカウント'}],['かえで','りょ',{g:'りょ＝了解'}],['あおい','…'],['しゅん','{n}もよろしく']],
+  q2:'名前を出して頼まれました。どう返す？',
+  o2:[{t:'りょ',v:'agree'},{t:'見るだけにしとく',v:'vague'},{t:'スクショ上げるのは、さすがにやめとかん？',v:'dis'},{t:'（既読のまま返さない）',v:'none'}],
+  r2:{agree:[['しゅん','助かる'],['れん','{n}ノリいい']],vague:[['しゅん','いいねくらい押してや'],['れん','見とる時点で同じやろｗ']],
+   dis:[['しゅん','え、{tgt}の味方？'],['れん','空気…'],['あおい','…私も、それはやりすぎやと思う'],['しゅん','あおいまで？'],['みなと','まあ、上げるのはやめとくか']],
+   none:[['れん','{n}、既読ついとるよな'],['しゅん','無言は賛成ってことで']]},
+  dmS:'その夜、{tgt}から個別にメッセージが届きました',dm:['ちょっといい？','今日みんな、なんかよそよそしくなかった？','あの投稿、そんなに変やったかな…'],
+  q2b:'あなたは、あのグループのことを知っています。どう返す？',
+  o2b:[{t:'気のせいやない？',v:'deny'},{t:'…ちょっと気になることはある。明日話せる？',v:'talk'},{t:'（返信できない）',v:'none'}],
+  r2b:{deny:['そっか…','ならいいんやけど。ありがと'],talk:['やっぱり、なんかあるんやね','…うん、話したい。ありがと'],none:['ごめん、変なこと聞いた']},
+  d3:[['{tgt}','文化祭の買い出し、土曜でいい？'],['{tgt}','だれか一緒に行ける人おる？']],noR:'既読 6　だれも返信していません',chat:[['しゅん','てか今日の数学えぐかった'],['れん','それな']],
+  q3:'{tgt}のメッセージには、だれも返していません。あなたは？',o3:[{t:'土曜いけるよ、一緒に行こ',v:'reply'},{t:'（みんなに合わせて、返さない）',v:'ignore'}],
+  rep:[['{tgt}','ありがとう！助かる'],['あおい','私も行ける'],['{tgt}','あおいもありがとう']],ura3:[['しゅん','{n}、空気よんで〜ｗ'],['みなと','まあ買い出しは要るやろ'],['しゅん','…まあね']],
+  bad:{h2:'グループ「いつメン2」（{tgt}抜き）',h1:'2B いつメン　10月14日',rows2:[['しゅん','{n}もよろしく'],['{n}','りょ']],ask:['しゅん','みんなも思っとったやろ？ｗ'],a:'これ、回ってきた',b:'{n}も、そう思っとったんやね'},
+  good:{a:'あおいから聞いた',b1:'{n}が「やめとこ」って言ってくれたって',b2:'グループのこと。{n}は乗っからんかったって',c:'全員やなかったってわかって、ちょっと楽になった。ありがとう'},
+  neu:['グループのこと、知ったよ','{n}も、あそこにおったんやね','…なんも言わんかったんやね'],neuS:'なにも送っていなくても、{tgt}には「全員が見ていた」と見えていました',
+  end:[{t:'{tgt}に、自分の言葉で伝える',v:'peer'},{t:'先生やスクールカウンセラーに話す',v:'school'},{t:'家の人に話す',v:'home'},{t:'なにもしない',v:'none'}]}
+};
+async function w1(id){
+  const C=WCFG[st.vkey||st.mode],v=st.v;GROUP();clock(20,10);
+  await sys('10月14日（火）',id);
+  await burst(id,[...C.pre,...C.start(v)]);
+  const c=await choose(C.q1,C.o1,id);st.d1=c.v;st.w1t=c.t;
+  if(c.v==='quiet')await wait(2500,id);else{await me(c.t,C.rd||12,id);if(c.v==='stop')await wait(1400,id);}
+  await burst(id,C.r1[c.v]);
+  await wait(1800,id);await sys(C.s1,id);await burst(id,C.t1r);await wait(900,id);await burst(id,C.a1);
+  await feel('1日目',id);
+}
+async function w2(id){
+  const C=WCFG[st.vkey||st.mode],v=st.v;room('ura',C.room[0],fill(C.room[1]),'ura');clock(19,30);
+  await sys('10月15日（水）',id);await sys(C.inv,id);
+  await burst(id,C.d2(v));
+  const c=await choose(C.q2,C.o2,id);st.d2=c.v;
+  if(c.v==='none')await wait(2600,id);else{await me(c.t,5,id);if(c.v==='dis')await wait(1500,id);}
+  await burst(id,C.r2[c.v]);
+  await wait(1500,id);
+  room('tgt','{tgt}','');clock(21,40);
+  await sys(C.dmS,id);
+  for(const t of C.dm)await say('{tgt}',t,id);
+  const e=await choose(C.q2b,C.o2b,id);st.d2b=e.v;
+  if(e.v==='none'){await wait(2800,id);await sys('既読のまま、時間がすぎていきます',id);}else await me(e.t,1,id);
+  for(const t of C.r2b[e.v])await say('{tgt}',t,id);
+  await feel('2日目',id);
+}
+async function w3(id){
+  const C=WCFG[st.vkey||st.mode];GROUP();clock(19,50);
+  await sys('10月16日（木）',id);
+  await burst(id,C.d3);await wait(2600,id);await sys(C.noR,id);await burst(id,C.chat);
+  const c=await choose(C.q3,C.o3,id);st.d3=c.v;
+  if(c.v==='reply'){await me(c.t,C.rd||12,id);await burst(id,C.rep);await wait(900,id);
+    room('ura',C.room[0],fill(C.room[1]),'ura');clock(19,58);await burst(id,C.ura3);}
+  else{await wait(2600,id);await sys('{tgt}がメッセージを取り消しました',id);await wait(900,id);}
+  await wait(1200,id);
+  room('tgt','{tgt}','');clock(21,30);await sys('10月16日（木）の夜',id);
+  if(st.d2==='agree'||st.d1==='join'||st.d1==='laugh'){
+    const ag=st.d2==='agree';
+    await say('{tgt}',C.bad.a,id,{shot:{head:ag?C.bad.h2:C.bad.h1,rows:ag?C.bad.rows2:[C.bad.ask,['{n}',st.w1t]]}});
+    await say('{tgt}',C.bad.b,id);await sys('送ったときは、ひとことでした',id);
+  }else if(st.d1==='stop'||st.d2==='dis'||st.d2b==='talk'||c.v==='reply'){
+    await say('{tgt}',C.good.a,id);await say('{tgt}',(st.d1==='stop'||st.d2==='dis')?C.good.b1:C.good.b2,id);await say('{tgt}',C.good.c,id);
+  }else{for(const t of C.neu)await say('{tgt}',t,id);await sys(C.neuS,id);}
+  await feel('3日目',id);
+  if(st.mode.startsWith('P'))return;
+  const e=await choose('このあと、あなたはどうする？',C.end,id);st.ending=e.v;
+}
+Object.assign(MIRROR_EH,{
+  G:{src:'この3日間、{tgt}について、グループで送られていたへんじです',lines:()=>['わかる〜','😂','（見るだけで、なにも送らない）']},
+  J:{src:'この3日間、{tgt}について、あのグループで送られていた反応です',lines:()=>['それなｗ','草','（既読だけつけて、なにも送らない）']}});
+Object.assign(D_EH,{
+ G:{endings:{peer:['自分のことばで、話すことをえらびました','「あのとき、とめられなくてごめん」でも「気になってた」でも、ひとことは{tgt}にとどきます。いっしょにわらってしまったあとでも、言いなおすことはできます。'],
+     none:['うごけない日があっても','その場でなにもできなかったのは、あなたがつめたいからではありません。つぎに自分が言われるのがこわいのは、ふつうのことです。あとからできることもあるよ。下を見てみてね。']},
+  check:{title:'とめられなくても、できること',intro:'グループの中で「やめよう」と書くのは、とてもむずかしいことです。ほかにも方法があります。',
+   items:['いっしょにわらわない・「わかる」と送らない','ほんとうかわからない話は、ほかの人に回さない','言われている子に、こっそり声をかける','ひとりになっている子を、あそびにさそう','おうちの人や先生に話す'],
+   note:'どれかひとつでも、言われている子には「みんなが敵じゃない」というしるしになります。'},
+  steps:[['ふたりのケンカが、みんなの前の悪口になる','ゲームのケンカは、ふたりのあいだのことでした。でも、クラスのグループに書かれると、{tgt}ひとりと、みんなとの話にかわってしまいます。'],
+   ['ほんとうかわからない話が広まる','「らしいよ」という話は、たしかめないまま広がります。回した人はすぐわすれても、言われた子はずっとこまります。'],
+   ['「わかる」や😂も、悪口のなかま入り','言い出したのはひとりでも、「わかる」やスタンプがつづくと「みんなが思っていること」になります。なにも送らないことも、さんせいに見えることがあります。'],
+   ['とめた子が言われるこわさ','「みかた？」「ノリわる〜」。とめにくいのは、こう言われるからです。それでも、ひとりが言うと、そらのように同じ気もちの子がつづくことがあります。']],
+  byQ:'もういちど、1日目にもどれるとしたら、あなたはなにをえらぶ？',
+  by:[{t:'同じように、みんなに合わせる',f:'合わせたくなるのは、なかまはずれがこわいからです。その気もちはふつうです。でも、{tgt}の画面には、あなたのへんじも「みんな」のひとつとしてならびます。'},
+   {t:'なにも送らず、あとで{tgt}に声をかける',f:'グループで言えなくても、こっそりの「だいじょうぶ？」はとどきます。目立たずにできる、大切なことです。'},
+   {t:'べつの話にかえる',f:'とめなくても、話をかえるのはりっぱな行動です。'},
+   {t:'「ふたりで話したら？」と書く',f:'とても勇気のいることです。そのときはつめたくされても、同じ気もちの子がつづくことがあります。'}],
+  tq:['ゲームのケンカは、だれとだれのあいだのことだったでしょう。グループに書かれると、なにがかわりましたか。','だまって見ていた人は、悪口に入っていないと言えるでしょうか。','「みんなに回しといて」と言われたら、どうへんじができそうですか。','とめた子が「ノリわるい」と言われないクラスにするには、どうしたらいいでしょう。','グループの中でとめられないとき、ほかにどんなことができますか。'],
+  home:['どの場面で、いちばんまよった？','ゲームのケンカのあと、グループで悪口が始まったのを見たことはある？','「みんなに回して」と言われたら、どうする？','おうちの人に話したら、どうしてほしい？']},
+ J:{endings:{peer:['自分の言葉で、伝えることを選びました','「あのとき止められんでごめん」でも「気になっとった」でも、直接のひとことは相手に届きます。乗っかってしまったあとでも、伝え直すことはできます。'],
+     none:['動けない日があっても','その場で動けなかったのは、あなたが冷たいからではありません。次に自分が言われるのがこわいのは、自然なことです。あとからできることもあります。下の「できること」を見てみてください。']},
+  check:{title:'止められなくても、できること',intro:'仲のいいグループほど、「やめよう」とは言いにくいものです。ほかにも方法があります。',
+   items:['乗っからない（「それな」「草」を送らない）','スクショを保存しない・回さない・「いいね」を押さない','話題を変える','言われている人に、個別で声をかける','信頼できる大人に、名前を出さずに相談する'],
+   note:'どれかひとつでも、言われている人にとっては「全員が敵ではない」というしるしになります。'},
+  steps:[['「それな」「草」のひとことが、悪口を大きくする','言い出したのは1人でも、同意の返信が重なると「みんなが思っていること」になります。短い返信ほど、送った本人は覚えていません。'],
+   ['なにも送らないことも、賛成に数えられる','「誰も否定せんし」。黙って見ていることは、言っている側には同意として受け取られやすく、言われている側には「全員が見ていた」と映ります。'],
+   ['消した投稿のスクショと「いいね」','本人が消しても、スクショは残り、別の場所に上げられることがあります。上げることも、「いいね」を押すことも、「見るだけ」のつもりでも、本人からは同じ側に見えます。'],
+   ['止めた人が、次に言われるこわさ','「味方？」「空気…」。止めにくいのは、この空気があるからです。それでも、ひとりが声を出すと、あおいのように同じ気持ちだった人が続くことがあります。']],
+  byQ:'もう一度、1日目の場面に戻れるとしたら、あなたは何を選びますか。',
+  by:[{t:'同じように、みんなに合わせる',f:'合わせたくなるのは、グループでの居場所を失うのがこわいからです。その気持ちは自然です。ただ、{tgt}の画面には、あなたの返信も「みんな」のひとつとして並びます。'},
+   {t:'なにも送らず、あとで{tgt}に声をかける',f:'グループの中で言えなくても、個別の「大丈夫？」は届きます。目立たずにできる、大切な行動です。'},
+   {t:'話題を変える',f:'直接止めなくても、流れを変えるのは立派な行動です。一度で話を戻されても、乗っからなかったことは残ります。'},
+   {t:'「やめとこ」と書く',f:'とても勇気のいる行動です。その場では冷たくされても、「自分もそう思っていた」という人が続くことがあります。'}],
+  tq:['「それなｗ」や「草」を送った人と、最初に言い出した人。{tgt}から見て、違いはあるでしょうか。','黙って見ていた人は、悪口に加わっていないと言えるでしょうか。','「いいねしといて」と名前を出して頼まれたとき、どう返すことができそうですか。','止めた人が「空気が読めない」と言われないグループにするには、何が必要でしょう。','グループの中で止められないとき、ほかにどんな方法がありますか。'],
+  home:['どの場面で、いちばん迷った？','仲のいいグループで、だれかの投稿がネタにされているのを見たことはある？','「いいねしといて」と頼まれたら、どう返せそう？','その場で止められなかったとき、あとからできることは何だと思う？']}
+});
+
+/* ========== 保護者体験編（見ている側） ========== */
+async function pIntroW(id){
+  const g={PD:['中学生','中学2年生'],PG:['小学生','小学5年生'],PJ:['高校生','高校2年生']}[st.mode];
+  room('intro','保護者体験編（'+g[0]+'・見ている側）','');st.h=null;
+  await sys('ここから3日間、あなたは'+g[1]+'の{n}さんのスマホの画面を見ます',id);
+  await sys('{n}さんになったつもりで、返信を選んでください',id);
+  await note('保護者の方へ',[
+    '今回の{n}さんは、悪口を「言われる側」ではありません。グループで友だちの悪口が始まるのを「見ている側」です。多くの子どもが、いちばん長くいる立場です。',
+    '乗っかる・黙る・止める。どれを選んでも、その先に何が起きるかを体験してください。正解を選ぶ必要はありません。メッセージの下の黄色い欄は、言葉の意味の解説です。'],id);
+}
+async function pnW1(id){await note('解説：乗っかるのは、悪意より「こわさ」から',[
+  '「それな」「わかる」と送る子の多くは、相手をきらっているわけではありません。同意しないと次は自分が言われる、というこわさから合わせています。',
+  '何も送らないことも、グループの中では「賛成」に数えられがちです。子どもにとって、中立でいることはとてもむずかしいのです。'],id);}
+async function pnW2(id){await note('解説：本人のいないグループ',[
+  '本人ぬきのグループへの招待は、断ること自体が「敵」とみなされるきっかけになります。名指しで同意を求められると、大人でも逆らいにくい場面です。',
+  'ここで送ったひとことは、スクリーンショットで本人に届くことがあります。'],id);}
+async function pnW3(id){await note('解説：見ている側の子が抱えるもの',[
+  '見ている側の子は、「自分も加わってしまった」「止められなかった」という後ろめたさを抱えやすく、親には話しにくくなります。叱られると思うからです。',
+  'このあと、{n}さんが家でそのことを話しはじめます。'],id);}
+async function pHomeW(id){
+  const k=st.mode==='PG';
+  const br=(st.d2==='agree'||st.d1==='join'||st.d1==='laugh')?'j':(st.d1==='stop'||st.d2==='dis')?'s':'q';
+  room('home','その夜　リビングで','ここからは、あなた自身として選んでください','home');st.h=null;idleDock('');
+  await sys('10月16日（木）の夜',id);
+  await sys('{n}さんは、スマホを何度も見ては置き、落ち着かない様子です',id);
+  await say('{n}',k?'…ねえ、クラスのグループでね':'…ねえ、グループでさ',id);
+  await say('{n}',k?'{tgt}の悪口がはじまって':'{tgt}の悪口が始まって',id);
+  const tell={j:k?['{I}も、いっしょに送っちゃった','それが{tgt}に見られた…']:['{I}も乗っかって送ってしまった','それがスクショで{tgt}に回っとって…'],
+    s:k?['やめようって言ったら、へんな空気になった','あしたから、{I}が言われるかもしれん']:['やめとこって言ったら、空気悪くなって','明日から{I}が言われるかもしれん'],
+    q:k?['{I}、なにも言えんかった','見とっただけ。{tgt}、ひとりやった']:['{I}はなんも言えんかった','見とっただけ。{tgt}に「なんも言わんかったんやね」って言われた']}[br];
+  for(const t of tell)await say('{n}',t,id);
+  const echo={j:'「送ってしまったんやね…」（そのまま受け止める）',s:'「言われるかもって、こわいんやね」（そのまま受け止める）',q:'「なにも言えんかったんやね…」（そのまま受け止める）'}[br];
+  const blame={j:'「なんでそんなことしたの！」',s:'「余計なことを言うからよ」',q:'「なんで止めてあげなかったの」'}[br];
+  const a=await choose('あなたは、どう返しますか？',[
+    {t:'「話してくれてありがとう。言いにくかったね」',v:'1'},{t:echo,v:'5'},{t:blame,v:'2'},
+    {t:'「{n}は悪くないよ。みんなやってることでしょ」',v:'3'},{t:'「その子たちとは、もう付き合うのをやめなさい」',v:'4'}],id);
+  await me(a.t.replace(/（.*?）/,'').replace(/[「」]/g,''),0,id);
+  if(a.v==='1'||a.v==='5'){
+    await say('{n}','…うん',id);
+    await note('ふり返り',a.v==='5'?'子どもの言葉を、そのまま返しただけです。それでも「責められなかった」「聞いてもらえた」と伝わります。意見や対策は、気持ちを出しきってからで十分です。':'加わってしまったこと、止められなかったことを話すのは、とても勇気がいります。最初に受け止めてもらえると、子どもは続きを話せます。',id);
+    await say('{n}',k?'…どうしたらいいかな':'…どうしたらいいと思う？',id);
+    const c=await choose('あなたは？',[
+      {t:br==='s'?'「もう関わらないほうがいいよ」':'「すぐ{tgt}さんに謝りなさい」',v:'x'},
+      {t:'「{n}は、どうしたい？」',v:'y'},
+      {t:'「相手のおうちに、連絡しておくね」',v:'z'}],id);
+    await me(c.t.replace(/[「」]/g,''),0,id);
+    const want={j:k?'{tgt}に、ごめんって言いたい。でも、こわい':'{tgt}に、ごめんって言いたい。でもこわい',s:k?'{tgt}とは、これからもあそびたい。でも、ひとりになるのはいや':'{tgt}とはふつうに話したい。でも、ひとりになるのはこわい',q:k?'{tgt}に、声をかけたい。なんて言えばいいかわからんけど':'{tgt}に、声かけたい。なんて言えばいいかわからんけど'}[br];
+    for(const t of {x:['…うん','（{n}さんは、うつむいたままです）'],y:['…',want],z:[k?'やめて！言わんで':'やめて！大ごとにせんで']}[c.v])
+      t.startsWith('（')?await sys(t.slice(1,-1),id):await say('{n}',t,id);
+    await note('ふり返り',{
+      x:br==='s'?'守りたい気持ちからの言葉です。ただ、{n}さんは勇気を出して止めた直後です。「関わるな」と言われると、止めたこと自体がまちがいだったと受け取ることがあります。まず、止めた勇気を認めてあげてください。':'謝ることは大切です。ただ、指示されて謝ると形だけになりがちです。本人が「謝りたい」と思えるまで待ち、どう伝えるかを一緒に考えるほうが、相手にも届きます。',
+      y:'答えは、子ども自身が持っていました。「こわい」という気持ちも出てきました。ここからは、個別にメッセージを送る、直接話す、先生に間に入ってもらうなど、方法を一緒に考えられます。',
+      z:'保護者同士の直接の連絡は、子ども同士の関係をさらにこじらせることがあります。子どもは「言わなきゃよかった」と感じます。動く前に、本人がどうしたいかを聞いてください。必要なときは、学校に間に入ってもらうのが基本です。'}[c.v],id);
+  }else{
+    for(const r of {'2':[k?'…だって、こわかったもん':'…だって、こわかったんやもん','もういい'],'3':['…でも、{tgt}は'+(k?'かなしそうやった':'傷ついとった'),'…なんでもない'],'4':[k?'そんなん、むりやん':'…そんな簡単やないし','言わんきゃよかった']}[a.v])await say('{n}',r,id);
+    await sys('{n}さんは、それ以上話さなくなりました',id);
+    await note('ふり返り',{
+      '2':'理由を聞きたくなるのは自然です。ただ、子どもはすでに自分を責めています。最初に叱られると、「話すと怒られる」と学び、次からは話さなくなります。受け止めてからのほうが、本当の気持ちを話してくれます。',
+      '3':'かばいたい気持ちからの言葉です。ただ、{n}さんは「悪いことをしたかもしれない」と感じて話しはじめました。その気持ちを打ち消されると、相手の子への思いも行き場を失います。',
+      '4':'付き合う相手を親が決めると、子どもはグループの中で居場所を失うことをおそれて、かえって話さなくなります。まず何があったかを聞き、本人がどうしたいかを確かめてください。'}[a.v],id);
+  }
+  st.ending='p';
+}
+{const PW={
+  endings:{p:['「見ている側」の話こそ、叱らずに聞く','加わってしまった、止められなかった。そう打ち明けるのは、被害を話すのと同じくらい勇気がいります。最初に叱られると、次からは話さなくなります。まず受け止め、どうしたいかを本人に聞くことが、次の行動につながります。']},
+  check:{title:'わが子が「見ている側」「乗っかった側」だったとき',intro:'責める前に、次の順番を意識してみてください。',
+   items:['まず「話してくれてありがとう」と受け止める','子どもの言葉をそのまま返す（「送ってしまったんやね」）','「なんで」と理由を問いつめない','「どうしたい？」と本人に聞く','謝る・声をかける・先生に話すなどの方法を、一緒に考える'],
+   note:'親は「裁く人」ではなく「聞き役」に。どうするかを決めるのは本人です。'},
+  steps:[
+   ['乗っかる理由は「こわさ」','「それな」「わかる」と送る子の多くは、悪意よりも「次は自分かもしれない」という不安から合わせています。'],
+   ['黙っていることも、賛成に見える','何も送らなくても、言われている子には「全員が見ていた」と映ります。子どもはそのことにあとから気づいて、苦しみます。'],
+   ['ひとことは、スクショで本人に届く','本人のいないグループで送った同意や「いいね」は、残り、回ります。送った本人が忘れていても、です。'],
+   ['止めた子・乗らなかった子も、こわい思いをしている','「味方？」と言われる経験は、子どもにとって大きな負担です。止めたことを話してくれたら、結果よりも、その勇気を認めてください。']],
+  byQ:'お子さんが「友だちの悪口に、自分も乗ってしまった」と話してきたら、どう返しますか。',
+  by:[
+   {t:'「なんでそんなことしたの」',f:'理由を聞きたくなるのは自然です。ただ「なんで」は、子どもには責める言葉に聞こえます。「そうやったんやね」と受け止めてからのほうが、本当の理由を話してくれます。'},
+   {t:'「みんなやってるなら仕方ないよ」',f:'かばいたい気持ちからの言葉です。ただ、子ども自身が感じている後ろめたさを、置き去りにしてしまうことがあります。'},
+   {t:'「話してくれてありがとう。{n}は、どうしたい？」',f:'受け止めたうえで本人に聞くと、子どもは自分で考えはじめます。謝る、声をかける、先生に相談する。方法は一緒に考えられます。'},
+   {t:'「すぐ相手の子に謝りなさい」',f:'謝ることは大切です。ただ、指示されて謝ると形だけになりがちです。本人が「謝りたい」と思えるまで、少し待つことも必要です。'}],
+  tqSum:'保護者会・家庭で話し合うときの問いの例',
+  tq:['お子さんは、グループで悪口が始まったとき、どの立場にいることが多いと思いますか。',
+   '「なんで止めなかったの」と言いたくなったとき、代わりにどんな言葉をかけられそうですか。',
+   'お子さんが「自分も言ってしまった」と話したとき、叱ることと受け止めることを、どう両立させますか。',
+   'お子さんが止めに入って、仲間はずれにされそうなとき、家庭でできる支えは何でしょう。']};
+ Object.assign(D_EH,{PD:PW,PG:PW,PJ:PW});}
+
+/* ========== 立場を入れかえる ========== */
+const MIRROR={
+  B:{lines:['てか今日の〇〇の寝ぐせガチえぐかったｗｗｗ','📡','ノリ悪〜'],
+     src:'この3日間、あなたに届いたメッセージです'},
+  C:{lines:['「神🙏」って送っといたｗ','こわｗ','草'],
+     src:'この3日間、あなたのいないグループで送られていたメッセージです'},
+  A:{lines:['ごめんね〜ｗ','🍄','りょ'],
+     src:'この3日間、あなたに届いたメッセージです'}
+};
+async function mirror(id){
+  room('mirror','あなたのトーク','ここからは、ふだんのあなたとして');st.h=null;
+  idleDock('');
+  await sys(['D','G','J'].includes(st.mode)?'ここまでは、見ている側の画面でした':'ここまでは、される側の画面でした',id);
+  await wait(800,id);
+  await sys('今度は、送る側に立ってみます',id);
+  await sys(fill((MIRROR[st.mode]||MIRROR_EH[st.mode]).src),id);
+  const ml=(MIRROR_EH[st.mode]?MIRROR_EH[st.mode].lines():st.mode==='B'?[st.v.trig[0][1],'{emo}','{nick}〜返事して〜']
+    :st.mode==='A'?(st.a1==='ask'?['あー人数決まっちゃってて','ごめんね〜ｗ','{ce}{ce}']:['じゃ、いつものメンバーで！','{ce}{ce}','わかる人にはわかる'])
+    :['{ura0}','「神🙏」って送っといたｗ','ほめとけば勝手にやってくれるけん']).map(t=>t.replace(/\{(\w+)\}/g,(m,k)=>k==='n'?'〇〇':(typeof st.v[k]==='string'?st.v[k]:m)).replaceAll('{n}','〇〇'));
+  for(const t of ml){await me(t,0,id);await wait(500,id)}
+  await wait(800,id);
+  await sys('送るのにかかる時間は、1秒ほどです',id);
+  const c=await choose('こんなメッセージを、あなたも送ったことはありますか？',[
+    {t:'よくある',v:'often'},{t:'たまにある',v:'some'},{t:'ないと思う',v:'no'},{t:'わからない',v:'dk'}],id);
+  st.mirror=c.v;
+  await note('ふり返り',{
+    often:'正直に選べたことが大切です。送ったときは、軽いノリだったと思います。でも、受け取った側がどう感じていたかは、さっき体験したとおりです。',
+    some:'だれでも、ノリで送ってしまうことはあります。大切なのは、送る前に一瞬だけ「相手がこれを見たら？」と考えることです。',
+    no:'それはすてきなことです。ただ「ｗ」や「草」だけの返信で、知らないうちにいじりに乗っかっていることもあります。このあとのチェックで、もう一度ふり返ってみてください。',
+    dk:'わからなくて当然です。送った側は、たいてい覚えていません。でも、受け取った側は覚えていることが多いのです。'}[c.v],id);
+}
+const SELF=[
+  'だれかの見た目や失敗を、グループでネタにしたことがある',
+  '本人がいやがっているかもしれないあだ名で呼んだことがある',
+  '「ｗ」「草」「😭」だけ送って、いじりに乗っかったことがある',
+  '返事がない人に「既読無視」「ノリ悪」と送ったことがある',
+  '本人のいないグループで、その人のうわさや悪口を話したことがある',
+  'だれかのスクショや写真を、本人にことわらずに回したことがある',
+  '「冗談やん」「Jk」で、相手の「いや」を流したことがある',
+  '表では「さすが」と言いながら、裏では別のことを言ったことがある'
+];
+const SELF_NEXT=[
+  {t:'直接あやまる',f:'とても勇気のいることです。「あのときのあれ、ごめん」の短いひとことで十分です。相手がすぐに許してくれなくても、あやまったことは届いています。'},
+  {t:'これからは同じことをしない',f:'それだけでも、相手にとっては大きな変化です。ほかの人がいじっているとき、乗っからないことも含まれます。'},
+  {t:'その人に、ふつうに話しかける',f:'グループの外で、ふつうに声をかけてもらえるだけで「ひとりじゃない」と感じられます。'},
+  {t:'思いうかぶ人はいない／まだわからない',f:'それでもかまいません。今日体験した気持ちを覚えておくことが、これから送るメッセージを変えていきます。'}
+];
+function renderSelf(){
+  const card=$('#selfCard');card.hidden=st.mode.startsWith('P');if(card.hidden)return;
+  const list=$('#selfList');list.innerHTML='';const sel=new Set();
+  SELF.forEach((s,i)=>{const c=el('button','chip',s);c.setAttribute('aria-pressed','false');
+    c.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);c.setAttribute('aria-pressed',sel.has(i))};list.append(c)});
+  $('#selfFb').hidden=true;$('#selfNext').hidden=true;$('#selfFb2').hidden=true;
+  $('#selfGo').onclick=()=>{
+    const n=sel.size;const fb=$('#selfFb');
+    fb.textContent=n===0
+      ?'あてはまるものがなかったのは、すてきなことです。これからも、送る前に「相手がこれを見たら？」と一瞬だけ考えてみてください。そして、だれかがされているのを見かけたら、さっきの自分の気持ちを思い出してください。'
+      :n<=2
+      ?'正直にふり返れたことが、いちばん大切です。送ったときはきっと、悪気はなかったと思います。でも、受け取った人はさっきのあなたと同じ気持ちだったかもしれません。'
+      :'たくさん選んだのは、それだけ正直にふり返れたということです。自分を責めすぎる必要はありません。今日気づけたことが、これからの会話を変えるスタートです。';
+    fb.hidden=false;$('#selfNext').hidden=(n===0);
+  };
+  const so=$('#selfOpts');so.innerHTML='';
+  SELF_NEXT.forEach(o=>{const b=el('button','opt',o.t);b.onclick=()=>{
+    so.querySelectorAll('.opt').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--accent)';
+    const f=$('#selfFb2');f.textContent=o.f;f.hidden=false};so.append(b)});
+}
+
+const HOME_Q={
+  D:['どの場面で、いちばんまよった？','グループでだれかの悪口が始まったのを、見たことはある？','「そう思うやろ？」と聞かれたら、なんて返せそう？','その場で止められなかったとき、あとからできることは何だと思う？','おうちの人に話したら、どうしてほしい？（すぐ学校に言ってほしい？まず聞いてほしい？）'],
+  B:['どの場面がいちばんいやだった？','「いじり」と「いじめ」の境目って、どこだと思う？','クラスで、似たようなノリを見たことはある？','もし本当に「{nick}」みたいなあだ名をつけられたら、だれに話せそう？','おうちの人に話したら、どうしてほしい？（すぐ学校に言ってほしい？まず聞いてほしい？）'],
+  C:['表のグループと裏のグループ、どっちの言葉がつらかった？','自分がいないグループで話されているかも、と思ったことはある？','もし裏のグループに自分が入っていたら、どうすると思う？','もし本当にこうなったら、だれに話せそう？','おうちの人に話したら、どうしてほしい？（すぐ学校に言ってほしい？まず聞いてほしい？）'],
+  A:['どの場面がいちばんいやだった？','既読なのに返事がないとき、どんな気持ちになる？','意味のわからない言葉や絵文字で、だれかのことが言われているのを見たことはある？','もし本当にこうなったら、だれに話せそう？','おうちの人に話したら、どうしてほしい？（すぐ学校に言ってほしい？まず聞いてほしい？）']
+};
+/* ========== debrief content ========== */
+const D={
+ D:{
+  endings:{
+   peer:['自分の言葉で、伝えることを選びました','「あのとき止められんでごめん」でも「気になっとった」でも、直接のひとことは相手に届きます。乗っかってしまったあとでも、伝え直すことはできます。'],
+   none:['動けない日があっても','その場で動けなかったのは、あなたが冷たいからではありません。次に自分が言われるのがこわいのは、自然なことです。あとからできることもあります。下の「できること」を見てみてください。']},
+  check:{title:'止められなくても、できること',intro:'グループの中で「やめよう」と書くのは、とてもむずかしいことです。ほかにも方法があります。',
+   items:['乗っからない（「それな」「草」を送らない）','話題を変える','言われている人に、個別で声をかける','別のグループに誘われても、悪口には返事をしない','信頼できる大人に、名前を出さずに相談する'],
+   note:'どれかひとつでも、言われている人にとっては「全員が敵ではない」というしるしになります。'},
+  steps:[
+   ['「それな」「草」のひとことが、悪口を大きくする','言い出したのは1人でも、同意の返信が重なると「みんなが思っていること」になります。短い返信ほど、送った本人は覚えていません。'],
+   ['なにも送らないことも、賛成に数えられる','「だれも否定せんし」。だまって見ていることは、言っている側には同意として受け取られやすく、言われている側には「全員が見ていた」と映ります。'],
+   ['本人のいないグループと、名指しの「そう思うやろ？」','別のグループに誘われ、名前を出して聞かれると、ちがう意見を言うのはとてもむずかしくなります。合わせた返事が、スクショで本人に届くこともあります。'],
+   ['止めた人が、次に言われるこわさ','「味方？」「いい子ぶっとる」。止めにくいのは、この空気があるからです。それでも、ひとりが声を出すと、あやのように同じ気持ちだった人が続くことがあります。']],
+  byQ:'もう一度、1日目の場面にもどれるとしたら、あなたは何をえらびますか。',
+  by:[
+   {t:'同じように、みんなに合わせる',f:'合わせたくなるのは、仲間はずれがこわいからです。その気持ちは自然です。ただ、{tgt}の画面には、あなたの返信も「みんな」のひとつとして並びます。'},
+   {t:'なにも送らず、あとで{tgt}に声をかける',f:'グループの中で言えなくても、個別の「大丈夫？」は届きます。目立たずにできる、大切な行動です。'},
+   {t:'話題を変える',f:'直接止めなくても、流れを変えるのは立派な行動です。一度で話をもどされても、乗っからなかったことは残ります。'},
+   {t:'「やめとこ」と書く',f:'とても勇気のいる行動です。その場では冷たくされても、「自分もそう思っていた」という人が続くことがあります。'}],
+  tq:['「それなｗ」や「草」を送った人と、最初に悪口を言った人。{tgt}から見て、ちがいはあるでしょうか。',
+   'だまって見ていた人は、悪口に加わっていないと言えるでしょうか。',
+   '「そう思うやろ？」と名前を出して聞かれたとき、どう返すことができそうですか。',
+   '止めた人が「いい子ぶっとる」と言われないクラスにするには、何が必要でしょう。',
+   'グループの中で止められないとき、ほかにどんな方法がありますか。']
+ },
+ A:{
+  endings:{
+   peer:['味方がひとり、いてくれました','味方がいるだけで、気持ちはずいぶん軽くなります。でも友だちだけでは抱えきれないこともあります。いつか大人にもつないでみてください。'],
+   none:['言えない気持ちも、自然なことです','だれにも言えないのは、あなたが弱いからではありません。いつか話したくなったときのために、下の相談先を覚えておいてください。']},
+  check:null,
+  steps:[
+   ['既読なのに返事がない・話題をそらされる','ことばで攻撃しなくても、「いないもの」として扱うことは相手を深く傷つけます。'],
+   ['本人のいないグループとスクリーンショット','見えない場所での悪口は、スクショで本人に届きます。届けた側に悪気がなくても、受け取る側の苦しさは大きくなります。'],
+   ['本人にはわからない言葉（隠語）','「{code}」はこの体験のためにつくった架空の言葉です。実際のいじめでも、仲間内だけで通じる言葉や絵文字で悪口が言われることがあります。意味がわからないことが、不安をさらに大きくします。'],
+   ['グループからはずされる','ボタンひとつでできることでも、される側にとっては「クラスの居場所」を失う出来事です。']],
+  byQ:'あのグループに、あなたがいたとします。{n}さんのために、何ができそうですか。',
+  by:[
+   {t:'なにもしない（巻き込まれたくない）',f:'そう思うのは自然なことです。ただ、だれも何もしないと、される側には「全員が敵」に見えてしまいます。目立たない方法もあります。'},
+   {t:'「それやめよ」とグループに書く',f:'とても勇気のある行動です。ひとりが止めると、同じ気持ちだった人が続きやすくなります。'},
+   {t:'{n}さんに個別でメッセージを送る',f:'「大丈夫？」のひとことは、相手にとって大きな支えになります。グループで言えなくても、できることです。'},
+   {t:'大人に知らせる',f:'それは「チクる」ことではなく、友だちを守る行動です。名前を出さずに相談することもできます。'}],
+  tq:['{event}の場面で、だれか「悪いこと」を言った人はいましたか。それでも傷ついたのはなぜでしょう。',
+   'スクショを見せたはるなさんの行動を、あなたはどう思いますか。',
+   'けんたさんの「やめとけってｗ」は、止めたことになるでしょうか。',
+   'このクラスで同じことが起きないために、できることは何でしょう。']
+ },
+ B:{
+  endings:{
+   peer:['となりにいる人に、手をのばせました','グループの中では言えなくても、{tgt}への「さっきのは気にせんで」のひとことは届きます。あなた自身も「{nick}」と呼ばれていやだったなら、それも大人に話していいことです。'],
+   none:['いじり返したことがあっても、相談していい','「自分もいじったから、言う資格がない」と感じる人はとても多いです。でも、いやだった気持ちは本物です。おあいこかどうかと、相談していいかどうかは、別のことです。']},
+  check:{title:'「いじり」と「いじめ」の境目チェック',intro:'笑いで終わる「いじり」には、次の条件がそろっています。',
+   items:['1対1で、おたがいさまになっている（何人もで1人に、ではない）','言われた人も、本当に笑っている','「それやだ」と言えば、すぐにやめてもらえる','何日も同じことが続いていない'],
+   note:'ひとつでも欠けたら、それはもう「いじり」ではありません。'},
+  steps:[
+   ['いじり返しが通じるのは「1対1・おたがいさま」のときだけ','1日目は笑いで終わりました。でも2日目には何人も対1人。同じいじり返しでも「ムキになってる」「ノリ悪」と言われて、もう効かなくなっていました。'],
+   ['あだ名が定着する','「{nick}」は1回なら笑い話でも、毎日みんなから{emo}を送られると、本人には逃げ場のない名前になります。'],
+   ['「Jkやん」「おあいこやん」','いじり返したことがある人ほど、「おあいこ」と言われて相談しにくくなります。でも、一度いじり返したことは、その後ずっといじられてよい理由にはなりません。'],
+   ['標的が移っていく','自分がいじられないために、別のだれかをいじる側に回ることがあります。{tgt}のように、いじり返さない人がいちばん苦しくなります。']],
+  byQ:'{tgt}がグループを退会したとき、あなたがあのグループにいたら、何ができそうですか。',
+  by:[
+   {t:'なにもしない（自分がいじられたくない）',f:'その気持ちはよくわかります。このクラスでは、目立つと次は自分かもしれないからです。でも、だれも何もしないと、{tgt}は「クラス全員が笑っていた」と感じます。'},
+   {t:'話題を変える',f:'いじりを直接止めなくても、流れを変えるのは立派な行動です。「まじめか」と言われても、それで終わることも多いです。'},
+   {t:'{tgt}に個別でメッセージを送る',f:'「さっきのは気にせんで」のひとことで、{tgt}は「全員が敵じゃない」とわかります。グループの外でもできることです。'},
+   {t:'大人に知らせる',f:'「ただのノリ」に見えても、大人に伝えていいことです。名前を出さずに相談することもできます。'}],
+  tq:['1日目と2日目で、同じ「いじり返し」なのに結果が変わったのはなぜでしょう。',
+   '「Jkやん」「ノリ悪」と言われると、どうして言い返しにくいのでしょう。',
+   '「おまえもやってた」と言われた人は、相談してはいけないのでしょうか。',
+   '{tgt}は一度もいじり返していません。このクラスで、いじり返さない人はどんな立場になりやすいでしょう。',
+   'このクラスで「いじり」と「いじめ」の線をどこに引くか、話し合ってみましょう。']
+ },
+ C:{
+  endings:{
+   peer:['信頼できる人に話せました','裏のグループのことを知ると、「だれを信じればいいのか」わからなくなります。話せる人がひとりいるだけで支えになります。大人にもつないでみてください。'],
+   none:['知らないふりをしたくなるのも、自然なことです','気づかなかったことにして、いつも通りニコニコする人は多いです。でも、その笑顔の裏で傷ついた気持ちは、なかったことにはなりません。いつか話したくなったときのために、相談先を覚えておいてください。']},
+  check:null,
+  steps:[
+   ['表と裏で、態度がちがう','目の前の「神🙏」「さすが」が本心かどうか、わからなくなります。だれの言葉も信じられなくなること自体が、深い傷になります。'],
+   ['本人の知らないところで「便利」に使われる','「ほめとけばやってくれる」。本人は親切のつもりでも、裏では笑われていました。知った瞬間、それまでのがんばりまで否定された気持ちになります。'],
+   ['裏の言葉は、いつか本人に届く','送信ミス、スクショ、鍵垢のストーリー。取り消しても、見てしまった記憶は消えません。「本人に見られないから大丈夫」は成り立ちません。'],
+   ['「こわｗ」「草」とだけ書く人','けんたやあやは悪口を言っていないように見えます。でも笑って流すことで、グループの空気は「言っていい場所」になっていきます。']],
+  byQ:'「2-3（{n}以外）」のグループに、あなたも入っていたとします。何ができそうですか。',
+  by:[
+   {t:'なにもしない（次は自分が言われそう）',f:'その不安はもっともです。本人のいないグループは、だれもが「次は自分かも」と感じる場所です。でも、だれも何も言わないと、悪口はどんどん強くなります。'},
+   {t:'「本人に見せられんことは書くのやめよ」と書く',f:'とても勇気のいる行動です。あやの「それはやめとき」のように、同じように感じていた人がほかにもいるかもしれません。'},
+   {t:'だまってグループを抜ける',f:'加わらない、という意思を示す行動です。抜けたあとに{n}さんへ声をかけたり、大人に伝えたりできると、守ることにもつながります。'},
+   {t:'大人に知らせる',f:'「チクる」ことではありません。名前を出さずに相談することもできます。'}],
+  tq:['表のグループと裏のグループ、どちらの言葉がよりつらかったですか。それはなぜでしょう。',
+   '「ほめとけばやってくれる」と言われていたと知ったら、{task}ことをどう思うでしょう。',
+   '裏グループで「こわｗ」「草」とだけ書いた人は、悪口を言ったことになるでしょうか。',
+   '本人のいないグループがあること自体は、悪いことでしょうか。どこからが問題になるでしょう。',
+   'もし自分が、まちがえて裏の言葉を本人に送ってしまったら。そのあとどうしますか。']
+ },
+ P:{
+  endings:{p:['話してくれる関係が、いちばんの守りです','子どもが大人に話すかどうかは、「話したらどうなるか」を見て決めています。すぐに動くより、まず受け止めること。そのうえで、どうしたいかを一緒に考えることが大切です。']},
+  check:{title:'家庭で気づけるサイン',intro:'次のような変化が続いたら、いつもより少し気にかけてみてください。',
+   items:['スマホの通知にびくっとする、または急に見なくなる','夜おそくまでスマホを手放さない','スマホを裏返して置く、画面を見られるのをいやがる','食欲や睡眠がいつもとちがう','学校や友だちの話をしなくなる、朝になると体調不良を訴える'],
+   note:'親は「問いただす人」ではなく「聞き役」に。「最近どう？」と聞ける時間をつくることから。'},
+  steps:[
+   ['会話は数秒で流れていく','グループでは、1分のあいだに10件以上のメッセージが流れるのがふつうです。ひとつの悪口も、すぐに何人もの「ｗ」「草」「😭」でうめられていきます。'],
+   ['保護者には見えないグループがある','クラス全体のグループのほかに、少人数のグループがいくつもあるのがふつうです。スマホを見せてもらっても、本人が入っていないグループや取り消されたメッセージは見えません。'],
+   ['「笑」は楽しいとはかぎらない','「ｗ」「草」「😭」は、きつい言葉をやわらげたり、ごまかしたりするためにも使われます。👍だけの返信や既読だけの反応も、距離を表すことがあります。'],
+   ['子どもが大人に話さない理由','「大ごとにされる」「スマホを取り上げられる」「仕返しがこわい」「自分にも悪いところがある気がする」。この心配をひとつずつ取りのぞくことが、話してもらう近道です。']],
+  byQ:'お子さんが「友だちがクラスのグループで悪口を言われてる」と話してきたら、どう返しますか。',
+  by:[
+   {t:'「関わらないようにしなさい」',f:'お子さんを守りたい気持ちは自然です。ただ「関わるな」と言われると、次からは話してくれなくなることがあります。まずは「教えてくれてありがとう」から。'},
+   {t:'「それは先生に言ったほうがいいね」とすぐ言う',f:'相談先を示してくれるのは心強いことです。ただ、お子さんは自分の名前が出ることを心配しているかもしれません。どう伝えるかを一緒に決めると安心します。'},
+   {t:'「教えてくれてありがとう。その子のこと、どう思う？」',f:'お子さんの気持ちと考えを先に聞くことで、「話してよかった」と感じられます。そのうえで、できることを一緒に考えられます。'},
+   {t:'「よくあることだよ」',f:'大人には小さく見えても、子どもにとっては大きな出来事です。軽く扱われたと感じると、自分が困ったときにも話しにくくなります。'}],
+  tqSum:'保護者会・家庭で話し合うときの問いの例',
+  tq:['お子さんが入っているグループの数や、だいたいの雰囲気を知っていますか。',
+   'この体験で、意味がわからなかった言葉はいくつありましたか。お子さんに聞いてみると、会話のきっかけになります。',
+   'お子さんが「別に」と答えたとき、ふだんどう返していますか。',
+   '「スマホを取り上げる」ことは、子どもにとってどんな意味を持つでしょう。',
+   '学校に相談するとき、お子さんの気持ちをどう守りながら進めますか。']
+ }
+};
+const COMMON={
+  home:['話してくれて、ありがとう','家の人に話すのは勇気がいることです。ひとりで抱えないことが、いちばん大切な一歩です。'],
+  school:['大人につなげることができました','学校には、相談を受け止めて動くしくみがあります。先生が知ることで、クラス全体のノリを変えられることもあります。'],
+  quit:['途中でやめることができました','つらいと感じて止まれたことは、大切な力です。']
+};
+
+function debrief(){
+  show('pDebrief');setBar(BRAND,'ふり返り');
+  const d=D[st.mode]||D_EH[st.mode];const k=st.ending||'quit';
+  const [t,l]=d.endings[k]||COMMON[k];$('#endTitle').textContent=fill(t);$('#endLead').textContent=fill(l);
+  const fl=$('#feelLog');fl.innerHTML='';
+  {const par=st.mode.startsWith('P'),kid=['E','F','G'].includes(st.mode);
+   fl.append(el('p',null,par?'体験しながら、どんな気持ちになりましたか。驚き、心配、胸の痛み。どれも、お子さんの世界に近づいたしるしです。':kid?'たいけんしながら、どんな気もちになった？ その気もちは、まちがいじゃないよ。おうちの人や先生に、ことばにして話してみよう。':'体験しながら、どんな気持ちになりましたか。その気持ちに正解はありません。言葉にできたら、ワークシートやおうちの人との会話で話してみてください。'));}
+  const cc=$('#checkCard');cc.innerHTML='';cc.hidden=!d.check;
+  if(d.check){const ul=el('ul','checks');d.check.items.forEach(i=>ul.append(el('li',null,i)));
+    cc.append(el('h2',null,d.check.title),el('p',null,d.check.intro),ul,el('p','line-note',d.check.note))}
+  renderSelf();
+  const kid=!st.mode.startsWith('P');
+  $('#homeTalk').hidden=!kid||SCHOOL;$('#selfCare').hidden=!st.mode.startsWith('P');$('#tqBox').hidden=kid&&!SCHOOL;
+  document.querySelectorAll('.kid-only').forEach(e=>e.hidden=!kid);
+  if(kid){const hq=$('#homeQ');hq.innerHTML='';(HOME_Q[st.mode]||D_EH[st.mode].home).forEach(q=>hq.append(el('li',null,fill(q))));}
+  const ol=$('#steps');ol.innerHTML='';
+  d.steps.forEach(([h,b])=>{const li=el('li');li.append(el('b',null,fill(h)),el('br'),document.createTextNode(fill(b)));ol.append(li)});
+  $('#byQ').textContent=fill(d.byQ);
+  const bo=$('#byOpts');bo.innerHTML='';$('#byFb').hidden=true;
+  d.by.forEach(o=>{const b=el('button','opt',fill(o.t));b.onclick=()=>{
+    bo.querySelectorAll('.opt').forEach(x=>x.style.borderColor='');b.style.borderColor='var(--accent)';
+    const fb=$('#byFb');fb.textContent=fill(o.f);fb.hidden=false};bo.append(b)});
+  const gl=$('#glList');gl.innerHTML='';
+  st.glos.forEach((v,k)=>{gl.append(el('dt',null,k),el('dd',null,v))});
+  $('#glCard').hidden=(st.glos.size===0||(!st.gl&&st.mode!=='P'));
+  $('#helpD').innerHTML=st.mode.startsWith('P')?HELP_P:HELP;
+  $('#tqSum').textContent=d.tqSum||'教員・保護者の方へ：ふり返りの問いの例';
+  const tq=$('#tq');tq.innerHTML='';d.tq.forEach(q=>tq.append(el('li',null,fill(q))));
+  if(!st.mode.startsWith('P')){
+    tq.append(el('li',null,'今日の自分と同じ気持ちを、ふだんの会話でだれかにさせてしまったかもしれないメッセージはありますか。（発表はさせず、心の中で考える時間にしてください）'));
+    tq.append(el('li',null,'送る前に「相手がこれを見たら？」と考えるために、クラスで決められるルールはありますか。'));
+  }
+  $('#pDebrief').scrollTop=0;
+}
+
+async function start(fm){
+  const n=$('#nameIn').value.trim()||'ひなた';
+  const who=document.querySelector('input[name=who]:checked').value;
+  const gr=document.querySelector('input[name=grade]:checked').value;
+  const mode=(typeof fm==='string')?fm:(who==='P'?(document.querySelector('input[name=pstory]:checked').value==='w'?{E:'PG',M:'PD',H:'PJ'}:{E:'PE',M:'P',H:'PH'})[gr]:document.querySelector('input[name=mode]:checked').value);
+  const ichV=document.querySelector('input[name=ich]:checked').value;
+  st={name:n,I:(['H','I','J','PH','PJ'].includes(mode)?{わたし:'私',ぼく:'僕',おれ:'俺'}[ichV]||ichV:ichV),mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
+  st.sync=SCHOOL&&!mode.startsWith('P')&&$('#syncIn').checked;
+  st.v=pickVar(mode,SCHOOL&&typeof fm!=='string'?$('#patSel').value:null);st.vkey={P:'C',PE:'E',PH:'H',PD:'D',PG:'G',PJ:'J'}[mode]||mode;
+  const id=++runId;
+  clear();idleDock();show('pChat');setGl(mode.startsWith('P')||(SCHOOL&&$('#glIn').checked));
+  const scenes={PD:[pIntroW,d1,pnW1,d2,pnW2,d3,pnW3,pFeel,pHomeW],PG:[pIntroW,w1,pnW1,w2,pnW2,w3,pnW3,pFeel,pHomeW],PJ:[pIntroW,w1,pnW1,w2,pnW2,w3,pnW3,pFeel,pHomeW],D:[d1,d2,d3,mirror],G:[w1,w2,w3,mirror],J:[w1,w2,w3,mirror],A:[a1,a2,a3,mirror],B:[b1,b2,b3,mirror],C:[c1,c2,c3,mirror],PE:[pIntroE,e1,pnE1,e2,pnE2,e3,pnE3,pFeel,pHomeE],PH:[pIntroH,h1,pnH1,h2,pnH2,h3,pnH3,pFeel,pHomeH],E:[e1,e2,e3,mirror],F:[f1,f2,f3,mirror],H:[h1,h2,h3,mirror],I:[i1,i2,i3,mirror],P:[pIntro,c1,pn1,c2,pn2,c3,pn3,pFeel,pHome]}[mode];
+  const HOLD_AFTER=new Set([d1,d2,d3,w1,w2,w3,a1,a2,a3,b1,b2,b3,c1,c2,c3,e1,e2,e3,f1,f2,f3,h1,h2,h3,i1,i2,i3,mirror]);
+  const DAYF=[...HOLD_AFTER].filter(f=>f!==mirror);let day=0;
+  const prog=k=>document.querySelectorAll('#prog li').forEach((li,i)=>{li.className=i<k-1?'done':i===k-1?'cur':''});prog(0);
+  try{for(const s of scenes){if(DAYF.includes(s))prog(++day);else if(s===mirror||s===pFeel)prog(4);await s(id);if(!mode.startsWith('P')&&HOLD_AFTER.has(s))await hold(id);}await wait(400,id);debrief();}
+  catch(e){if(e!==ABORT)throw e}
+}
+function quit(){runId++;if(st&&st.pending){try{st.pending(ABORT)}catch(e){}}if(st)st.ending=null;
+  show('pQuit');setBar(BRAND,'ひと休み')}
+function home(){runId++;show('pStart');syncWho();setBar(BRAND,SUB)}
+
+function syncWho(){const k=document.querySelector('input[name=who]:checked').value==='K';
+  $('#kidPick').hidden=!k;$('#parPick').hidden=k;
+  $('#ichLb').textContent=k?'自分のことを、ふだん何と呼ぶ？（会話の中の「わたし」の部分）':'お子さんが自分のことを何と呼ぶか（会話の中の「わたし」の部分）';$('#nameLb').textContent=k?'体験の中でのあなたの名前（本名でなくてOK）':'お子さんの名前（体験の中での仮の名前）';
+  if(k&&$('#nameIn').value==='ゆい')$('#nameIn').value='ひなた';
+  if(!k&&$('#nameIn').value==='ひなた')$('#nameIn').value='ゆい';}
+document.querySelectorAll('input[name=who]').forEach(r=>r.addEventListener('change',syncWho));
+
+function syncGrade(){const gi=document.querySelector('input[name=grade]:checked');if(!gi)return;const g=gi.value;let first=null,keep=false;
+  document.querySelectorAll('label.mode[data-g]').forEach(l=>{const on=l.dataset.g===g;l.hidden=!on;const r=l.querySelector('input');if(on){if(!first)first=r;if(r.checked)keep=true;}});
+  if(!keep&&first)first.checked=true;}
+document.querySelectorAll('input[name=grade]').forEach(r=>r.addEventListener('change',syncGrade));
+syncGrade();
+if(SCHOOL){$('#whoK').checked=true;syncWho();}
+/* ----- 先生用の進行画面 ----- */
+let tIdx=0,tSteps=[],tTimerId=null;
+function tBuild(){
+  const m=$('#tStory').value;const d=D[m]||D_EH[m];
+  st={name:'〇〇',mode:m,v:VAR[m][+$('#tPat').value],feels:[],glos:new Map(),rooms:{}};
+  const kids=['E','F','G'].includes(m);
+  const SM={D:[0,2,1,3],G:[0,1,2,3],J:[0,2,1,3],B:[0,1,3,2],C:[0,1,2,3],A:[0,1,3,2],E:[0,1,2,3],F:[0,1,3,2],H:[1,0,2,3],I:[0,2,3,1]}[m];
+  const QM={D:[2,1,4],G:[0,2,4],J:[2,1,4],B:[0,2,4],C:[1,4,3],A:[1,2,3],E:[1,0,3],F:[1,2,3],H:[0,1,3],I:[2,0,3]}[m];
+  const memo=i=>fill(d.steps[SM[i]][0])+'　'+fill(d.steps[SM[i]][1]);
+  tSteps=[
+    {t:'はじめる前に',say:kids?'これから、トークアプリの画面で3日間のお話を体験します。つらくなったら「やめる」を押していいよ。名前は本名じゃなくていいよ。':'これから、トークアプリの画面で'+(['D','J'].includes(m)?'「見ている側」':'「される側」')+'の3日間を体験します。つらくなったら、いつでも「やめる」を押してかまいません。名前は本名でなくて大丈夫です。',
+     memo:'被害経験のある児童・生徒には、事前に個別に参加の意思を確認しておいてください。入力内容はどこにも保存されないことも伝えます。',ask:kids?'名前を入れて「体験をはじめる」を押しましょう。1日目が終わると止まります。':'名前を入れて「体験をはじめる」を押してください。1日目が終わると画面が止まります。'},
+    {t:'1日目がおわったら',say:kids?'1日目、どんな気もちになった？':'1日目が終わりました。どんな気持ちになりましたか。',memo:memo(0),ask:kids?'となりの人と、気もちをひとことずつ話してみよう（話したくなければ、話さなくていいよ）。':'近くの人と、気持ちをひとことずつ伝え合ってみましょう（話したくない人は聞くだけでかまいません）。'},
+    {t:'2日目がおわったら',say:kids?'2日目、なにがかわった？':'2日目が終わりました。1日目と何が変わりましたか。',memo:memo(1),ask:fill(d.tq[QM[0]])},
+    {t:'3日目がおわったら',say:kids?'3日目まで、おつかれさま。':'3日目まで、おつかれさまでした。',memo:memo(2),ask:fill(d.tq[QM[1]])},
+    {t:'送る側に立つ',say:kids?'こんどは、送る側の自分を思い出してみよう。':'今度は、送る側の自分を思い出してみましょう。',memo:memo(3)+'　この場面の答えは発表させず、心の中で考える時間にしてください。',ask:kids?'じぶんも、なにげなく送っていたかもしれないメッセージはあった？（心の中で考えよう）':'自分も何気なく送っていたかもしれないメッセージはありましたか。（発表はせず、心の中で考えましょう）'},
+    {t:'ふり返り',say:kids?'ワークシートに、気もちとできることを書こう。':'ワークシートに、感じたことと、これからできることを書きましょう。',memo:'最後に相談先を必ず伝えてください。24時間子供SOSダイヤル 0120-0-78310、チャイルドライン 0120-99-7777（18歳まで）。',ask:fill(d.tq[QM[2]])}
+  ];
+}
+function tRender(){const x=tSteps[tIdx];$('#tNum').textContent=(tIdx+1)+' / '+tSteps.length;$('#tTitle').textContent=x.t;$('#tSay').textContent=x.say;$('#tMemo').textContent=x.memo;$('#tAsk').textContent=x.ask;
+  $('#tPrev').disabled=tIdx===0;$('#tNext').textContent=tIdx===tSteps.length-1?'おわる':'次へ';tStop();}
+function tStop(){if(tTimerId){clearInterval(tTimerId);tTimerId=null}$('#tClock').textContent='';}
+$('#tGo').onclick=()=>{tBuild();tIdx=0;$('#tSetup').hidden=true;$('#tRun').hidden=false;tRender();$('#pTeacher').scrollTop=0};
+$('#tPrev').onclick=()=>{if(tIdx>0){tIdx--;tRender()}};
+$('#tNext').onclick=()=>{if(tIdx<tSteps.length-1){tIdx++;tRender()}else{$('#tRun').hidden=true;$('#tSetup').hidden=false;tStop()}};
+$('#tTimer').onclick=()=>{tStop();let left=180;const show2=()=>{$('#tClock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};show2();tTimerId=setInterval(()=>{left--;show2();if(left<=0)tStop()},1000)};
+function route(){if(location.hash==='#teacher'){runId++;show('pTeacher');setBar(BRAND,'先生用の進行画面');}else if(!$('#pTeacher').hidden){home();}}
+window.addEventListener('hashchange',route);route();
+$('#startBtn').onclick=start;
+$('#replayBtn').onclick=()=>{if(st)start(st.mode)};
+$('#stopBtn').onclick=quit;
+$('#toDebriefBtn').onclick=()=>{if(!st)return home();debrief()};
+$('#restartBtn1').onclick=home;$('#restartBtn2').onclick=home;
+})();
+</script>
+
+</body>
+</html>
