@@ -1219,7 +1219,7 @@ async function d2(id){
   else if(c.v==='dis'){await me(c.t,5,id);await wait(1600,id);
     await burst(id,[['さき','え、{tgt}の味方？'],['りく','空気…'],['みお','いい子ぶっとる？'],['あや','…わたしも、そこまでは思わんかも'],['さき','あやまで笑'],['けんた','まあ好きにしたらよくね']]);}
   else{await wait(2600,id);await burst(id,[['りく','{n}、既読ついとるよね'],['さき','無言は賛成ってことでｗ'],['みお','ｗ']]);}
-  await wait(1500,id);
+  await wait(1500,id);await pnW2a(id);
   room('tgt','{tgt}','');clock(22,20);
   await sys('その夜、{tgt}から個別にメッセージが届きました',id);
   await say('{tgt}','ねえ、ちょっといい？',id);
@@ -1938,7 +1938,7 @@ async function w2(id){
   const c=await choose(C.q2,C.o2,id);st.d2=c.v;
   if(c.v==='none')await wait(2600,id);else{await me(c.t,5,id);if(c.v==='dis')await wait(1500,id);}
   await burst(id,C.r2[c.v]);
-  await wait(1500,id);
+  await wait(1500,id);await pnW2a(id);
   room('tgt','{tgt}','');clock(21,40);
   await sys(C.dmS,id);
   for(const t of C.dm)await say('{tgt}',t,id);
@@ -2019,9 +2019,12 @@ async function pIntroW(id){
 async function pnW1(id){await note('解説：乗っかるのは、悪意より「こわさ」から',[
   '「それな」「わかる」と送る子の多くは、相手をきらっているわけではありません。同意しないと次は自分が言われる、というこわさから合わせています。',
   '何も送らないことも、グループの中では「賛成」に数えられがちです。子どもにとって、中立でいることはとてもむずかしいのです。'],id);}
-async function pnW2(id){await note('解説：本人のいないグループ',[
+async function pnW2a(id){if(!st.mode.startsWith('P'))return;await note('解説：本人のいないグループ',[
   '本人ぬきのグループへの招待は、断ること自体が「敵」とみなされるきっかけになります。名指しで同意を求められると、大人でも逆らいにくい場面です。',
   'ここで送ったひとことは、スクリーンショットで本人に届くことがあります。'],id);}
+async function pnW2(id){await note('解説：言われている子からの個別メッセージ',[
+  '悪口を言われている子は、理由がわからないまま「なにかしたかな」と自分を責めはじめます。そして、話しやすい相手にだけ、そっと聞いてきます。',
+  '見ている側の子は、事情を知っているのに本当のことを言えず、ここでも板ばさみになります。ごまかした返事や、返せなかったことを、あとまで気にする子も少なくありません。'],id);}
 async function pnW3(id){await note('解説：見ている側の子が抱えるもの',[
   '見ている側の子は、「自分も加わってしまった」「止められなかった」という後ろめたさを抱えやすく、親には話しにくくなります。叱られると思うからです。',
   'このあと、{n}さんが家でそのことを話しはじめます。'],id);}
