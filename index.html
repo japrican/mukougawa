@@ -20,10 +20,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Zen+Maru+Gothic:wght@500;700&family=BIZ+UDPGothic:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Shippori+Mincho:wght@500&display=swap">
 <style>
-/* Layout: one soft column on white — rounded name block, three doorway cards, LINE button — over a few blurred pastel shapes. */
+/* Layout: bright warm page — name block, colourful app cards with icons (1 col phone / 2 col wide), LINE, then the story behind the name. */
 :root{
-  --bg:#ffffff; --ink:#324158; --muted:#727272; --line:#eef0f4; --card:#ffffff;
-  --pink:#f183b8; --blue:#3d9be9; --mint:#70ba85; --orange:#d9531e; --teal:#1f8a8a; --purple:#7d5fc4; --line-green:#06c755;
+  --bg:#fffaf4; --ink:#2f3a4f; --muted:#6b7280; --line:#efe6dc;
+  --navy:#1f3d73; --line-green:#06c755;
   --f-latin:"Poppins","Zen Maru Gothic",sans-serif;
   --f-round:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
   --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
@@ -31,55 +31,58 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.85;overflow-x:hidden;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;overflow-x:hidden;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:
-    radial-gradient(60% 40% at 0% 0%, rgba(255,214,231,.55), transparent 70%),
-    radial-gradient(55% 35% at 100% 18%, rgba(205,234,247,.6), transparent 70%),
-    radial-gradient(60% 40% at 100% 100%, rgba(255,236,204,.55), transparent 70%),
-    radial-gradient(55% 35% at 0% 85%, rgba(214,240,222,.55), transparent 70%)}
-main{position:relative;z-index:1;max-width:540px;margin:0 auto;padding-block:56px 64px;display:flex;flex-direction:column;gap:32px}
-header{display:flex;flex-direction:column;gap:14px}
-h1{margin:0;line-height:1.1;display:flex;flex-direction:column;gap:6px}
-h1 .en{font-family:var(--f-latin);font-weight:600;font-size:52px;letter-spacing:.01em;color:var(--ink)}
-h1 .bar{display:none}
-h1 .lockup{display:flex;align-items:center;gap:16px;margin-bottom:8px}
-h1 .logo{width:64px;height:61px;isolation:isolate;flex:0 0 auto}
-h1 .words{display:flex;flex-direction:column;gap:2px}
-h1 .words .en{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:46px;line-height:1;letter-spacing:.05em;color:#1f3d73}
-h1 .words .ja{font-family:'Shippori Mincho',serif;font-weight:500;font-size:19px;letter-spacing:.34em;color:#1f3d73}
-h1 .fr{font-size:14px;font-weight:700;color:var(--ink);opacity:.65;letter-spacing:.06em}
-h1 .rep{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-top:6px}
-h1 .rep small{font-size:14px;font-weight:400;opacity:.7;margin-left:8px}
-h1 .nm{font-family:var(--f-round);font-weight:700;font-size:44px;color:var(--pink);letter-spacing:.04em}
-.intro{margin:0;font-size:16px;color:var(--ink)}
-.intro .catch{display:block;font-family:'Shippori Mincho',serif;font-weight:500;font-size:22px;letter-spacing:.08em;color:#1f3d73;margin-bottom:6px}
-.doors{display:flex;flex-direction:column;gap:16px}
-a.door{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:24px;padding:22px 22px 20px;
-  box-shadow:0 10px 30px -14px rgba(50,65,88,.28);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease}
-a.door:hover{transform:translateY(-3px);box-shadow:0 16px 34px -14px rgba(50,65,88,.34)}
-a.door:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.door div{display:flex;flex-direction:column;gap:2px;min-width:0}
-.mark{align-self:flex-start;font-family:var(--f-latin);font-weight:600;font-size:14px;letter-spacing:.06em;line-height:1;color:#fff;padding:7px 14px 6px;border-radius:999px;margin-bottom:8px}
-.door .who{font-size:13px;font-weight:700;color:var(--muted)}
-.door b{font-family:var(--f-round);font-weight:700;font-size:23px;line-height:1.45;color:var(--ink)}
-.door p{margin:6px 0 0;font-size:15px;line-height:1.8;color:var(--ink)}
-.door .go{margin-top:10px;font-family:var(--f-round);font-weight:700;font-size:15px}
-.about{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:24px;padding:26px 24px 24px;box-shadow:0 10px 30px -14px rgba(50,65,88,.22);display:flex;flex-direction:column;gap:18px}
-.about h2{margin:0 0 4px;font-family:'Shippori Mincho',serif;font-weight:500;font-size:20px;letter-spacing:.08em;color:#1f3d73}
-.about p+p{margin-top:12px}
-.about p{margin:0;font-size:15.5px;line-height:1.95}
-.about .word{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;color:#1f3d73;letter-spacing:.03em}
-.about .sign{text-align:right;font-weight:700;font-size:15px;letter-spacing:.06em}
-.about .sign small{display:block;font-weight:400;font-size:12.5px;opacity:.7}
-.lineBox{display:flex;flex-direction:column;gap:10px;text-align:center}
-a.lineBtn{display:block;background:var(--line-green);color:#fff;text-decoration:none;font-family:var(--f-round);font-weight:700;font-size:18px;border-radius:999px;padding:15px;box-shadow:0 8px 20px -10px rgba(6,199,85,.6)}
-a.lineBtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    radial-gradient(50% 32% at 0% 0%, rgba(255,196,221,.65), transparent 70%),
+    radial-gradient(50% 30% at 100% 8%, rgba(178,222,247,.7), transparent 70%),
+    radial-gradient(55% 35% at 100% 100%, rgba(255,224,170,.6), transparent 70%),
+    radial-gradient(50% 30% at 0% 80%, rgba(196,236,206,.65), transparent 70%)}
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding-block:44px 56px;display:flex;flex-direction:column;gap:36px}
+header{display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center}
+h1{margin:0;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:8px}
+h1 .lockup{display:flex;align-items:center;gap:14px}
+h1 .logo{width:56px;height:54px;isolation:isolate;flex:0 0 auto}
+h1 .words{display:flex;flex-direction:column;gap:2px;text-align:left}
+h1 .words .en{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:42px;line-height:1;letter-spacing:.05em;color:var(--navy)}
+h1 .words .ja{font-family:'Shippori Mincho',serif;font-weight:500;font-size:17px;letter-spacing:.34em;color:var(--navy)}
+h1 .fr{font-size:13px;font-weight:700;color:var(--ink);opacity:.6;letter-spacing:.08em}
+.intro{margin:0;font-size:15.5px;max-width:30em}
+.intro .catch{display:block;font-family:var(--f-round);font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--navy);margin-bottom:4px}
+.sec-title{margin:0 0 14px;font-family:var(--f-round);font-weight:700;font-size:20px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.sec-title::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,rgba(31,61,115,.18),transparent)}
+.apps{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:720px){.apps{grid-template-columns:1fr 1fr;gap:18px}}
+a.app{--c:#3d9be9;display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:18px 18px 16px;
+  border:2px solid color-mix(in srgb,var(--c) 22%,#fff);box-shadow:0 10px 26px -16px color-mix(in srgb,var(--c) 70%,#000);
+  transition:transform .15s ease,box-shadow .15s ease;position:relative;overflow:hidden}
+a.app::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+a.app:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px color-mix(in srgb,var(--c) 75%,#000)}
+a.app:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+a.app img{width:72px;height:72px;border-radius:18px;flex:0 0 auto;box-shadow:0 6px 14px -8px rgba(0,0,0,.35);margin-top:4px}
+.app .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.app .who{font-size:12.5px;font-weight:700;color:var(--c);letter-spacing:.02em}
+.app b{font-family:var(--f-round);font-weight:700;font-size:20px;line-height:1.4;color:var(--ink)}
+.app p{margin:4px 0 0;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.app .go{align-self:flex-start;margin-top:10px;font-family:var(--f-round);font-weight:700;font-size:14px;color:#fff;background:var(--c);border-radius:999px;padding:6px 16px 5px}
+.lineBox{display:flex;flex-direction:column;gap:10px;text-align:center;background:#fff;border-radius:22px;padding:22px 20px;border:2px solid #dff5e8}
+.lineBox strong{font-family:var(--f-round);font-size:17px;color:var(--ink)}
+a.lineBtn{display:block;background:var(--line-green);color:#fff;text-decoration:none;font-family:var(--f-round);font-weight:700;font-size:18px;border-radius:999px;padding:14px;box-shadow:0 8px 20px -10px rgba(6,199,85,.6);max-width:420px;width:100%;margin:0 auto}
+a.lineBtn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .meta{font-size:13px;color:var(--muted)}
+a.meta{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.about{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:22px;padding:24px 22px;display:grid;gap:18px}
+@media (min-width:720px){.about{grid-template-columns:1fr 1fr;gap:28px}.about .sign{grid-column:1/-1}}
+.about h3{margin:0 0 6px;font-family:'Shippori Mincho',serif;font-weight:500;font-size:19px;letter-spacing:.08em;color:var(--navy)}
+.about p{margin:0;font-size:15px;line-height:1.95}
+.about p+p{margin-top:10px}
+.about .word{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;color:var(--navy);letter-spacing:.03em}
+.about .sign{text-align:right;font-weight:700;font-size:15px;letter-spacing:.06em;margin:0}
+.about .sign small{display:block;font-weight:400;font-size:12.5px;opacity:.7}
 footer{text-align:center;font-family:var(--f-latin);font-size:13px;color:var(--muted)}
-@media (prefers-reduced-motion: reduce){a.door{transition:none}a.door:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){a.app{transition:none}a.app:hover{transform:none}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -92,80 +95,57 @@ footer{text-align:center;font-family:var(--f-latin);font-size:13px;color:var(--m
     <p class="intro"><span class="catch">みんなの「心の声」を形に。</span>子どもと親子、外国人住民の暮らしに寄り添うアプリと、保護者の対話の場をつくっています。</p>
   </header>
 
-  <section class="about" aria-labelledby="about-title">
+  <section aria-labelledby="apps-t">
+    <h2 class="sec-title" id="apps-t">アプリと活動</h2>
+    <nav class="apps" aria-label="アプリと活動">
+    <a class="app" href="/mukougawa/" style="--c:#17A2A0">
+      <img src="/img/mukougawa.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">保護者・学校の先生へ</span><b>スマホの向こう側</b><p>グループトークの3日間を15分で体験。子どもは「言われる側」の気持ちを、親は子どものスマホの中の世界を知る教材です。</p><span class="go">体験してみる →</span></span>
+    </a>
+    <a class="app" href="https://manabino-mikata.com/portal/" style="--c:#4fae3a">
+      <img src="/img/manabi.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">小学生・中学生と家族へ</span><b>学びのミカタ</b><p>つまずきをほどいて、学ぶ楽しさを取り戻す学習アプリ。学校の流れを親子で確かめながら進められます。</p><span class="go">見てみる →</span></span>
+    </a>
+    <a class="app" href="https://carpool.alecoute.jp/" style="--c:#E0558A">
+      <img src="/img/haisha.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">部活・習い事の保護者へ</span><b>配車のミカタ</b><p>部活や習い事の配車を、アプリひとつで。係さんが予定を登録し、保護者は車を出せるか答えるだけ。</p><span class="go">使ってみる →</span></span>
+    </a>
+    <a class="app" href="https://gakko-nihongo.github.io/gakko-nihongo/" style="--c:#E8891A">
+      <img src="/img/gakko.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">外国にルーツのある保護者へ</span><b>がっこうのことば図鑑</b><p>保育園・幼稚園・学校でよく使うことばを、絵と音声つきで、多言語でやさしく説明します。</p><span class="go">見てみる →</span></span>
+    </a>
+    <a class="app" href="https://gakko-nihongo.github.io/bousai/" style="--c:#2E86DE">
+      <img src="/img/bousai.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">久留米市に住む外国人の方へ</span><b>ぼうさいのことば図鑑</b><p>災害のときに必要なことばや、校区ごとの避難所を、9つの言語で届けます。</p><span class="go">見てみる →</span></span>
+    </a>
+    <a class="app" href="/mama-cafe-kurume/" style="--c:#A8714A">
+      <img src="/img/mamacafe.png" alt="" width="72" height="72" loading="lazy">
+      <span class="txt"><span class="who">子育て中のお母さん・お父さんへ</span><b>Mama Café Kurume</b><p>石田勝紀先生のMama Café認定ファシリテーターとして開く、保護者の対話の場。困りごとを話して、ヒントを持ち帰れます。</p><span class="go">日程を見る →</span></span>
+    </a>
+    </nav>
+  </section>
+
+  <section class="lineBox" aria-label="公式LINE">
+    <strong>講座のご案内・ご相談はLINEから</strong>
+    <a class="lineBtn" href="https://lin.ee/R9yyS3u" target="_blank" rel="noopener">公式LINEで友だち追加</a>
+    <span class="meta">PTA・保護者会向け講座のご相談、お問い合わせもどうぞ。</span>
+    <a class="meta" href="/mukougawa/kouza/">「スマホの向こう側」講座・出前授業のご案内 →</a>
+  </section>
+
+  <section aria-labelledby="about-t">
+    <h2 class="sec-title" id="about-t">アレクートについて</h2>
+    <div class="about">
     <div>
-      <h2 id="about-title">アレクートという名前</h2>
+      <h3>アレクートという名前</h3>
       <p>フランス語の <span class="word">à l’écoute</span>（ア・レクート）は、「耳を傾けている」「いつでも聴いているよ」という意味のことばです。だれかの声に、まず耳を傾けること。そこから始めたいという想いを込めました。</p>
     </div>
     <div>
-      <h2>声なき声を、形に。</h2>
+      <h3>声なき声を、形に。</h3>
       <p>アメリカの大学でジャーナリズムとカウンセリングを学び、約20年、メディア通訳として「声なき声」を届ける仕事をしてきました。</p>
       <p>いまは、子育て真っただ中の母親です。子どもたちの言葉にならない気持ち、親のひとりで抱えがちな悩み、日本語では伝えきれない外国にルーツのある家族の戸惑い。暮らしの中で出会うそんな声に耳を傾けて、子育て中のわたしだからこそできる形で、アプリにしています。</p>
     </div>
     <p class="sign">アレクート代表　千綿 紘子<small>ちわた ひろこ／Hiroko Chiwata</small></p>
-  </section>
-
-  <nav class="doors" aria-label="活動の入口">
-    <a class="door" href="/mukougawa/">
-      <div>
-        <span class="mark" style="background:var(--blue)">Experience</span>
-        <span class="who">保護者・学校の先生へ</span>
-        <b>スマホの向こう側</b>
-        <p>子どもは、スマホの向こう側で「言われる側」になる疑似体験を。親は、子どもたちのスマホの中の世界を知り、寄り添うための体験を。グループトークの3日間を、15分で体験できる教材です。</p>
-        <span class="go" style="color:var(--blue)">体験してみる →</span>
-      </div>
-    </a>
-    <a class="door" href="https://manabino-mikata.com/portal/">
-      <div>
-        <span class="mark" style="background:var(--mint)">Learn</span>
-        <span class="who">中学生と、その家族へ</span>
-        <b>学びのミカタ</b>
-        <p>つまずきをほどいて、学ぶ楽しさを取り戻す学習アプリ。学校の学習の流れを、親子で一緒に確かめながら進められます。</p>
-        <span class="go" style="color:var(--mint)">見てみる →</span>
-      </div>
-    </a>
-    <a class="door" href="https://carpool.alecoute.jp/">
-      <div>
-        <span class="mark" style="background:var(--orange)">Support</span>
-        <span class="who">部活・習い事の保護者へ</span>
-        <b>配車のミカタ</b>
-        <p>部活や習い事の配車分担を、アプリ一つで解決。係さんが予定を登録し、保護者は車を出せるかを答えるだけ。決まった配車は、リンクで共有できます。</p>
-        <span class="go" style="color:var(--orange)">使ってみる →</span>
-      </div>
-    </a>
-    <a class="door" href="https://gakko-nihongo.github.io/gakko-nihongo/">
-      <div>
-        <span class="mark" style="background:var(--teal)">Multilingual</span>
-        <span class="who">外国にルーツのある保護者へ</span>
-        <b>がっこうのことば図鑑</b>
-        <p>保育園・幼稚園・学校でよく使うことばを、絵と音声つきで、多言語でやさしく説明します。</p>
-        <span class="go" style="color:var(--teal)">見てみる →</span>
-      </div>
-    </a>
-    <a class="door" href="https://gakko-nihongo.github.io/bousai/">
-      <div>
-        <span class="mark" style="background:var(--purple)">Multilingual</span>
-        <span class="who">久留米市に住む外国人の方へ</span>
-        <b>ぼうさいのことば図鑑</b>
-        <p>災害のときに必要なことばや、校区ごとの避難所を、多言語で届けます。</p>
-        <span class="go" style="color:var(--purple)">見てみる →</span>
-      </div>
-    </a>
-    <a class="door" href="/mama-cafe-kurume/">
-      <div>
-        <span class="mark" style="background:var(--pink)">Share</span>
-        <span class="who">子育て中のお母さん・お父さんへ</span>
-        <b>Mama Café Kurume</b>
-        <p>石田勝紀先生が主宰するMama Caféの認定ファシリテーターとして開く、保護者の対話の場。いまの困りごとを話しながら、新しいヒントを持ち帰れます。</p>
-        <span class="go" style="color:var(--pink)">日程を見る →</span>
-      </div>
-    </a>
-  </nav>
-
-  <section class="lineBox" aria-label="公式LINE">
-    <a class="lineBtn" href="https://lin.ee/R9yyS3u" target="_blank" rel="noopener">公式LINEで友だち追加</a>
-    <span class="meta">講座のご案内、PTA・保護者会向け講座のご相談、お問い合わせはLINEから。</span>
-    <a class="meta" href="/mukougawa/kouza/" style="text-decoration:underline;text-underline-offset:3px">「スマホの向こう側」講座・出前授業のご案内 →</a>
+  </div>
   </section>
 
   <footer>© アレクート</footer>
