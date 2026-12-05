@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>先生用の手引き「ことばの重さ」｜スマホの向こう側</title>
+<meta name="description" content="ふりかえりページ「ことばの重さ」を授業で扱う先生方向けの手引き。統計の読み方、授業前の確認、授業中・後の対応、先生ご自身の言葉の見直し。">
+<link rel="canonical" href="https://alecoute.jp/mukougawa/kotoba/sensei/">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--paper:#fbfaf7;--panel:#fff;--ink:#1e2330;--ink2:#3b4252;--muted:#5f6675;--line:#e2dfd8;--line2:#efede8;
+ --accent:#1f3d73;--accent2:#2f5aa8;--deep:#14294f;--tint:#eef2f8;--soft:#f6f5f2;--warn:#fff3c9;--warnink:#5e4600;
+ --round:'M PLUS Rounded 1c','BIZ UDPGothic',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink2);font-family:'BIZ UDPGothic','Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif;font-size:16px;line-height:1.9;-webkit-text-size-adjust:100%}
+a{color:var(--accent2);text-underline-offset:3px}
+.bar{background:var(--panel);border-bottom:2px solid var(--line)}
+.bar div{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.bar .mk{flex:0 0 40px;height:40px;border-radius:12px;background:var(--accent);box-shadow:0 3px 0 var(--deep);display:grid;place-items:center}
+.bar b{font-family:var(--round);font-weight:800;font-size:18px;color:var(--ink);line-height:1.3}
+.bar small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.bar a.back{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--round);font-weight:800;color:var(--ink);letter-spacing:.01em;margin:0}
+h1{font-size:28px;line-height:1.4}
+h2{font-size:21px;line-height:1.5;margin-bottom:12px}
+h3{font-size:16px;margin:14px 0 6px}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.tagline{display:inline-block;background:var(--tint);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;margin-bottom:12px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.box{background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:20px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:16px;padding:14px 18px;font-size:15px}
+.warn b{color:#3d2e00}
+ul,ol{margin:0;padding-left:1.3em}
+li{margin-bottom:6px}
+ul.check{list-style:none;padding:0}
+ul.check li{position:relative;padding-left:30px}
+ul.check li::before{content:"";position:absolute;left:2px;top:6px;width:18px;height:18px;border:2px solid var(--accent);border-radius:5px;background:#fff}
+ol.flow{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:f}
+ol.flow li{counter-increment:f;display:flex;gap:12px;align-items:flex-start;margin:0}
+ol.flow li::before{content:counter(f);flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--round);font-weight:800;display:grid;place-items:center;font-size:15px;margin-top:2px}
+ol.flow b{color:var(--ink)}
+.tw{overflow-x:auto}
+table.list{width:100%;border-collapse:collapse;font-size:15px;min-width:540px}
+table.list th,table.list td{text-align:left;vertical-align:top;padding:11px 10px;border-bottom:2px solid var(--line2)}
+table.list thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--line);white-space:nowrap}
+table.list td:first-child{color:var(--ink);font-weight:700}
+table.list td.old{color:#7a2e2e}
+table.list td small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.6;margin-top:2px}
+.time{font-family:var(--round);font-weight:800;color:var(--accent);white-space:nowrap}
+.talk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.talk div{background:var(--soft);border:2px solid var(--line2);border-radius:14px;padding:12px;font-size:14px;line-height:1.7}
+.talk b{display:block;font-family:var(--round);font-weight:800;color:var(--accent);font-size:18px}
+.src{font-size:13px;color:var(--muted);line-height:1.8}
+.src li{margin-bottom:4px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--muted)}
+footer div{border-top:2px solid var(--line);padding-top:16px}
+@media (max-width:620px){.talk{grid-template-columns:1fr 1fr}
+ table.words{min-width:0}table.words thead{display:none}
+ table.words tr{display:block;background:var(--soft);border:2px solid var(--line2);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+ table.words td{display:block;border:0;padding:2px 0}
+ table.words td:nth-child(2)::before{content:"届き方：";color:var(--muted);font-size:13px}
+ table.words td:nth-child(3)::before{content:"→ ";color:var(--accent);font-weight:700}
+ table.words td:nth-child(3){color:var(--accent);font-weight:700}}
+.nw{white-space:nowrap}
+@media (max-width:520px){h1{font-size:24px}main{gap:30px}}
+@media print{.bar a.back,.toc{display:none}body{background:#fff;font-size:12pt}.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <span class="mk" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8"><rect x="12" y="3.5" width="14" height="22" rx="3" opacity=".45"/><rect x="6" y="6.5" width="14" height="22" rx="3" fill="#1f3d73"/><path d="M10 12h6M10 16h4"/></svg></span>
+  <b>スマホの向こう側<small>先生用の手引き　ことばの重さ</small></b>
+  <a class="back" href="../">生徒用ページ →</a>
+</div></header>
+
+<main>
+
+<section>
+  <span class="tagline">先生方・保護者の方へ</span>
+  <h1>「ことばの重さ」を扱う前に</h1>
+  <p style="margin-top:12px">ふりかえりページ「ことばの重さ」は、体験のあとに、軽い一言の積み重なりが人を追いつめうることを伝えるページです。子どもの自殺という重いテーマに触れるため、扱い方をまとめました。</p>
+  <p class="warn"><b>このページの立場</b>　自殺は、いくつもの要因が重なって起きます。「特定の一言が原因で亡くなる」という伝え方はしません。ねらいは、責めることではなく、<b>ことばを選び直すこと</b>と<b>助けを求められること</b>です。</p>
+  <nav class="toc"><a href="#data">1 数字の読み方</a><a href="#before">2 授業の前に</a><a href="#flow">3 授業の流れ</a><a href="#care">4 気になる反応への対応</a><a href="#words">5 先生ご自身の言葉</a><a href="#src">出典・資料</a></nav>
+</section>
+
+<section class="box" id="data">
+  <h2>1　数字の読み方</h2>
+  <ul>
+    <li>2025年の小中高生の自殺者数は<b>538人</b>（小学生10人、中学生172人、高校生356人）。統計のある1980年以降で最多です。全体の自殺者数は減っており、子どもだけが増えています。</li>
+    <li>19歳以下の原因・動機（複数計上）では、<b>学校問題</b>が最も多く、健康問題、家庭問題が続きます（2025年暫定値）。学校問題には、学業不振・進路の悩み・学友との不和・いじめ・教師との人間関係などが含まれます。</li>
+    <li>原因・動機は、遺書や関係者の話などから<b>判明したものだけ</b>が計上されます。「いじめ」の件数が小さく見えても、実態がそれだけとは限りません。</li>
+  </ul>
+  <h3>生徒に伝えるときは</h3>
+  <ul>
+    <li>数字は一度示すだけにし、くり返し強調しない</li>
+    <li>実際の事件・個人・手段には触れない（報道で知られた事例も扱わない）</li>
+    <li>「原因はひとつではない」と必ず添える</li>
+    <li>最後は必ず、相談先と「助けを求めていい」というメッセージで終える</li>
+  </ul>
+</section>
+
+<section id="before">
+  <h2>2　授業の前に確認したいこと</h2>
+  <ul class="check">
+    <li>対象は<b>中学生・高校生</b>を基本にしています。小学生には数字の部分を使わず、「一言はたまっていく」「見ている側にできること」「相談先」を中心に</li>
+    <li>最近、身近な人を亡くした生徒、いじめの被害を受けている（受けた）生徒、心身の不調が心配な生徒がいないか、学年・養護教諭・スクールカウンセラーと確認する</li>
+    <li>該当する生徒には、事前に個別に内容を伝え、参加のしかたを本人と決める（別室・見学も可）</li>
+    <li>可能であれば、スクールカウンセラーや養護教諭に同席・待機してもらう</li>
+    <li>管理職と共有し、必要に応じて保護者へ事前にお知らせする</li>
+    <li>校内や地域で、最近子どもの死亡事案があった場合は実施を見送る</li>
+  </ul>
+</section>
+
+<section class="box" id="flow">
+  <h2>3　授業の流れ（例：50分）</h2>
+  <div class="tw"><table class="list">
+    <thead><tr><th>時間</th><th>内容</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><td class="time">5分</td><td>導入</td><td>「途中でやめてよい」「つらくなったら合図してよい」と伝える</td></tr>
+      <tr><td class="time">15分</td><td>体験（スマホの向こう側）</td><td>「言われる側」または「見ている側」のお話を選ぶ</td></tr>
+      <tr><td class="time">10分</td><td>ふりかえりページを読む</td><td>各自の端末で。数字の部分は先生が短く補足</td></tr>
+      <tr><td class="time">15分</td><td>話し合い</td><td>「一言はたまっていく」「見ている側にできること」を中心に。個人の体験を話させない</td></tr>
+      <tr><td class="time">5分</td><td>まとめ</td><td>相談先を全員で確認。「先生にも話していい」と言葉で伝える</td></tr>
+    </tbody>
+  </table></div>
+  <h3>話し合いの問いの例</h3>
+  <ul>
+    <li>グループで悪口が始まったとき、乗らずにすむ「小さな動き方」には何がある？</li>
+    <li>「じょうだんだよ」は、どんなときに相手に届かなくなる？</li>
+    <li>友だちに「だれにも言わないで」と言われたら、どうする？</li>
+  </ul>
+</section>
+
+<section id="care">
+  <h2>4　授業中・授業後に気になる反応があったら</h2>
+  <p>泣き出す、表情が固まる、退室する、ふざけ方が急に激しくなる、感想用紙に強い言葉を書く——こうした反応は、本人がいま何かを抱えているサインかもしれません。</p>
+  <ol class="flow">
+    <li><span><b>その場で注目させない</b>　全体の前で理由を聞かず、あとで個別に声をかける</span></li>
+    <li><span><b>ひとりにしない</b>　気になる生徒を一人で帰さない。その日のうちに養護教諭・スクールカウンセラー・管理職と共有する</span></li>
+    <li><span><b>話を聴く</b>　下の「TALK」の順で。死にたい気持ちについて率直に尋ねても、その気持ちを強めることにはならないとされています</span></li>
+    <li><span><b>一人で抱えない</b>　担任だけで判断せず、チームで対応し、保護者・専門機関につなぐ</span></li>
+  </ol>
+  <div class="talk" style="margin-top:14px">
+    <div><b>T</b>Tell：心配していることを言葉で伝える</div>
+    <div><b>A</b>Ask：死にたい気持ちがあるか率直に尋ねる</div>
+    <div><b>L</b>Listen：否定せず、気持ちを聴く</div>
+    <div><b>K</b>Keep safe：ひとりにせず、安全を確保し、つなぐ</div>
+  </div>
+  <p class="src" style="margin-top:8px">文部科学省「教師が知っておきたい子どもの自殺予防」で紹介されている「TALKの原則」をもとに要約</p>
+</section>
+
+<section class="box" id="words">
+  <h2>5　先生ご自身の言葉を見直す</h2>
+  <p>原因・動機の統計には「教師との人間関係」という項目もあります。2022年に改訂された文部科学省「生徒指導提要」には、はじめて<b>「不適切な指導」</b>の例が示され、不適切な指導が不登校や自殺につながりうることが指摘されました。いわゆる「指導死」のご遺族の働きかけによるものです。</p>
+  <h3>生徒指導提要が挙げる「不適切な指導と考えられ得る例」（要約）</h3>
+  <ul>
+    <li>大声で怒鳴る、物をたたく・投げるなど、威圧的・感情的に指導する</li>
+    <li>言い分を聞かず、事実確認が不十分なまま思いこみで指導する</li>
+    <li>組織で相談せず、独断で指導する</li>
+    <li>ことさらに他の生徒の前で叱責し、尊厳やプライバシーを損なう</li>
+    <li>強い不安や圧迫を感じる場所で指導する</li>
+    <li>連帯責任を負わせ、本人に過度な負担感・罪悪感を与える</li>
+    <li>指導後に教室に一人にする、一人で帰らせる、保護者に連絡しないなど、フォローをしない</li>
+  </ul>
+
+  <h3>以前は当たり前でも、いまは見直したい言い方</h3>
+  <p>先生に悪意がなくても、子どもには「否定された」「見捨てられた」と届くことがあります。下は言いかえの一例です。</p>
+  <div class="tw"><table class="list words">
+    <thead><tr><th>見直したい言い方</th><th>子どもにはこう届くことも</th><th>言いかえの例</th></tr></thead>
+    <tbody>
+      <tr><td class="old">「何回言ったらわかるんだ」</td><td>自分はできない人間だ</td><td>「どこがわかりにくかった？」</td></tr>
+      <tr><td class="old">「やる気がないなら帰れ」「もう来なくていい」</td><td>ここに居場所はない（言葉どおりに受け取る子もいます）</td><td>「いま何に困ってる？あとで話そう」</td></tr>
+      <tr><td class="old">「お前のせいでみんなが迷惑してる」（全体の前で）</td><td>みんなの前で恥をかかされた</td><td>全体の前では言わず、個別に事実だけを伝える</td></tr>
+      <tr><td class="old">「連帯責任だ。全員残れ」</td><td>自分のせいでみんなが…（本人も周りもつらくなる）</td><td>行動した本人と、個別に向き合う</td></tr>
+      <tr><td class="old">「男なんだから泣くな」「女の子なんだから」</td><td>本当の自分ではだめだ</td><td>「泣くほどくやしかったんだね」</td></tr>
+      <tr><td class="old">「○○さんを見習いなさい」</td><td>自分は比べられ、劣っている</td><td>その子自身の前回と比べて伝える</td></tr>
+      <tr><td class="old">「そんなことで悩むな」「気にしすぎ」</td><td>もう相談しても無駄だ</td><td>「話してくれてありがとう。もう少し教えて」</td></tr>
+      <tr><td class="old">「いじられてるだけでしょ」「仲いいからだよね」</td><td>先生は助けてくれない</td><td>「本人はどう感じてる？」と別の場で確かめる</td></tr>
+      <tr><td class="old">「やられる側にも原因がある」</td><td>自分が悪いんだ</td><td>いじめはした側の問題として扱う</td></tr>
+      <tr><td class="old">生徒間のあだ名・いじりに先生も乗る</td><td>先生公認になった</td><td>あだ名ではなく名前で呼ぶ。いじりには乗らない</td></tr>
+      <tr><td class="old">「親に言うぞ」「内申に響くぞ」</td><td>逃げ場がない</td><td>理由を説明し、連絡するときは本人と相談する</td></tr>
+      <tr><td class="old">テストの点や順位をみんなの前で言う</td><td>恥ずかしい、もう学校に行きたくない</td><td>返却や伝達は個別に</td></tr>
+      <tr><td class="old">「おい」「お前」と呼ぶ</td><td>大事にされていない</td><td>名前で呼ぶ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src" style="margin-top:10px">言いかえ表は、生徒指導提要の考え方をもとにアレクートが作成した例です。部活動の指導者、保護者の方にも同じことが言えます。</p>
+</section>
+
+<section class="box">
+  <h2>相談先（生徒に伝えるもの）</h2>
+  <ul>
+    <li>24時間子供SOSダイヤル　<b class="nw">0120-0-78310</b>（保護者・教職員からの相談も可）</li>
+    <li>チャイルドライン　<b class="nw">0120-99-7777</b>（18歳までの子ども）</li>
+    <li>SNS・チャット相談の一覧：<a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener">まもろうよ こころ（厚生労働省）</a></li>
+  </ul>
+</section>
+
+<section id="src">
+  <h2>出典・参考資料</h2>
+  <ul class="src">
+    <li>厚生労働省・警察庁「自殺統計」令和7年確定値（令和8年3月）、同暫定値（令和8年1月）</li>
+    <li>文部科学省『生徒指導提要』（令和4年12月改訂）</li>
+    <li>文部科学省『子供に伝えたい自殺予防—学校における自殺予防教育導入の手引—』</li>
+    <li>文部科学省『教師が知っておきたい子どもの自殺予防』</li>
+  </ul>
+  <p class="src" style="margin-top:10px">このページは試作版です。専門家の監修を受けたうえで正式版とする予定です。</p>
+</section>
+
+</main>
+
+<footer><div>スマホの向こう側　先生用の手引き（試作）｜運営：アレクート（mamoru）　代表 千綿紘子　｜　<a href="../../">教材トップ</a>　｜　<a href="../../kouza/">出前授業・研修のご案内</a></div></footer>
+</body>
+</html>
