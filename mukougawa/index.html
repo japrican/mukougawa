@@ -19,7 +19,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
 /* ===== スマホの向こう側：教材デザイン =====
    方針：出版社・公的機関の教材に近い、落ち着いた紙面。明朝の見出し＋UDゴシックの本文、紺一色、細い罫線。
@@ -271,6 +271,99 @@ details p,details li{font-size:15px}
 @media (max-width:879px){.intro{display:contents}.hero{order:1}dl.spec{order:2}.setup{order:3}.prev{order:4}.prev-cap{order:5}.stat{order:6}.intro>.card{order:7}}
 @media (max-width:420px){.setup{padding:18px 16px}.hero-t{font-size:34px!important}.page{padding-inline:18px}}
 @media (prefers-reduced-motion: reduce){.row.in{animation:none}}
+
+/* ===== 学びのミカタ寄せ（お試し版） ===== */
+html:root:root:root{--paper:#fff;--panel:#fff;--ink:#3c3c3c;--ink2:#4b4b4b;--muted:#777;--line:#e5e5e5;--line2:#efefef;
+ --accent:#1899d6;--accent-2:#1cb0f6;--accent-ink:#fff;--tint:#eaf7fe;--soft:#f7f7f7;
+ --chat:#f7f7f7;--other:#fff;--mine:#1cb0f6;--mine-ink:#fff;--sys:#ebebeb;--sys-ink:#666;
+ --warn:#ea2b2b;--warn-tint:#ffeded;--ura:#f3eefc;--gl-bg:#fff4c2;--gl-ink:#6b5200;--sel:#ddf4ff;--shot:#f7f7f7;--shot-line:#e5e5e5;
+ --green:#58cc02;--green-d:#58a700;--sun:#ffc800;--sun-d:#e5a500;
+ --f-display:'M PLUS Rounded 1c','BIZ UDPGothic',sans-serif;--r:18px;color-scheme:light}
+body{font-weight:700;color:var(--ink2);line-height:1.75}
+.app{border-left:0;border-right:0}
+h1,h2,h3,.hero-t,.bar .t b,.pnote .q,.dock .q,.primary,.ghost,.cta-btn,.num,.stat .n,.av,.grade span,.stop,.gtog,.prog li{font-family:var(--f-display)!important}
+h1,h2,h3,.hero-t,.bar .t b{font-weight:800!important;color:var(--ink);letter-spacing:.01em!important}
+.bar{border-bottom:2px solid var(--line)}
+.mark{width:40px;height:40px;background:var(--green);border-radius:12px;box-shadow:0 3px 0 var(--green-d);color:#fff;padding:7px;--panel:#58cc02}
+.bar .t b{font-size:19px}
+.hero-t .w{color:var(--green)}
+.kicker{align-self:flex-start;background:#e9f9d5;color:var(--green-d);border-radius:999px;padding:5px 14px;font-size:13px;letter-spacing:0}
+.kicker b{color:var(--green-d)}
+.mk-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.mk-chips li{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink)}
+.mk-chips li::before{content:"✓";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800}
+dl.spec{border-top:2px solid var(--line)}
+dl.spec dt,dl.spec dd{border-bottom:2px solid var(--line2)}
+.setup,.card,.cta,.notice{border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;background:#fff}
+.cta-item{border:2px solid var(--line);border-radius:16px}
+.stat{border:2px solid #ffe38a;border-left:2px solid #ffe38a;background:#fffbea;border-radius:20px;padding:16px 18px}
+.stat .n{color:var(--ink);font-weight:800}
+.prev{border:2px solid var(--line);border-radius:20px}
+.num{background:var(--accent-2);color:#fff;border-radius:999px;font-size:12px;padding:2px 9px;font-weight:800;letter-spacing:0}
+.mode{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px}
+.mode:has(input:checked){border-color:var(--accent-2);background:var(--sel);box-shadow:none}
+.mode b{color:var(--ink)}
+.mode input{accent-color:var(--accent-2)}
+.grade{border:0;border-radius:0;overflow:visible;gap:8px}
+.grade label+label{border-left:0}
+.grade span{border:2px solid var(--gc);border-bottom-width:4px;border-radius:14px;color:var(--gd);background:#fff;font-weight:800;font-size:16px;padding:9px 4px}
+.grade label:nth-child(1){--gc:#ce82ff;--gd:#a560d8}.grade label:nth-child(2){--gc:#ff9600;--gd:#e08600}.grade label:nth-child(3){--gc:#1cb0f6;--gd:#1899d6}.grade label:nth-child(4){--gc:#58cc02;--gd:#58a700}
+.grade input:checked+span{background:var(--gc);color:#fff}
+.field input[type=text],select{border:2px solid var(--line);border-radius:14px;font-weight:700}
+.primary{background:var(--green);border:0;border-radius:16px;box-shadow:0 4px 0 var(--green-d);font-weight:800;font-size:17px;letter-spacing:.03em;transition:transform .08s}
+.primary:hover{background:var(--green)}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+button.primary:disabled{background:#e5e5e5;color:#9b9b9b;box-shadow:0 4px 0 #cecece}
+.ghost,a.ghost{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;color:var(--accent);font-weight:800}
+.stop{border:2px solid #ffc1c1;border-bottom-width:4px;border-radius:12px}
+.gtog{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px}
+.gtog[aria-pressed="true"]{background:var(--sun);color:var(--ink);border-color:var(--sun-d)}
+.opt{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;font-weight:700}
+.opt:active{transform:translateY(2px);border-bottom-width:2px}
+.opt::after{background-color:var(--accent-2)}
+.bub{border:2px solid var(--line);border-radius:6px 18px 18px 18px;box-shadow:none}
+.row.me .bub{border-color:var(--accent);border-radius:18px 6px 18px 18px}
+.gl{border-radius:10px;padding:3px 10px}
+.shot{border:2px solid var(--shot-line);border-radius:14px}
+.dock{border-top:2px solid var(--line)}
+.prog li::before{height:8px;border-radius:999px}
+.prog li.done::before{background:var(--green);opacity:.45}
+.prog li.cur{color:var(--green-d)}
+.prog li.cur::before{background:var(--green)}
+.chip{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px}
+.tag{border-radius:999px}
+.foot{border-top:2px solid var(--line)}
+@media (max-width:879px){.mk-chips{order:1}}
+
+/* ===== 中間版：形は学びのミカタ、色は落ち着いた紺 ===== */
+html:root:root:root{--paper:#fbfaf7;--panel:#fff;--ink:#1e2330;--ink2:#3b4252;--muted:#5f6675;--line:#e2dfd8;--line2:#efede8;
+ --accent:#1f3d73;--accent-2:#2f5aa8;--tint:#eef2f8;--soft:#f6f5f2;
+ --chat:#f1f1ee;--mine:#2f5aa8;--sys:#e6e5e0;--sys-ink:#4a5060;
+ --warn:#a8322b;--warn-tint:#fbefed;--ura:#ebe8f1;--gl-bg:#fff3c9;--gl-ink:#5e4600;--sel:#e7edf7;--shot:#f7f7f5;--shot-line:#dedbd3;
+ --green:#1f3d73;--green-d:#14294f;--sun:#f3d27a;--sun-d:#d2ac45}
+body{font-weight:400;color:var(--ink2);line-height:1.8}
+.mark{--panel:#1f3d73}
+.hero-t .w{color:var(--accent-2)}
+.kicker{background:var(--tint);color:var(--accent)}
+.kicker b{color:var(--accent)}
+.mk-chips li{font-weight:700}
+.stat{border-color:var(--line);background:var(--soft)}
+.stat .n{color:var(--accent)}
+.num{background:var(--accent)}
+.mode:has(input:checked){border-color:var(--accent-2)}
+.mode input{accent-color:var(--accent)}
+.grade label:nth-child(n){--gc:#2f5aa8;--gd:#1f3d73}
+.grade span{border-color:var(--line);color:var(--ink2)}
+.grade input:checked+span{background:var(--accent);border-color:var(--green-d);color:#fff}
+.stop{border-color:#e6c4c0}
+.opt{font-weight:400}
+.opt::after{background-color:var(--accent)}
+.row.me .bub{border-color:var(--accent)}
+.prog li.done::before{background:var(--accent-2)}
+.prog li.cur{color:var(--accent)}
+.prog li.cur::before{background:var(--accent)}
+dl.spec dt,.field .lb,.mode b,.bub{font-weight:700}
+.bub{font-weight:400}
 </style>
 
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -294,6 +387,8 @@ details p,details li{font-size:15px}
         <p class="lead school-only">児童・生徒が、クラスのグループトークで起きる「される側」の3日間を自分の画面で体験し、送る側の自分をふり返る教材です。保護者会では、保護者がわが子の画面で体験する版も使えます。</p>
         <p class="lead home-only">わが子のスマホに、ある3日間に届くグループトークを体験します。表のグループで流れる「ｗ」と、本人のいないグループで流れる「ｗ」。保護者が体験する版と、お子さんがおうちの人と一緒に体験する子ども版（小学生・中学生・高校生）があります。</p>
       </div>
+
+      <ul class="mk-chips"><li>インストール不要</li><li>会員登録なし</li><li>無料</li></ul>
 
       <dl class="spec">
         <dt>対象</dt><dd>小学校高学年・中学生・高校生と、その保護者</dd>
