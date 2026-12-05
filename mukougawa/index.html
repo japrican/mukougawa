@@ -420,6 +420,7 @@ dl.spec dt,.field .lb,.mode b,.bub{font-weight:700}
           <li>選んだ答えや気持ちは、どこにも送信・保存されません</li>
         </ul>
         <a class="ghost cta-btn" href="#teacher" id="toTeacher">先生用の進行画面を開く（プロジェクター用）</a>
+        <a class="ghost cta-btn" href="kotoba/sensei/">先生用の手引き「ことばの重さ」（先生の言い方の見直し表つき）</a>
         <a class="ghost cta-btn" href="https://alecoute.jp/mukougawa/kouza/" target="_blank" rel="noopener">出前授業・先生方への研修のご案内</a>
       </div>
 
@@ -695,6 +696,10 @@ const HELP_P = `
   <p class="meta">24時間子供SOSダイヤル（保護者からの相談も受け付けています）</p>
   <div class="tel">0120-0-78310</div>
   <p class="meta">相談するときは、スクリーンショットを日時がわかる形で保存しておくと、状況が伝わりやすくなります。</p>`;
+const KOTOBA=`
+  <a class="ghost cta-btn" href="kotoba/" style="margin-bottom:14px">ふりかえり「ことばの重さ」を読む →</a>`;
+const KOTOBA_P=`
+  <a class="ghost cta-btn" href="kotoba/sensei/" style="margin-top:12px">先生・保護者の方へ：ことばの重さと、大人の言い方の見直し →</a>`;
 document.querySelectorAll('.help').forEach(h=>h.innerHTML=HELP);
 
 
@@ -2353,7 +2358,7 @@ function debrief(){
   const gl=$('#glList');gl.innerHTML='';
   st.glos.forEach((v,k)=>{gl.append(el('dt',null,k),el('dd',null,v))});
   $('#glCard').hidden=(st.glos.size===0||(!st.gl&&st.mode!=='P'));
-  $('#helpD').innerHTML=st.mode.startsWith('P')?HELP_P:HELP;
+  $('#helpD').innerHTML=st.mode.startsWith('P')?HELP_P+KOTOBA_P:(st.gr!=='E'?KOTOBA:'')+HELP;
   $('#tqSum').textContent=d.tqSum||'教員・保護者の方へ：ふり返りの問いの例';
   const tq=$('#tq');tq.innerHTML='';d.tq.forEach(q=>tq.append(el('li',null,fill(q))));
   if(!st.mode.startsWith('P')){
@@ -2370,7 +2375,7 @@ async function start(fm){
   const mode=(typeof fm==='string')?fm:(who==='P'?(document.querySelector('input[name=pstory]:checked').value==='w'?{E:'PG',M:'PD',H:'PJ'}:{E:'PE',M:'P',H:'PH'})[gr]:document.querySelector('input[name=mode]:checked').value);
   const ichV=document.querySelector('input[name=ich]:checked').value;
   st={name:n,I:(['H','I','J','PH','PJ'].includes(mode)?{わたし:'私',ぼく:'僕',おれ:'俺'}[ichV]||ichV:ichV),mode,feels:[],ending:null,pending:null,glos:new Map(),last:null,h:null,m:0,cnt:0,gl:false};
-  st.sync=SCHOOL&&!mode.startsWith('P')&&$('#syncIn').checked;
+  st.gr=gr;st.sync=SCHOOL&&!mode.startsWith('P')&&$('#syncIn').checked;
   st.v=pickVar(mode,SCHOOL&&typeof fm!=='string'?$('#patSel').value:null);st.vkey={P:'C',PE:'E',PH:'H',PD:'D',PG:'G',PJ:'J'}[mode]||mode;
   const id=++runId;
   clear();idleDock();show('pChat');setGl(mode.startsWith('P')||(SCHOOL&&$('#glIn').checked));
