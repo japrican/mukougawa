@@ -36,6 +36,18 @@ p:last-child{margin-bottom:0}
 .box{background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:20px}
 .tlink{display:block;margin:4px 0 14px;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 16px;text-decoration:none;color:var(--accent);font-weight:700;font-size:15px;line-height:1.7}
 .tlink b{display:block;font-family:var(--round);font-weight:800;color:var(--ink)}
+.wide{background:var(--tint);border-radius:20px;padding:22px 20px}
+.wide svg{display:block;width:100%;max-width:360px;height:auto;margin:6px auto 10px}
+.life{margin:14px 0 6px}
+.life .barl{position:relative;height:26px;border-radius:999px;background:#fff;border:2px solid var(--line)}
+.life .barl i{position:absolute;top:-2px;bottom:-2px;left:15%;width:3.75%;min-width:10px;background:var(--accent);border-radius:4px}
+.life .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.life .cap{font-size:14px;color:var(--accent);font-weight:700;margin-top:2px}
+.teach{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.teach div{background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:14px;font-size:15px;line-height:1.8}
+.teach small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.teach b{display:block;font-family:var(--round);font-weight:800;color:var(--accent);font-size:17px;line-height:1.5;margin:2px 0 4px}
+@media (max-width:520px){.teach{grid-template-columns:1fr}}
 .calm{background:var(--tint);border-radius:16px;padding:14px 18px;font-size:15px}
 .calm b{color:var(--accent)}
 .stat{display:flex;flex-direction:column;gap:2px}
@@ -80,6 +92,7 @@ footer div{border-top:2px solid var(--line);padding-top:16px}
   <h1>ことばの重さ</h1>
   <p style="margin-top:12px">「じょうだんのつもり」「みんなも言ってた」。言った側には小さな一言でも、受け取った側の中には残りつづけることがあります。体験のあとで、少しだけ考えてみてください。</p>
   <a class="tlink" href="sensei/#words"><b>先生・保護者の方へ</b>授業での扱い方と、大人の言い方の見直し表はこちら →</a>
+  <a class="tlink" href="#hiroi"><b>いま、生きづらさを感じている人へ</b>世界は広い。ここだけじゃない →</a>
   <p class="calm"><b>読んでいて、つらくなったら</b>　途中で読むのをやめてかまいません。いちばん下に、話を聞いてくれる相談先をのせています。</p>
 </section>
 
@@ -148,6 +161,55 @@ footer div{border-top:2px solid var(--line);padding-top:16px}
 <section>
   <h2>大人の言葉でつらいときも</h2>
   <p>つらさの原因は、友だちの言葉だけではありません。家の人や先生、部活の指導者の言葉で苦しくなることもあります。「自分が悪いから」と思いこまずに、話しやすい別の大人や、下の相談先に話してください。</p>
+</section>
+
+<section class="wide" id="hiroi">
+  <h2>いま、生きづらさを感じている人へ</h2>
+  <p>教室やグループトークの中にいると、そこが世界のぜんぶのように感じます。でも、ほんとうはこうです。</p>
+  <svg viewBox="0 0 340 300" role="img" aria-label="いまのクラスは、学校、まち、日本、世界の中のとても小さな点であることを示す図">
+    <circle cx="170" cy="150" r="140" fill="#fff" stroke="#1f3d73" stroke-width="2"/>
+    <circle cx="170" cy="190" r="100" fill="#dfe8f5"/>
+    <circle cx="170" cy="228" r="62" fill="#bfd0ea"/>
+    <circle cx="170" cy="258" r="32" fill="#94afdb"/>
+    <circle cx="170" cy="277" r="6" fill="#1f3d73"/>
+    <path d="M178 277 H238" stroke="#1f3d73" stroke-width="1.5"/>
+    <g font-family="BIZ UDPGothic,sans-serif" fill="#1e2330" text-anchor="middle" font-weight="700">
+      <text x="170" y="38" font-size="15">世界</text>
+      <text x="170" y="56" font-size="12" font-weight="400">80億人以上</text>
+      <text x="170" y="112" font-size="14">日本</text>
+      <text x="170" y="129" font-size="11" font-weight="400">中学生だけで約300万人</text>
+      <text x="170" y="190" font-size="12">あなたのまち</text>
+      <text x="170" y="248" font-size="12">学校</text>
+      <text x="242" y="274" font-size="12" text-anchor="start">いまのクラス</text>
+      <text x="242" y="289" font-size="12" text-anchor="start">・グループ</text>
+    </g>
+  </svg>
+  <p>いまの場所で「わかってもらえない」と感じていても、それは<b>あなたがおかしいからではありません</b>。まだ出会っていないだけで、あなたをわかってくれる人は、この広い世界のどこかに必ずいます。</p>
+
+  <h3 style="margin-top:18px">時間も、ここだけじゃない</h3>
+  <div class="life" aria-label="人生80年のうち、中学校の3年間は約4パーセント">
+    <div class="barl"><i></i></div>
+    <div class="ax"><span>0歳</span><span>20歳</span><span>40歳</span><span>60歳</span><span>80歳</span></div>
+    <p class="cap">■ 中学校の3年間は、人生を80年とすると全体の約4%</p>
+  </div>
+  <p>いまのクラスも、いまのグループも、ずっと続くわけではありません。</p>
+
+  <h3 style="margin-top:18px">世界で、昔から伝えられてきたこと</h3>
+  <p>同じように苦しんだ人は、どの時代にも、どの国にもいました。だから、こんな言葉が残っています。</p>
+  <div class="teach">
+    <div><small>中国の古い書物「荘子」から</small><b>井の中の蛙、大海を知らず</b>井戸の中しか知らないカエルは、海の広さを知りません。いま見えている場所が、世界のすべてではありません。</div>
+    <div><small>ペルシャに古くから伝わる言葉</small><b>これもまた、過ぎ去る</b>どんなにつらい時間も、ずっと同じ形では続きません。仏教の「諸行無常」も、同じことを教えています。</div>
+    <div><small>アフリカ南部の考え方「ウブントゥ」</small><b>人は、人とのつながりの中で人になる</b>ひとりでがんばらなくていい。だれかに頼ることは、弱さではなく、人として自然なことです。</div>
+    <div><small>古代ギリシャ・ローマの哲学（ストア派）</small><b>変えられることと、変えられないことを分ける</b>他人が何を言うかは変えられません。でも、だれに話すか、どこに身を置くかは、自分で選べます。</div>
+  </div>
+
+  <h3 style="margin-top:18px">「ここ」以外の場所の例</h3>
+  <ul>
+    <li>学校の中の別の場所：保健室、図書室、相談室</li>
+    <li>学校の外：図書館、習いごと、地域のクラブ、フリースクール、子ども・若者の居場所</li>
+    <li>好きなことでつながる場所：本、音楽、絵、ゲーム、スポーツ</li>
+  </ul>
+  <p style="margin-top:10px">つらい場所からはなれて休むことは、にげることではありません。自分を守る、大切な動き方です。そして、わかってくれる人に出会う最初の一歩として、下の相談先があります。</p>
 </section>
 
 <section class="help">
