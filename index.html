@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>アレクート（à l’écoute）｜みんなの「心の声」を形に。</title>
-<meta name="description" content="アレクート（à l’écoute／代表 千綿紘子）のページです。みんなの「心の声」を形に。スマホの向こう側、学びのミカタ、配車のミカタ、がっこうのことば図鑑、ぼうさいのことば図鑑と、保護者の対話の場 Mama Café Kurume の入口です。">
+<meta name="description" content="アレクート（à l’écoute／代表 千綿紘子）のページです。みんなの「心の声」を形に。スマホの向こう側、学びのミカタ、配車のミカタ、がっこうのことば図鑑、ぼうさいのことば図鑑、くるめ くらしの ことば図鑑と、保護者の対話の場 Mama Café Kurume の入口です。">
 <link rel="canonical" href="https://alecoute.jp/">
 <meta property="og:title" content="アレクート（à l’écoute）｜みんなの「心の声」を形に。">
 <meta property="og:description" content="みんなの「心の声」を形に。子ども、親子、外国人住民、中小企業。それぞれの暮らしや仕事に寄り添うアプリと、保護者の対話の場。">
@@ -111,6 +111,22 @@ footer{font-family:var(--f-body)}
 .g-title+.apps{margin-top:12px}
 .app .price{display:table;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--ink);background:#f2efe8;border-radius:8px;padding:0 8px;line-height:1.9}
 .app b .sub{display:block;font-size:14.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+h4.g-sub{margin:18px 0 10px;font-family:var(--f-round);font-weight:800;font-size:15px;color:var(--navy);letter-spacing:.02em}
+.g-lead+h4.g-sub{margin-top:6px}
+article.city{--c:#1f3d73;position:relative;overflow:hidden;background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+article.city::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+article.city:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+a.city-main{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit}
+a.city-main:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:12px}
+a.city-main img{width:72px;height:72px;border-radius:18px;flex:0 0 auto;margin-top:4px}
+.city .chips{display:flex;flex-wrap:wrap;gap:6px;padding-left:88px}
+@media (max-width:420px){.city .chips{padding-left:0}}
+.chip{display:inline-block;font-family:var(--f-round);font-weight:800;font-size:13px;line-height:1.5;color:var(--navy);background:#f2f5fb;border:1.5px solid #d3dcec;border-radius:999px;padding:3px 12px;text-decoration:none}
+a.chip:hover{border-color:var(--navy)}
+a.chip:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.chip.soon{color:var(--muted);background:transparent;border-style:dashed;border-color:#cfd3da;font-weight:700}
+a.city-open{border-style:dashed !important;border-bottom-width:2px !important;background:rgba(255,255,255,.6) !important}
+a.city-open::before{display:none}
 @media (prefers-reduced-motion: reduce){a.app{transition:none}a.app:hover{transform:none}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -154,15 +170,39 @@ footer{font-family:var(--f-body)}
     </div>
     <div class="genre">
       <h3 class="g-title" id="g2">外国人住民のための やさしいことば</h3>
-      <p class="g-lead">日本の学校、災害、しごとのことばを、多言語でわかりやすく。</p>
-      <nav class="apps" aria-labelledby="g2">
+      <p class="g-lead">住んでいる まちの図鑑と、どのまちでも使える図鑑が あります。</p>
+      <h4 class="g-sub" id="g2a">まちを えらぶ</h4>
+      <div class="apps cities" role="list" aria-labelledby="g2a">
+    <article class="app city" role="listitem" style="--c:#1F3D73">
+      <a class="city-main" href="https://kotoba.alecoute.jp/portal/">
+        <img src="/img/machi.png" alt="" width="72" height="72" loading="lazy">
+        <span class="txt"><span class="who">福岡県</span><b>久留米市<span class="sub">くるめ くらしの ことば図鑑</span></b><p>こまったことを えらぶと、その図鑑が ひらきます。6つの言語で、119・110と市の外国人相談窓口にも すぐ電話できます。</p><span class="go">入口をひらく →</span></span>
+      </a>
+      <div class="chips"><a class="chip" href="https://bousai.alecoute.jp/">ぼうさい</a><a class="chip" href="https://kotoba.alecoute.jp/portal/gomi-zukan/">ごみ</a><a class="chip" href="https://kotoba.alecoute.jp/portal/byoki-zukan/">びょうき・けが</a><a class="chip" href="https://kotoba.alecoute.jp/portal/hikkoshi-zukan/">ひっこし</a><a class="chip" href="https://kotoba.alecoute.jp/portal/kosodate-zukan/">こそだて</a></div>
+    </article>
+    <article class="app city" role="listitem" style="--c:#1F3D73">
+      <a class="city-main" href="https://kotoba.alecoute.jp/miyaki/">
+        <img src="/img/machi.png" alt="" width="72" height="72" loading="lazy">
+        <span class="txt"><span class="who">佐賀県</span><b>みやき町<span class="sub">みやき くらしの ことば図鑑</span></b><p>こまったことを えらぶと、その図鑑が ひらきます。6つの言語で、119・110と佐賀県の外国人相談センターにも すぐ電話できます。</p><span class="go">入口をひらく →</span></span>
+      </a>
+      <div class="chips"><a class="chip" href="https://bousai.alecoute.jp/miyaki/">ぼうさい</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/gomi-zukan/">ごみ</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/byoki-zukan/">びょうき・けが</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/hikkoshi-zukan/">ひっこし</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/kosodate-zukan/">こそだて</a></div>
+    </article>
+    <article class="app city" role="listitem" style="--c:#1F3D73">
+      <a class="city-main" href="https://kotoba.alecoute.jp/yoshinogari/">
+        <img src="/img/machi.png" alt="" width="72" height="72" loading="lazy">
+        <span class="txt"><span class="who">佐賀県</span><b>吉野ヶ里町<span class="sub">よしのがり くらしの ことば図鑑</span></b><p>こまったことを えらぶと、その図鑑が ひらきます。6つの言語で、119・110と佐賀県の外国人相談センターにも すぐ電話できます。</p><span class="go">入口をひらく →</span></span>
+      </a>
+      <div class="chips"><a class="chip" href="https://bousai.alecoute.jp/yoshinogari/">ぼうさい</a><a class="chip" href="https://kotoba.alecoute.jp/yoshinogari/gomi-zukan/">ごみ</a><a class="chip" href="https://kotoba.alecoute.jp/yoshinogari/byoki-zukan/">びょうき・けが</a><a class="chip" href="https://kotoba.alecoute.jp/yoshinogari/hikkoshi-zukan/">ひっこし</a><a class="chip" href="https://kotoba.alecoute.jp/yoshinogari/kosodate-zukan/">こそだて</a></div>
+    </article>
+    <a class="app city-open" href="#line" style="--c:#8A93A6">
+      <span class="txt"><span class="who">自治体・国際交流協会の方へ</span><b>あなたの まちにも</b><p>同じ形で、ほかの まちの図鑑も つくれます。避難所や窓口を、そのまちの案内に差し替えます。ご相談は公式LINEから。</p><span class="go">相談する →</span></span>
+    </a>
+      </div>
+      <h4 class="g-sub" id="g2b">どのまちでも つかえる図鑑</h4>
+      <nav class="apps" aria-labelledby="g2b">
     <a class="app" href="https://kotoba.alecoute.jp/" style="--c:#E8891A">
       <img src="/img/gakko.png" alt="" width="72" height="72" loading="lazy">
       <span class="txt"><span class="who">外国にルーツのある保護者へ</span><b>がっこうのことば図鑑</b><p>保育園・幼稚園・学校でよく使うことばを、絵と音声つきで、多言語でやさしく説明します。</p><span class="go">見てみる →</span></span>
-    </a>
-    <a class="app" href="https://bousai.alecoute.jp/" style="--c:#2E86DE">
-      <img src="/img/bousai.png" alt="" width="72" height="72" loading="lazy">
-      <span class="txt"><span class="who">久留米市に住む外国人の方へ</span><b>ぼうさいのことば図鑑</b><p>災害のときに必要なことばや、校区ごとの避難所を、9つの言語で届けます。</p><span class="go">見てみる →</span></span>
     </a>
     <a class="app" href="https://kotoba.alecoute.jp/baito/" style="--c:#2FA36B">
       <img src="/img/baito.png" alt="" width="72" height="72" loading="lazy">
@@ -199,7 +239,7 @@ footer{font-family:var(--f-body)}
     </div>
   </section>
 
-  <section class="lineBox" aria-label="公式LINE">
+  <section class="lineBox" id="line" aria-label="公式LINE">
     <strong>講座のご案内・ご相談はLINEから</strong>
     <a class="lineBtn" href="https://lin.ee/R9yyS3u" target="_blank" rel="noopener">公式LINEで友だち追加</a>
     <span class="meta">PTA・保護者会向け講座のご相談、お問い合わせもどうぞ。</span>
