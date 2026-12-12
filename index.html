@@ -127,6 +127,8 @@ details.city .chev{width:30px;height:30px;flex:0 0 auto;border-radius:50%;backgr
 details.city .chev::after{content:"";position:absolute;left:50%;top:45%;width:8px;height:8px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:translate(-50%,-50%) rotate(45deg);transition:transform .2s}
 details.city[open] .chev::after{top:55%;transform:translate(-50%,-50%) rotate(225deg)}
 details.city[open] summary{border-bottom:1.5px solid var(--line)}
+a.city-main{display:block;text-decoration:none;color:inherit}
+a.city-main:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:12px}
 .city-body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:12px}
 .cities{align-items:start}
 .city .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -183,7 +185,7 @@ a.city-open::before{display:none}
       <p class="g-lead">住んでいる まちの図鑑と、どのまちでも使える図鑑が あります。</p>
       <h4 class="g-sub" id="g2a">まちを えらぶ</h4>
       <div class="apps cities" aria-labelledby="g2a">
-    <details class="city">
+    <details class="app city">
       <summary><img src="/img/machi.png" alt="" width="44" height="44" loading="lazy"><span class="nm"><span class="pref">福岡県</span><span class="tn">久留米市</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="city-body">
       <a class="city-main" href="https://kotoba.alecoute.jp/portal/">
@@ -192,7 +194,7 @@ a.city-open::before{display:none}
       <div class="chips"><a class="chip" href="https://bousai.alecoute.jp/">ぼうさい</a><a class="chip" href="https://kotoba.alecoute.jp/portal/gomi-zukan/">ごみ</a><a class="chip" href="https://kotoba.alecoute.jp/portal/byoki-zukan/">びょうき・けが</a><a class="chip" href="https://kotoba.alecoute.jp/portal/hikkoshi-zukan/">ひっこし</a><a class="chip" href="https://kotoba.alecoute.jp/portal/kosodate-zukan/">こそだて</a></div>
       </div>
     </details>
-    <details class="city">
+    <details class="app city">
       <summary><img src="/img/machi.png" alt="" width="44" height="44" loading="lazy"><span class="nm"><span class="pref">佐賀県</span><span class="tn">みやき町</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="city-body">
       <a class="city-main" href="https://kotoba.alecoute.jp/miyaki/">
@@ -201,7 +203,7 @@ a.city-open::before{display:none}
       <div class="chips"><a class="chip" href="https://bousai.alecoute.jp/miyaki/">ぼうさい</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/gomi-zukan/">ごみ</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/byoki-zukan/">びょうき・けが</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/hikkoshi-zukan/">ひっこし</a><a class="chip" href="https://kotoba.alecoute.jp/miyaki/kosodate-zukan/">こそだて</a></div>
       </div>
     </details>
-    <details class="city">
+    <details class="app city">
       <summary><img src="/img/machi.png" alt="" width="44" height="44" loading="lazy"><span class="nm"><span class="pref">佐賀県</span><span class="tn">吉野ヶ里町</span></span><span class="chev" aria-hidden="true"></span></summary>
       <div class="city-body">
       <a class="city-main" href="https://kotoba.alecoute.jp/yoshinogari/">
